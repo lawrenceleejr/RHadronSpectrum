@@ -85,7 +85,8 @@ def run(ens, outdir, until, start=None, log=print):
         plaq = float(hmc.plaquette()[0])
         rec = {"traj": traj, "dH": float(dH), "accept": bool(acc), "warm": warm, "plaq": plaq,
                "exp_mdH": float(exp(min(-dH, 50))), "sec": time.perf_counter() - t0,
-               "dK": float(k1 - k0), "dSg": float(g1 - g0), "dSf": float(f1 - f0)}
+               "dK": float(k1 - k0), "dSg": float(g1 - g0), "dSf": float(f1 - f0),
+               "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"])}
         logf.write(json.dumps(rec) + "\n")
         logf.flush()
         log(json.dumps(rec), flush=True)
