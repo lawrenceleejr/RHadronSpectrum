@@ -521,3 +521,19 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
   validation); deferred.
 - Cost: Stage B HMC ≈ 1,800 V100-h (was 1,300), dB410 ≈ 1,400 (was 1,000).  Higher acceptance shortens
   autocorrelations, partly compensating.  Total projection ≈ 12,000-13,000 GPU-h.
+
+## 2026-11-28 20:50 — Acceptance after the n_outer retune
+- Segments resumed mid-way mix attempts that started before 08:44 (old n_outer) with restarts after it,
+  and the Stage B DAG code did not log n_outer.  Distinguished by s/traj on the same GPU type, e.g.
+  dB410 s3: traj 121-135 at ~800 s/traj (old n_outer 20) 0/15 accepted with dH 3.5-17; restart at 136 on
+  V100 at ~1,140 s/traj (n_outer 28, 800/1140 ≈ 20/28) 7/8 accepted, dH ≈ 0.2.
+  dB570 s0 from traj 160 (n_outer 28, H100 311 s/traj): acceptance 0.80.  dB410 s0 from 84 (28, V100
+  1,165 s): 0.56.  dB700 at 20 (starts after 08:45): 0.50-0.68, median dH 0.5-1.0 — still low; will be
+  judged on clean segments before changing again.
+- β = 2.05 first segments (cold, n_outer 20): dC56 0.82/0.82 (H100 NVL 441 s, A100 723 s), dC54 1.00/0.95
+  (H100 385-608 s), median dH ≈ 0.01.  Kept at 20 until warm (dB410 also looked perfect cold).
+- HMC log now records n_outer/n_inner and dK/dSg/dSf per trajectory; code tarballs of the five HMC DAGs
+  refreshed (364c74b; physics unchanged) so later segments carry these fields.
+- HMC logged so far: 1,981 trajectories, 191 GPU-h.  Projection (new n_outer, observed GPU mix):
+  HMC ≈ 4,800 (dB700 ≈ 700, dB570 ≈ 1,000, dB410 ≈ 1,300, dC56 ≈ 1,000, dC54 ≈ 800) + measurements
+  ≈ 2,500 + Stage A remainder ≈ 1,100 + spent ≈ 2,700  →  ≈ 11,000 GPU-h.
