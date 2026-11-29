@@ -550,5 +550,6 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
   (data/dB570/dag_s2, cluster 43519915) resuming from traj 87 with n_outer 28.  The original dB570 DAG
   will finish streams 0, 1, 3; its eventual rescue DAG must NOT be resubmitted for stream 2.
 - Follow-up: an unrecoverable integration blow-up is fatal (QUDA aborts), so it cannot be treated as a
-  rejection.  With the larger n_outer values none has recurred; if one does, consider perturbing the seed
-  on retry (that is still a valid Markov chain: the seed only selects momenta/pseudofermions).
+  rejection.  With the larger n_outer values none has recurred.  If one does, the valid recovery is to
+  record that trajectory as rejected (keep the configuration, advance the trajectory counter and hence
+  the seed); simply re-drawing momenta for the same trajectory would bias the chain slightly.
