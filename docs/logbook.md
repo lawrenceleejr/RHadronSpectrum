@@ -553,3 +553,23 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
   rejection.  With the larger n_outer values none has recurred.  If one does, the valid recovery is to
   record that trajectory as rejected (keep the configuration, advance the trajectory counter and hence
   the seed); simply re-drawing momenta for the same trajectory would bias the chain slightly.
+
+## 2026-11-29 21:00 — Recurring clover non-HPD aborts; interrupted-trajectory recovery; HMC spikes
+- dB410 s3 node h_s3_3 failed 3× with "Clover trlog has returned nan" (crash during traj 160 even at
+  n_outer 28; deterministic seed → every retry replays it).  Implemented recovery (c9e7d3e, CPU-tested
+  with stubbed QUDA): each trajectory is marked in flight in the checkpoint; a resume that finds the mark
+  logs that trajectory as rejected ("lost": true), keeps the configuration and advances the counter/seed;
+  abort after 5 consecutive.  Crash = proposal rejected with probability ≈ 1; eviction = proposal-
+  independent rejection; both keep the target distribution invariant.  All five HMC DAGs' code refreshed.
+  dB410 s3 (traj 159 → 160) and dB570 s2 (87 → 88) checkpoints marked in flight by hand (both idle).
+- Exactness check <exp(-dH)> (must be 1): dB700 1.07 ± 0.19 (new code), dB570 0.80 ± 0.11, dB410 0.76 ± 0.12,
+  dC56 1.6 ± 0.6 — no significant violation.
+- Spikes persist at n_outer 28: dB570 s0 traj 215 dH 8.4e17 (dK 8.4e17 — momenta exploded), s3 traj 240
+  dH 4.9e5; 18% of dB570 trajectories have dH > 5.  Classic Wilson-fermion MD instability from near-zero
+  modes; rejected, so the chain stays exact, but acceptance is limited to ~0.55-0.65 (dB570 n_outer 28:
+  0.57 over 107 traj; dB700 n_outer 20: 0.68 over 80; dB410: 16 traj).  β = 2.05: no spikes (dC56 warm
+  acceptance 0.42, mean dH 0.83 → n_outer 24).
+- Decision: continue (exact chain); measure integrated autocorrelation times (plaquette, topological charge,
+  pion correlator) after thermalisation and implement Hasenbusch mass preconditioning (custom ratio
+  monomial; PyQUDA lacks one) only if τ_int makes the 10-trajectory spacing inadequate.
+- HMC throughput is fair-share limited (effective priority 45,600; 4 HMC jobs running).
