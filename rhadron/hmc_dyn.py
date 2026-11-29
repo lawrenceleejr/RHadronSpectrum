@@ -11,6 +11,7 @@ import os
 import time
 from math import exp
 
+import h5py
 import numpy as np
 
 from .gauge import io
@@ -53,19 +54,47 @@ def run(ens, outdir, until, start=None, log=print):
 
     ck = os.path.join(outdir, f"{tag}_s{ens.get('stream', 0)}_ckpt.h5")
     traj = 0
+    meta = {"ensemble": tag, "beta": ens["beta"], "kappa_ud": ens["kappa_ud"], "kappa_s": ens["kappa_s"],
+            "csw": csw, "ens_hash": io.config_hash(ens), "git_sha": io.git_sha()}
+    lost_rec = None
     if os.path.exists(ck) or (start and os.path.exists(start)):
         U, at = io.load_gauge(ck if os.path.exists(ck) else start)
         traj = int(at["traj"])
+        # A trajectory still marked in flight was interrupted: either the job was evicted or QUDA aborted
+        # (e.g. "Clover trlog has returned nan" when an unstable integration drives the clover term
+        # non-HPD).  Count it as a rejected trajectory: keep the configuration and advance the counter
+        # (hence the seed).  A crash is a proposal that would be rejected with probability ~1; an eviction
+        # is a proposal-independent rejection; both leave the target distribution invariant.  Re-drawing
+        # momenta for the same trajectory instead would bias the chain.
+        n_lost = int(at.get("n_lost", 0))
+        if int(at.get("inflight", -1)) == traj + 1:
+            n_lost += 1
+            if n_lost > int(h.get("max_lost", 5)):
+                raise RuntimeError(f"{n_lost} consecutive interrupted trajectories at {traj}: configuration suspect")
+            traj += 1
+            lost_rec = {"traj": traj, "dH": None, "accept": False, "warm": False, "exp_mdH": 0.0, "sec": 0.0,
+                        "lost": True, "n_lost": n_lost,
+                        "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"])}
+            io.save_gauge(ck, U, {**meta, "traj": traj, "n_lost": n_lost}, precision="double")
+            log(f"trajectory {traj} was interrupted (crash or eviction): counted as rejected", flush=True)
+        else:
+            n_lost = 0
         gauge = core.LatticeGauge(li, evenodd(U, [1, 2, 3, 4]))
         log(f"resume at trajectory {traj}", flush=True)
     else:
+        n_lost = 0
         gauge = core.LatticeGauge(li)  # cold start
     hmc.initialize(int(ens.get("seed", 1)) * 100003 + 1009 * int(ens.get("stream", 0)) + traj, gauge)
     tau = float(h.get("tau", 1.0))
-    meta = {"ensemble": tag, "beta": ens["beta"], "kappa_ud": ens["kappa_ud"], "kappa_s": ens["kappa_s"],
-            "csw": csw, "ens_hash": io.config_hash(ens), "git_sha": io.git_sha()}
     logf = open(os.path.join(outdir, f"{tag}_s{ens.get('stream', 0)}_hmc_log_from{traj:05d}.jsonl"), "a")  # one file per segment
+    if lost_rec:
+        logf.write(json.dumps(lost_rec) + "\n")
+        logf.flush()
     while traj < until:
+        if os.path.exists(ck):  # mark the trajectory in flight (cleared by the rewrite after it completes)
+            with h5py.File(ck, "a") as f:
+                f.attrs["inflight"] = traj + 1
+                f.attrs["n_lost"] = n_lost
         t0 = time.perf_counter()
         hmc.gaussMom()
         hmc.samplePhi()
@@ -91,7 +120,8 @@ def run(ens, outdir, until, start=None, log=print):
         logf.flush()
         log(json.dumps(rec), flush=True)
         U = gauge.lexico()
-        io.save_gauge(ck, U, {**meta, "traj": traj}, precision="double")
+        n_lost = 0
+        io.save_gauge(ck, U, {**meta, "traj": traj, "n_lost": 0}, precision="double")
         if traj > int(h["n_therm"]) and (traj - int(h["n_therm"])) % int(h["save_every"]) == 0:
             cfg = (traj - int(h["n_therm"])) // int(h["save_every"])
             io.save_gauge(os.path.join(outdir, f"{tag}_s{ens.get('stream', 0)}_c{cfg:04d}.h5"), U,
