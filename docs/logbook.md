@@ -537,3 +537,18 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
 - HMC logged so far: 1,981 trajectories, 191 GPU-h.  Projection (new n_outer, observed GPU mix):
   HMC ≈ 4,800 (dB700 ≈ 700, dB570 ≈ 1,000, dB410 ≈ 1,300, dC56 ≈ 1,000, dC54 ≈ 800) + measurements
   ≈ 2,500 + Stage A remainder ≈ 1,100 + spent ≈ 2,700  →  ≈ 11,000 GPU-h.
+
+## 2026-11-29 09:00 — Clean-segment acceptance; dB570 stream 2 recovered
+- First segments logging n_outer: dB700 n_outer 20 (s1, traj 161-200, V100 671 s): acceptance 0.68,
+  <min(1,e^-dH)> 0.58, median dH 0.68 → n_outer 24 for later segments (dH × 0.48).  dB410 n_outer 28:
+  16 traj only (acc 0.44, median dH 0.51) — wait for more.  No β = 2.05 segment with the new code yet.
+- dB570 DAG: node h_s2_2 (traj 81-120) failed 4×, 35 descendants futile.  Cause: the attempt that wrote
+  checkpoint traj 87 blew up during traj 88 at n_outer 16 (integration instability → clover term
+  non-HPD → QUDA "Clover trlog has returned nan" → MPI_ABORT).  The RNG seed is a deterministic function of
+  (stream, traj), so every retry replayed the same blow-up (hosts rails05, mendel-g0001, gpu053).  The
+  checkpoint itself is a valid SU(3) field (unitarity 1e-15).  Stream 2 resubmitted as its own DAG
+  (data/dB570/dag_s2, cluster 43519915) resuming from traj 87 with n_outer 28.  The original dB570 DAG
+  will finish streams 0, 1, 3; its eventual rescue DAG must NOT be resubmitted for stream 2.
+- Follow-up: an unrecoverable integration blow-up is fatal (QUDA aborts), so it cannot be treated as a
+  rejection.  With the larger n_outer values none has recurred; if one does, consider perturbing the seed
+  on retry (that is still a valid Markov chain: the seed only selects momenta/pseudofermions).
