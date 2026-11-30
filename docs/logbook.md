@@ -622,3 +622,30 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
   action must be in place well before traj 500, and the thermalisation clock should restart from the
   switch (the old action's equilibrium differs slightly).
 - dB410 s0 recovered: traj 112 logged lost, stream continues (dag_s0).
+
+## 2026-11-30 21:30 — A/B replay: rational approximation is NOT the cause; production switched
+Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
+| traj | dH old rational (n_outer 28) | dH new [5e-5,10] 16/18 (28) |
+|------|------------------------------|-----------------------------|
+| 168  | 4.825                        | 4.829                       |
+| 169  | -1.969                       | -1.970                      |
+| 170  | 6.667                        | 6.658                       |
+| 171  | 0.644                        | 0.643                       |
+| 172  | 3403                         | 3368                        |
+| 173  | 2.707                        | 2.691                       |
+- The out-of-range strange modes change dH by ~0.004: the earlier hypothesis (step-independent action
+  inconsistency) is disproved; the apparent step independence came from small samples.  dH and the
+  spikes are light-quark force integration error; the new20 variant crashed in its first trajectory
+  (clover non-HPD), i.e. the crashes are the same integration instability at larger step.
+- 16/18 poles cost +23% per trajectory (1,580 vs 1,280 s on V100) for no measurable gain.  Production
+  now uses the corrected range at the old degree: rational [12, 15, 5.0e-5, 10.0, 50] (force 2.8e-7,
+  heatbath/action 3.8e-9 relative; shipped in rhadron/data/hmc_rational_cache.json), same cost as before.
+- n_outer: dB700 24 → 28, dB570 28 → 36, dB410 28 → 40 (dH ∝ h⁴ toward acceptance ~0.6-0.7); β = 2.05
+  unchanged (dC56 24, dC54 20) pending data.  Hasenbusch (or n-th-root splitting of the light pair into
+  two rational 1-flavour monomials, available in PyQUDA) is the efficient cure if 40 steps are not enough.
+- Switch trajectories (checkpoint traj when the new ens.yaml/code took effect; running segments finish
+  with the old settings): dB700 {320, 280, 320, 280}, dB570 {271, 240, 120, 258}, dB410 {115, 175, 160, 181},
+  dC56 {40, 80, 40, 40}, dC54 {40, 40, 40}.  All ≥ 180 trajectories before n_therm = 500; given the
+  0.004 dH difference between the actions this is ample, so n_therm stays 500.
+- Lesson: copying a checkpoint from a running stream carries its in-flight mark (the first A/B attempt
+  logged traj 168 as lost and did nothing); copy only from idle streams or clear the attribute.
