@@ -10,9 +10,9 @@ shape: [48, 24, 24, 24]
 seed: 4101
 hmc:
   tau: 0.5             # PACS-CS-like trajectory length
-  n_outer: 28           # lighter than dB570: same as dB570 (16 gave 42% warm)
+  n_outer: 40           # 28: dH ~2-7 + spikes in A/B replay; 20 crashed (clover non-HPD) → 40
   n_inner: 5
-  rational: [12, 15, 7.0e-4, 32, 50]   # as PyQUDA test_hmc_clover; checked at the benchmark
+  rational: [12, 15, 5.0e-5, 10.0, 50]   # strange range covers measured spectrum [2e-4, 3] (was [7e-4, 32])
   tol: 1.0e-9
   maxiter: 20000
   n_warm_noreject: 0    # forced acceptance of large-dH trajectories made the clover term non-HPD

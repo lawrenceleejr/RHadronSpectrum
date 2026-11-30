@@ -12,7 +12,7 @@ hmc:
   tau: 0.5             # PACS-CS-like trajectory length
   n_outer: 24           # 20: warm acc 0.42, mean dH 0.83, no spikes (40 traj); x(20/24)^4 = 0.48
   n_inner: 5
-  rational: [12, 15, 7.0e-4, 32, 50]   # as PyQUDA test_hmc_clover; checked at the benchmark
+  rational: [12, 15, 5.0e-5, 10.0, 50]   # strange range covers measured spectrum [2e-4, 3] (was [7e-4, 32])
   tol: 1.0e-9
   maxiter: 20000
   n_warm_noreject: 0    # forced acceptance of large-dH trajectories made the clover term non-HPD
