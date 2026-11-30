@@ -17,6 +17,22 @@ import numpy as np
 from .gauge import io
 
 
+
+def _seed_rational_cache():
+    """Merge the pre-computed RHMC rational approximations (rhadron/data/hmc_rational_cache.json, made by
+    tools/make_rational_cache.py with PyQUDA's AlgRemez) into PyQUDA's cache so jobs skip the Remez step."""
+    rp = os.environ.get("QUDA_RESOURCE_PATH")
+    src = os.path.join(os.path.dirname(__file__), "data", "hmc_rational_cache.json")
+    if not rp or not os.path.exists(src):
+        return
+    os.makedirs(rp, exist_ok=True)
+    dst = os.path.join(rp, "hmc_param.json")
+    cache = json.load(open(dst)) if os.path.exists(dst) else {}
+    cache.update(json.load(open(src)))
+    with open(dst, "w") as f:
+        json.dump(cache, f)
+
+
 def run(ens, outdir, until, start=None, log=print):
     from pyquda.action import CloverWilsonAction, GaugeAction
     from pyquda.enum_quda import QudaVerbosity
@@ -31,6 +47,7 @@ def run(ens, outdir, until, start=None, log=print):
     os.makedirs(outdir, exist_ok=True)
     os.makedirs(os.path.join(outdir, "quda_tune"), exist_ok=True)
     core.init([1, 1, 1, 1], resource_path=os.path.join(outdir, "quda_tune"))
+    _seed_rational_cache()
     li = core.LatticeInfo([Lx, Ly, Lz, Lt], t_boundary=-1, anisotropy=1.0)
     m = lambda k: 1.0 / (2.0 * k) - 4.0  # noqa: E731
     tol, maxiter, csw = float(h.get("tol", 1e-9)), int(h.get("maxiter", 5000)), float(ens["csw"])
@@ -151,6 +168,7 @@ def spectrum(ens, start, outdir, n_max=80, n_min=25, log=print):
     h = ens["hmc"]
     os.makedirs(os.path.join(outdir, "quda_tune"), exist_ok=True)
     core.init([1, 1, 1, 1], resource_path=os.path.join(outdir, "quda_tune"))
+    _seed_rational_cache()
     li = core.LatticeInfo([Lx, Ly, Lz, Lt], t_boundary=-1, anisotropy=1.0)
     m = lambda k: 1.0 / (2.0 * k) - 4.0  # noqa: E731
     tol, maxiter, csw = float(h.get("tol", 1e-9)), int(h.get("maxiter", 5000)), float(ens["csw"])
