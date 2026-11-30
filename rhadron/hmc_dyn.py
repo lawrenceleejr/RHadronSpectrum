@@ -131,3 +131,71 @@ def run(ens, outdir, until, start=None, log=print):
                           {**meta, "traj": traj, "cfg": cfg, "stream": ens.get("stream", 0), "plaq": plaq,
                            "sweeps": traj}, precision="single")
     logf.close()
+
+
+def spectrum(ens, start, outdir, n_max=80, n_min=25, log=print):
+    """Diagnostic: extreme eigenvalues of the even-odd preconditioned M^dag M (QUDA kappa normalisation,
+    MATPC_EVEN_EVEN_ASYMMETRIC, exactly the operator the HMC monomials use) for the light and strange
+    quarks on one configuration.  lambda_max by power iteration, lambda_min by inverse iteration (CG);
+    both are bounds approached from inside, so lambda_min is an upper bound on the true minimum.
+    Compare with the strange rational-approximation range ens.hmc.rational[2:4]."""
+    from pyquda.action import CloverWilsonAction, GaugeAction
+    from pyquda.enum_quda import QudaPrecision as QP
+    from pyquda.field import LatticeFermion, evenodd
+    from pyquda.hmc import HMC, O4Nf5Ng0V
+    from pyquda.quda import MatDagMatQuda, invertQuda
+    from pyquda_utils import core
+    from pyquda_utils.hmc_param import fermionRationalParam, iwasakiGaugeLoopParam
+
+    Lt, Lz, Ly, Lx = ens["shape"]
+    h = ens["hmc"]
+    os.makedirs(os.path.join(outdir, "quda_tune"), exist_ok=True)
+    core.init([1, 1, 1, 1], resource_path=os.path.join(outdir, "quda_tune"))
+    li = core.LatticeInfo([Lx, Ly, Lz, Lt], t_boundary=-1, anisotropy=1.0)
+    m = lambda k: 1.0 / (2.0 * k) - 4.0  # noqa: E731
+    tol, maxiter, csw = float(h.get("tol", 1e-9)), int(h.get("maxiter", 5000)), float(ens["csw"])
+    rp = h["rational"]
+    monos = {
+        "light": CloverWilsonAction(li, fermionRationalParam(2, *rp), m(float(ens["kappa_ud"])), 2, tol, maxiter, csw),
+        "strange": CloverWilsonAction(li, fermionRationalParam(1, *rp), m(float(ens["kappa_s"])), 1, tol, maxiter, csw),
+    }
+    for mono in monos.values():
+        mono.dirac.setPrecision(cuda=QP.QUDA_DOUBLE_PRECISION, sloppy=QP.QUDA_SINGLE_PRECISION,
+                                refinement_sloppy=QP.QUDA_SINGLE_PRECISION, precondition=QP.QUDA_SINGLE_PRECISION)
+    hmc = HMC(li, [GaugeAction(li, iwasakiGaugeLoopParam(), float(ens["beta"]))] + list(monos.values()), O4Nf5Ng0V(1))
+    U, at = io.load_gauge(start)
+    gauge = core.LatticeGauge(li, evenodd(U, [1, 2, 3, 4]))
+    hmc.initialize(12345, gauge)
+    out = {"ensemble": ens["tag"], "traj": int(at["traj"]), "plaq": float(hmc.plaquette()[0]),
+           "rational_range": [float(rp[2]), float(rp[3])]}
+    for name, mono in monos.items():
+        mono.updateClover()
+        ip = mono.invert_param
+        v, w = LatticeFermion(li), LatticeFermion(li)
+
+        mono.sampleEta()
+        v.even = mono.eta.even.copy()
+        v.even *= 1.0 / v.even.norm2() ** 0.5
+        lam_max = []
+        for _ in range(n_max):
+            MatDagMatQuda(w.even_ptr, v.even_ptr, ip)
+            n = w.even.norm2() ** 0.5
+            lam_max.append(n)
+            v.even = w.even.copy()
+            v.even *= 1.0 / n
+        mono.sampleEta()
+        v.even = mono.eta.even.copy()
+        v.even *= 1.0 / v.even.norm2() ** 0.5
+        lam_min = []
+        for _ in range(n_min):
+            invertQuda(w.even_ptr, v.even_ptr, ip)
+            n = w.even.norm2() ** 0.5
+            lam_min.append(1.0 / n)
+            v.even = w.even.copy()
+            v.even *= 1.0 / n
+        out[name] = {"lambda_max": lam_max[-1], "lambda_max_hist": lam_max[-5:],
+                     "lambda_min": lam_min[-1], "lambda_min_hist": lam_min[-5:]}
+        log(json.dumps({name: out[name]}), flush=True)
+    with open(os.path.join(outdir, f"{ens['tag']}_spectrum_t{out['traj']:05d}.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    return out

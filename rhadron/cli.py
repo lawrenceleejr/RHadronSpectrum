@@ -206,6 +206,12 @@ def cmd_glue(a):
         print(f"{name} {time.time() - t0:.0f}s", flush=True)
 
 
+def cmd_hmcspec(a):
+    from . import hmc_dyn
+    ens = yaml.safe_load(open(a.ensemble))
+    hmc_dyn.spectrum(ens, a.start, a.outdir)
+
+
 def cmd_hmc(a):
     from . import hmc_dyn
 
@@ -259,8 +265,12 @@ def main(argv=None):
     hm.add_argument("--until", type=int, required=True, help="absolute trajectory count")
     hm.add_argument("--start", default=None)
     hm.add_argument("--outdir", default="out")
+    hs = sub.add_parser("hmcspec", help="diagnostic: extreme eigenvalues of the HMC fermion operators")
+    hs.add_argument("--ensemble", required=True)
+    hs.add_argument("--start", required=True)
+    hs.add_argument("--outdir", default="out")
     a = p.parse_args(argv)
-    {"hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
+    {"hmcspec": cmd_hmcspec, "hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
      "contract": cmd_contract}[a.cmd](a)
 
 
