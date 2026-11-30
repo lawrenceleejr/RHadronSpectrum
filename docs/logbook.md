@@ -573,3 +573,25 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
   pion correlator) after thermalisation and implement Hasenbusch mass preconditioning (custom ratio
   monomial; PyQUDA lacks one) only if τ_int makes the 10-trajectory spacing inadequate.
 - HMC throughput is fair-share limited (effective priority 45,600; 4 HMC jobs running).
+
+## 2026-11-30 09:30 — Recovery working; first-trajectory gap fixed; spectrum diagnostic; calendar
+- Interrupted-trajectory recovery fired correctly: dB410 s3 traj 160 and dB570 s2 traj 88 logged "lost";
+  dB570 s2 then ran 89-94 and crashed in 95 (marked → next retry recovers).
+- Gap found: DAG jobs receive the checkpoint as --start in the job directory, so out/<ckpt> did not exist
+  and the first trajectory of each job was never marked.  dB410 s0 crashed in its first trajectory (112)
+  four times → node h_s0_2 failed, 35 futile.  Fixed (65c155d: copy the start checkpoint to outdir on
+  resume; tested with a DAG-like job layout), DAG code refreshed, dB410 s0 marked (112) and resubmitted
+  as its own DAG (data/dB410/dag_s0, cluster 43583565).  All other streams scanned: none left unmarked.
+- Acceptance (n_outer-logging segments): dB700 n_outer 24: 0.68 (120 traj; same as at 20), <exp(-dH)>
+  0.89 ± 0.06; dB570 28: 0.56 (116), 0.80 ± 0.10, 3% dH > 5; dB410 28: 0.33 (57), 0.63 ± 0.13, 21% dH > 5;
+  dC56 20: 0.42 (40).  Acceptance does not respond to step size and <exp(-dH)> is ~3σ low combined:
+  suspect a step-size-independent inconsistency rather than integration error.
+- Strange rational approximation (12/15 poles on [7e-4, 32]) is accurate inside the range (force 4.6e-8,
+  heatbath/action 4e-10 relative) but degrades fast outside (x = 200: 1.7e-2; x = 1e-4: 2.2e-2).  Near-non-HPD
+  clover terms (the abort we see) make A_ee^{-1} large and can push λ_max(M̂†M̂) beyond 32.  New diagnostic
+  `rhadron hmcspec` (power / inverse iteration on the exact HMC operator): jobs 43583589 on dB410 s1/s3,
+  dB570 s0, dB700 s0, dC56 s1.  If λ outside [7e-4, 32] → widen range + raise degree; replay-test.
+- Plaquette still drifting (dB700 0.5715 → 0.5700 over traj 40-280, slowing): n_therm cannot be cut yet.
+- Calendar: HMC is fair-share limited (~4-9 HMC jobs running).  Last 24 h: dB700 ≈ 160 traj, dB570 ≈ 120,
+  dB410 ≈ 40, dC56 ≈ 40, dC54 0.  At these rates dB410 needs ~5 weeks to finish thermalisation and
+  ~3 more months for 1000 production trajectories per stream; dB700 ~1 month in total.  Reported to user.
