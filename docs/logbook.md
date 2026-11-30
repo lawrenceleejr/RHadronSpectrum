@@ -595,3 +595,30 @@ Replays from dB570 s2 traj 80, identical seeds, 4 trajectories each (V100):
 - Calendar: HMC is fair-share limited (~4-9 HMC jobs running).  Last 24 h: dB700 ≈ 160 traj, dB570 ≈ 120,
   dB410 ≈ 40, dC56 ≈ 40, dC54 0.  At these rates dB410 needs ~5 weeks to finish thermalisation and
   ~3 more months for 1000 production trajectories per stream; dB700 ~1 month in total.  Reported to user.
+
+## 2026-11-30 14:00 — Root cause of the HMC inconsistency: strange spectrum below the rational range
+`rhadron hmcspec` (power / inverse iteration on the exact HMC operator, even-even preconditioned M̂†M̂,
+κ-normalised) on thermalised configurations:
+| config        | strange λ_min | strange λ_max | light λ_min |
+|---------------|---------------|---------------|-------------|
+| dB410 s1 t160 | 2.01e-4       | 2.98          | 1.29e-5     |
+| dB410 s3 t160 | 1.98e-4       | 2.83          | 1.49e-5     |
+| dB570 s0 t240 | 2.20e-4       | 2.91          | 2.72e-5     |
+| dB700 s0 t280 | 2.36e-4       | 2.80          | 7.40e-5     |
+- The strange rational approximation used range [7e-4, 32] (copied from PyQUDA's β = 7.4, 4⁴×8 example):
+  the lowest strange modes lie ~3× below its lower bound, where its relative error is ~1e-3-1e-2.  The
+  HMC evaluates the strange action with the force rational (use_force_param=True), so the action is
+  inconsistent with the pseudofermion heatbath in the low modes → step-size-independent dH, acceptance
+  that does not respond to n_outer, <exp(-dH)> < 1, and a (small) bias in the sampled distribution.
+  Consistent with am_s ≈ 0.037 → λ_min ~ 1-2e-4.  The light pair is exact (no rational), unaffected.
+- New strange approximation: range [5e-5, 10], degrees 16 (force/action, rel. error 1.4e-9) and 18
+  (heatbath, 7.2e-11), Remez precision 80; covers [2e-4, 3] with a factor 4 / 3 margin.  Pre-computed with
+  tools/make_rational_cache.py (validated: reproduces the job-cached old coefficients bit for bit) and
+  shipped as rhadron/data/hmc_rational_cache.json, merged into PyQUDA's cache at job start (927f6d5).
+  +3 multishift vectors (~+1.2 GB at 32³×64).
+- A/B replay from dB410 s1 traj 160, identical seeds (cluster 43595634): old rational n_outer 28 / new
+  rational 28 / new rational 20, 6 trajectories each.  Production ens.yaml unchanged until it reports.
+- Consequence for physics: all trajectories so far are thermalisation (≤ traj 280 of 500); the corrected
+  action must be in place well before traj 500, and the thermalisation clock should restart from the
+  switch (the old action's equilibrium differs slightly).
+- dB410 s0 recovered: traj 112 logged lost, stream continues (dag_s0).
