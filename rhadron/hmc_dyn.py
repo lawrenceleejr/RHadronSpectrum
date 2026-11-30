@@ -79,6 +79,9 @@ def run(ens, outdir, until, start=None, log=print):
             log(f"trajectory {traj} was interrupted (crash or eviction): counted as rejected", flush=True)
         else:
             n_lost = 0
+        if not os.path.exists(ck):  # DAG jobs receive the checkpoint as --start: copy it to outdir now so the
+            # first trajectory of this job is marked in flight too
+            io.save_gauge(ck, U, {**meta, "traj": traj, "n_lost": n_lost}, precision="double")
         gauge = core.LatticeGauge(li, evenodd(U, [1, 2, 3, 4]))
         log(f"resume at trajectory {traj}", flush=True)
     else:
