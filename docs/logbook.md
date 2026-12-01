@@ -649,3 +649,13 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
   0.004 dH difference between the actions this is ample, so n_therm stays 500.
 - Lesson: copying a checkpoint from a running stream carries its in-flight mark (the first A/B attempt
   logged traj 168 as lost and did nothing); copy only from idle streams or clear the attribute.
+
+## 2026-12-01 15:20 — Acceptance with the new step sizes
+- dB700 n_outer 28: 80 traj, acceptance 0.93, <exp(-dH)> 0.98 ± 0.02, median dH 0.01, no spikes, 442 s/traj
+  (median over GPUs).  Kept at 28 (margin against blow-ups) although above the 75-85% target.
+- dB570 n_outer 36: 40 traj, acceptance 0.75, <exp(-dH)> 1.08 ± 0.18, median dH 0.13, 3% dH > 5, 660 s/traj.
+- dB410 (40), dC56 (24), dC54 (20): no segment with the new settings finished yet.
+- dC56 s1 traj 80 spectrum: strange λ ∈ [2.5e-4, 2.65], light λ_min 1.1e-4 — inside the new strange range
+  [5e-5, 10].
+- No stuck streams: recent node failures (dB410 s0 h_s0_2 ×2, dB570 h_s2_4, dB410 h_s3_4) are retried and
+  recovered via the lost-trajectory mechanism.
