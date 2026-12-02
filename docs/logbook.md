@@ -659,3 +659,15 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
   [5e-5, 10].
 - No stuck streams: recent node failures (dB410 s0 h_s0_2 ×2, dB570 h_s2_4, dB410 h_s3_4) are retried and
   recovered via the lost-trajectory mechanism.
+
+## 2026-12-02 15:30 — Stage B stalled ~2 days by an OSDF outage; jobs released
+- All 12 Stage B HMC jobs (and 6 qA60 / 12 qA62 measurement jobs) were held with code 13: the OSDF director
+  reported "no origins found" for the container image (ospool/uc-shared namespace).  The director serves the
+  path again (HTTP 307).  ap23 wraps job PeriodicRelease as (NumHolds ≤ 4) && code ∉ {46, 47} &&
+  ReqPeriodicRelease, so after five quick holds nothing auto-released (and our code-47 release never worked).
+  Released by hand; persist.sh (every 6 h) now releases this project's jobs held for transfer errors
+  (codes 12/13, NumHolds < 30, Iwd under /scratch/llee/rhadron only).
+- Acceptance with current settings: dB700 n_outer 28: 0.93 (80 traj), dB570 36: 0.75 (40), dC54 20: 0.99
+  (80 traj, <exp(-dH)> 1.00 ± 0.01, 901 s/traj); dB410 40 and dC56 24: no segment yet.
+- Streams: dB700 {360, 280, 320, 320}, dB570 {271, 240, 160, 280}, dB410 {115, 175, 168, 181},
+  dC56 {40, 80, 40, 40}, dC54 {40, 40, 80, 40}.  No stream has a node failed 4× in the current DAGs.

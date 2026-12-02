@@ -25,4 +25,12 @@ rsync -a "$S/data/render/" "$P/renders/"
 rsync -a --prune-empty-dirs --include='*/' --include='*dag*/**.dag*' --include='*dag*/**.sub' --include='*dag*/**.yaml' \
       --include='*dag*/**.config' --include='*dag*/**.out' --include='*dag*/**.err' --include='*dag*/**.log' \
       --include='*/logs/**' --exclude='*' ./ "$P/workflows/"
+# Release this project's jobs held by transient file-transfer errors (codes 12/13, e.g. OSDF origin
+# outages).  ap23 caps automatic release at NumHolds <= 4, so a burst of holds otherwise strands jobs.
+# Only jobs under /scratch/llee/rhadron are touched.
+n_rel=$(condor_q llee -constraint 'JobStatus == 5 && (HoldReasonCode == 12 || HoldReasonCode == 13) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' -af ClusterId 2>/dev/null | wc -l)
+if [ "$n_rel" -gt 0 ]; then
+  condor_release -constraint 'JobStatus == 5 && (HoldReasonCode == 12 || HoldReasonCode == 13) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' >/dev/null 2>&1
+  echo "released $n_rel rhadron jobs held for transfer errors"
+fi
 echo "== $(date -u +%FT%TZ) persist done; home $(du -sh "$P" | cut -f1)"
