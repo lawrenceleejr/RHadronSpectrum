@@ -671,3 +671,18 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
   (80 traj, <exp(-dH)> 1.00 ± 0.01, 901 s/traj); dB410 40 and dC56 24: no segment yet.
 - Streams: dB700 {360, 280, 320, 320}, dB570 {271, 240, 160, 280}, dB410 {115, 175, 168, 181},
   dC56 {40, 80, 40, 40}, dC54 {40, 40, 80, 40}.  No stream has a node failed 4× in the current DAGs.
+
+## 2026-12-03 15:30 — HMC running again after the OSDF release; acceptance with current settings
+| ensemble | n_outer | traj | acceptance | <exp(-dH)>  | dH > 5 | lost | median s/traj |
+|----------|---------|------|------------|-------------|--------|------|---------------|
+| dB700    | 28      | 120  | 0.92       | 0.98 ± 0.02 | 0.00   | 0    | 452           |
+| dB570    | 36      | 86   | 0.77       | 0.97 ± 0.10 | 0.01   | 1    | 1571          |
+| dB410    | 40      | 40   | 0.62       | 0.93 ± 0.17 | 0.07   | 4    | 915           |
+| dC56     | 24      | 120  | 0.88       | 0.99 ± 0.05 | 0.00   | 0    | 1045          |
+| dC54     | 20      | 160  | 0.98       | 1.00 ± 0.01 | 0.00   | 0    | 913           |
+- Exactness consistent with 1 everywhere; dB410 ≥ 0.5 at n_outer 40, so no n-th-root split for now.
+  Lost-trajectory recovery fired 5 times (crash/eviction), no stuck streams; no held jobs.
+- Streams: dB700 {360, 280, 360, 320}, dB570 {278, 280, 160, 280}, dB410 {120, 200, 174, 189},
+  dC56 {80, 120, 40, 80}, dC54 {80, 80, 80, 40}.  Completion estimate given to the user (2026-12-03):
+  quenched results ~1-2 weeks; dynamical (physical) prediction ~6-7 months at current fair-share rates
+  (dB410 ~5 months, dC56 ~7 months), options: PACS-CS configs via ILDG, 50 cfgs/stream, dedicated GPUs.
