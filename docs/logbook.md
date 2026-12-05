@@ -686,3 +686,19 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
   dC56 {80, 120, 40, 80}, dC54 {80, 80, 80, 40}.  Completion estimate given to the user (2026-12-03):
   quenched results ~1-2 weeks; dynamical (physical) prediction ~6-7 months at current fair-share rates
   (dB410 ~5 months, dC56 ~7 months), options: PACS-CS configs via ILDG, 50 cfgs/stream, dedicated GPUs.
+
+## 2026-12-05 15:40 — dB410 DAG exhausted retries; in-job crash restart; quenched measurements done
+- dB410 main DAG: nodes h_s1_5, h_s2_4, h_s3_4 (and earlier h_s0_2) failed 4×, 133 futile.  The lost-
+  trajectory recovery worked on every retry, but dB410 aborts (clover non-HPD; "Solver appears to have
+  diverged with residual nan") often enough that 4 consecutive attempts crash.  Each crash also cost a
+  full requeue.  Fix (e68b051, tested end-to-end with stub QUDA packages): `rhadron hmc` runs the segment
+  in a child process and restarts it after an abort (≤ 20 per job); the child records the interrupted
+  trajectory as rejected.  All HMC DAG code refreshed.  dB410 streams 1-3 resubmitted as one DAG
+  (data/dB410/dag_s123, cluster 44102470, RETRY 10) from checkpoints {238, 178, 199}.
+- Acceptance: dB700 (28) 0.93 over 480 traj, <exp(-dH)> 1.01; dB570 (36) 0.67 (230), 0.92, 5 lost; dB410
+  (40) 0.52 (97), 1.00, 9% dH > 5, 10 lost; dC56 (24) 0.80 (320), 1.06; dC54 (20) 0.94 (400), 1.00.
+- Streams: dB700 {480, 400, 400, 400}, dB570 {306, 320, 200, 320}, dB410 {131, 238, 178, 199},
+  dC56 {120, 160, 120, 120}, dC54 {160, 120, 120, 120}.
+- Quenched: qA60 quark complete except 4 OOM nodes (rescue DAG 44102476, GPU floor raised to 20 GB);
+  qA60 re-contraction (cross-correlators) and qA62 quark complete; qA62 enlarged R-glueball basis 18/136.
+  M4 re-analysis of qA60 with all data started (results/qA60_M4_v2_unblinded.json).
