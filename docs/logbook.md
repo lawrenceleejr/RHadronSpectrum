@@ -702,3 +702,19 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
 - Quenched: qA60 quark complete except 4 OOM nodes (rescue DAG 44102476, GPU floor raised to 20 GB);
   qA60 re-contraction (cross-correlators) and qA62 quark complete; qA62 enlarged R-glueball basis 18/136.
   M4 re-analysis of qA60 with all data started (results/qA60_M4_v2_unblinded.json).
+
+## 2026-12-05 — qA60 (β = 6.0) M4 with full statistics, enlarged R-glueball basis and 4×4 cross-correlators
+- results/qA60_M4_v2_unblinded.json: 583 configurations (was 293), S/N t_max cut, matched configurations.
+  R-glueball (HYP2, T1g⁻) aE = 0.7615(93) (was 0.7686(43) on the 2-level basis; larger, more honest error from
+  the enlarged modal basis).  Median R-hadron splitting error 0.099 → 0.086 r0 on the 96 common channels;
+  cross-correlator GEVP channels (rmeson_x) reach ~0.06 r0.
+- Lightest quark mass (m_π ≈ 520 MeV): 1⁻ ud R-meson +0.294(63) r0, 0⁻ +0.321(57) r0 above the R-glueball.
+- Quenched chiral extrapolation, linear in (r0 m_π)² over m_π ≈ 520-840 MeV to r0 m_π = 0.350
+  (results/qA60_M4_v2_chiral.json; figure results/visuals/qA60_chiral_rmeson.pdf):
+  ud 1⁻ +0.10(10) r0 = +41(40) MeV; ud 0⁻ +0.13(10) r0 = +52(39) MeV; us 0⁻ +122(46), us 1⁻ +139(60) MeV;
+  ss 0⁻/1⁻ +187(39)/+192(48) MeV; P-wave ud 0⁺/1⁺ +398(62)/+452(48) MeV; R-baryons: flavour singlet ½
+  +408(66), octet ½ +508(52), octet 3/2 +628(56) MeV.  Errors treat the three κ as independent (they share
+  configurations: correlated fit pending; χ² ≈ 0 suggests the errors are overestimated).
+- Interpretation: at β = 6.0, quenched, the R-glueball is the lightest state; the S-wave R-mesons
+  extrapolate to ~1σ above it.  The ordering at the physical point is not yet decisive at this spacing.
+  Continuum: qA62 awaits the enlarged R-glueball basis (18/136); qA57 has gluelumps only.
