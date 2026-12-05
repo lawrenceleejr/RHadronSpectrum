@@ -213,11 +213,36 @@ def cmd_hmcspec(a):
 
 
 def cmd_hmc(a):
-    from . import hmc_dyn
-
+    """Run the HMC segment in a child process and restart it after a fatal QUDA abort (clover term
+    non-HPD, solver diverged to NaN: MPI_ABORT kills the process).  The restarted child finds the
+    trajectory still marked in flight in the checkpoint and records it as rejected (hmc_dyn.run), so a
+    crash costs one QUDA start-up instead of a trip back through the HTCondor queue."""
     ens = yaml.safe_load(open(a.ensemble))
     ens["stream"] = a.stream
-    hmc_dyn.run(ens, a.outdir, a.until, start=a.start)
+    if os.environ.get("RHADRON_HMC_CHILD"):
+        from . import hmc_dyn
+        hmc_dyn.run(ens, a.outdir, a.until, start=a.start)
+        return 0
+    import subprocess
+
+    import h5py
+    ck = os.path.join(a.outdir, f"{ens['tag']}_s{a.stream}_ckpt.h5")
+    max_crash = int(ens["hmc"].get("max_crash_per_job", 20))
+    argv = [sys.executable, "-u", "-m", "rhadron.cli", "hmc", "--ensemble", a.ensemble, "--stream", str(a.stream),
+            "--until", str(a.until), "--outdir", a.outdir] + (["--start", a.start] if a.start else [])
+    crashes = 0
+    while True:
+        rc = subprocess.run(argv, env={**os.environ, "RHADRON_HMC_CHILD": "1"}).returncode
+        traj = -1
+        if os.path.exists(ck):
+            with h5py.File(ck, "r") as f:
+                traj = int(f.attrs["traj"])
+        if rc == 0 and traj >= a.until:
+            return 0
+        crashes += 1
+        print(f"hmc child exited rc={rc} at checkpoint trajectory {traj}; restart {crashes}/{max_crash}", flush=True)
+        if crashes >= max_crash:
+            return 1
 
 
 def main(argv=None):
@@ -270,7 +295,7 @@ def main(argv=None):
     hs.add_argument("--start", required=True)
     hs.add_argument("--outdir", default="out")
     a = p.parse_args(argv)
-    {"hmcspec": cmd_hmcspec, "hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
+    return {"hmcspec": cmd_hmcspec, "hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
      "contract": cmd_contract}[a.cmd](a)
 
 
