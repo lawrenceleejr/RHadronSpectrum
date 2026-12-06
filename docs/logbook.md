@@ -718,3 +718,14 @@ Replay from dB410 s1 traj 167 (identical seeds; V100), 6 trajectories:
 - Interpretation: at β = 6.0, quenched, the R-glueball is the lightest state; the S-wave R-mesons
   extrapolate to ~1σ above it.  The ordering at the physical point is not yet decisive at this spacing.
   Continuum: qA62 awaits the enlarged R-glueball basis (18/136); qA57 has gluelumps only.
+
+## 2026-12-06 — Electric charges of the lightest states (user request)
+Gluino Q = 0 (colour octet, Majorana), so Q = light-quark charge.  Lattice channels → physical states:
+R-glueball g̃g: 0.  `ud` R-meson (connected, isovector): g̃ud̄ (+1), g̃(uū−dd̄)/√2 (0), g̃dū (−1); the
+isoscalar g̃(uū+dd̄)/√2 (0) needs disconnected diagrams (not computed).  `us`: g̃us̄ (+1), g̃ds̄ (0) and
+antiparticles g̃sū (−1), g̃sd̄ (0).  `ss` (connected): g̃ss̄ (0).  R-baryon flavour octet from uud: g̃uud (+1),
+g̃udd (0); flavour singlet g̃uds (0); anti-R-baryons opposite charge.  The lattice is isospin symmetric
+(m_u = m_d, no QED): members of a multiplet are degenerate here; real splittings are a few MeV (cf.
+B⁰−B⁺ = 0.3 MeV, D⁺−D⁰ = 4.8 MeV) and are not computed.
+Figures: results/visuals/qA60_levels_charge.pdf (level diagram coloured by charge content) and
+qA60_chiral_rmeson.pdf (charges added to labels).

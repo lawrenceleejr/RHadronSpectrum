@@ -14,9 +14,9 @@ x = {k: (v * r0) ** 2 for k, v in mpi.items()}
 xphys = 0.35 ** 2
 fig, ax = plt.subplots(figsize=(4.2, 3.0))
 ax.axhline(0, color="0.6", lw=0.6)
-ax.text(2.0, 0.02 * MeV, "R-glueball", color="0.45", fontsize=8, va="bottom")
-for ch, col, lab, dy in (("ud/1m", "#1f4e79", r"$\tilde g q\bar q$  $1^-$", 14), ("ud/0m", "#7aa6d6", r"$\tilde g q\bar q$  $0^-$", -2),
-                         ("us/1m", "#a33b20", r"$\tilde g q\bar s$  $1^-$", -12)):
+ax.text(2.0, 0.02 * MeV, r"R-glueball $\tilde g g$  $Q=0$", color="0.45", fontsize=8, va="bottom")
+for ch, col, lab, dy in (("ud/1m", "#1f4e79", r"$\tilde g q\bar q$ $1^-$  $Q=\pm1,0$", 14), ("ud/0m", "#7aa6d6", r"$\tilde g q\bar q$ $0^-$  $Q=\pm1,0$", -2),
+                         ("us/1m", "#a33b20", r"$\tilde g q\bar s$ $1^-$  $Q=\pm1,0$", -12)):
     pts = []
     for l in ("l1", "l2", "l3"):
         v = new["channels"][f"HYP2/rmeson_x/{l}/{ch}"]
@@ -36,7 +36,7 @@ ax.axvline(xphys, color="0.75", lw=0.5, ls=":")
 ax.text(xphys + 0.05, ax.get_ylim()[1] * 0.95, r"physical $m_\pi$", color="0.5", fontsize=7, va="top")
 ax.set_xlabel(r"$(r_0 m_\pi)^2$")
 ax.set_ylabel(r"$E - E_{\rm R\text{-}glueball}$  [MeV]")
-ax.set_xlim(0, 5.6)
+ax.set_xlim(0, 6.6)
 for s in ("top", "right"): ax.spines[s].set_visible(False)
 fig.savefig("qA60_chiral_rmeson.pdf", bbox_inches="tight")
 fig.savefig("qA60_chiral_rmeson.png", dpi=200, bbox_inches="tight")
