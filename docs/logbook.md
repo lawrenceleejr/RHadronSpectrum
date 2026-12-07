@@ -729,3 +729,22 @@ g̃udd (0); flavour singlet g̃uds (0); anti-R-baryons opposite charge.  The lat
 B⁰−B⁺ = 0.3 MeV, D⁺−D⁰ = 4.8 MeV) and are not computed.
 Figures: results/visuals/qA60_levels_charge.pdf (level diagram coloured by charge content) and
 qA60_chiral_rmeson.pdf (charges added to labels).
+
+## 2026-12-07 — Correlated chiral fits (β = 6.0); dB410 instability; light_split option
+- M4 now stores the jackknife samples of each splitting (common bins).  qA60 re-run with 586 cfgs
+  (results/qA60_M4_v3_unblinded.json).  New rhadron/analysis/chiral.py: linear in (r0 m_π)², full
+  jackknife covariance across the three κ (neighbouring κ correlated 0.8-0.99), stat error from jackknife
+  refits, fit-window systematic propagated as fully correlated through the extrapolation weights.
+  results/qA60_M4_v3_chiral_corr.json (physical point, quenched β = 6.0):
+  g̃qq̄ 1⁻ +0.120(23)(65) r0 = +48 ± 27 MeV (uncorrelated fit: ±37); 0⁻ +52 ± 24; g̃qs̄ 0⁻ +121 ± 30,
+  1⁻ +136 ± 42; g̃ss̄ 0⁻/1⁻ +188 ± 23 / +193 ± 30; g̃qq̄ 0⁺/1⁺ +390 ± 44 / +457 ± 26; R-baryons singlet ½
+  +411 ± 56, octet ½ +508 ± 38, octet 3/2 +626 ± 44 MeV.  χ²/dof ≤ 1.6.  Statistical errors are now small
+  (~9 MeV for g̃qq̄ 1⁻); the fit-window systematic dominates.  Light R-mesons 1.8-2.2σ above the R-glueball.
+  Figures updated (correlated fits): results/visuals/qA60_chiral_rmeson.pdf, qA60_levels_charge.pdf.
+- dB410 (n_outer 40): acceptance 0.41 over 327 traj, 18% dH > 5, 126 lost trajectories (63 clover non-HPD
+  aborts, 21 solver divergences): integration instability at this pion mass.  Implemented light_split = 2
+  (n-th root trick, two 1-flavour rational monomials at κ_ud, rational_light) — default unchanged;
+  light-spectrum rational on [5e-7, 10] being computed; A/B replay before production.
+  dB410 s0 held at the 20 h limit (code 47) → released; persist.sh now also releases HMC code-47 holds.
+- HMC streams: dB700 {680, 600, 440, 560} (production), dB570 {440, 480, 280, 480}, dB410 {160, 360, 255, 320},
+  dC56 {240 ×4}, dC54 {280, 280, 280, 240}.  qA62 enlarged R-glueball basis 31/136.

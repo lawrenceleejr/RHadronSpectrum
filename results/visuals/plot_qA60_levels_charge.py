@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 sty = glob.glob("/home/llee/.claude/skills/synced/*/tufte-plots/assets/tufte.mplstyle")
 if sty: plt.style.use(sty[0])
 MeV = 197.327 / 0.5
-res = {(r["family"], r["channel"]): r for r in json.load(open("../qA60_M4_v2_chiral.json"))}
+res = {(r["family"], r["channel"]): r for r in json.load(open("../qA60_M4_v3_chiral_corr.json"))}
 # (key, label, charges, neutral-only?)
 states = [
     (None, r"$\tilde g g$", "R-glueball", r"$0$"),

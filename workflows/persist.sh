@@ -26,11 +26,11 @@ rsync -a --prune-empty-dirs --include='*/' --include='*dag*/**.dag*' --include='
       --include='*dag*/**.config' --include='*dag*/**.out' --include='*dag*/**.err' --include='*dag*/**.log' \
       --include='*/logs/**' --exclude='*' ./ "$P/workflows/"
 # Release this project's jobs held by transient file-transfer errors (codes 12/13, e.g. OSDF origin
-# outages).  ap23 caps automatic release at NumHolds <= 4, so a burst of holds otherwise strands jobs.
+# outages) and HMC segments held at the 20 h execute limit (code 47; they resume from the checkpoint).  ap23 caps automatic release at NumHolds <= 4, so a burst of holds otherwise strands jobs.
 # Only jobs under /scratch/llee/rhadron are touched.
-n_rel=$(condor_q llee -constraint 'JobStatus == 5 && (HoldReasonCode == 12 || HoldReasonCode == 13) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' -af ClusterId 2>/dev/null | wc -l)
+n_rel=$(condor_q llee -constraint 'JobStatus == 5 && ((HoldReasonCode == 12 || HoldReasonCode == 13) || (HoldReasonCode == 47 && regexp("^/scratch/llee/rhadron/data/d[BC][0-9]+/", Iwd))) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' -af ClusterId 2>/dev/null | wc -l)
 if [ "$n_rel" -gt 0 ]; then
-  condor_release -constraint 'JobStatus == 5 && (HoldReasonCode == 12 || HoldReasonCode == 13) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' >/dev/null 2>&1
+  condor_release -constraint 'JobStatus == 5 && ((HoldReasonCode == 12 || HoldReasonCode == 13) || (HoldReasonCode == 47 && regexp("^/scratch/llee/rhadron/data/d[BC][0-9]+/", Iwd))) && NumHolds < 30 && regexp("^/scratch/llee/rhadron/", Iwd)' >/dev/null 2>&1
   echo "released $n_rel rhadron jobs held for transfer errors"
 fi
 echo "== $(date -u +%FT%TZ) persist done; home $(du -sh "$P" | cut -f1)"
