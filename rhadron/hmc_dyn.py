@@ -52,9 +52,19 @@ def run(ens, outdir, until, start=None, log=print):
     m = lambda k: 1.0 / (2.0 * k) - 4.0  # noqa: E731
     tol, maxiter, csw = float(h.get("tol", 1e-9)), int(h.get("maxiter", 5000)), float(ens["csw"])
     rp = h["rational"]  # [order_md, order_action, ...] passed through to fermionRationalParam
-    monomials = [
-        GaugeAction(li, iwasakiGaugeLoopParam(), float(ens["beta"])),
-        CloverWilsonAction(li, fermionRationalParam(2, *rp), m(float(ens["kappa_ud"])), 2, tol, maxiter, csw),
+    # Light pair: exact 2-flavour pseudofermion (light_split 1), or the n-th root trick with two 1-flavour
+    # rational monomials det(M^dag M)^(1/2) x det(M^dag M)^(1/2) (light_split 2, rational_light covering
+    # the light spectrum), which damps the force spikes from near-zero modes (Clark & Kennedy).
+    n_split = int(h.get("light_split", 1))
+    if n_split == 1:
+        light = [CloverWilsonAction(li, fermionRationalParam(2, *rp), m(float(ens["kappa_ud"])), 2, tol, maxiter, csw)]
+    elif n_split == 2:
+        rpl = h["rational_light"]
+        light = [CloverWilsonAction(li, fermionRationalParam(1, *rpl), m(float(ens["kappa_ud"])), 1, tol, maxiter, csw)
+                 for _ in range(2)]
+    else:
+        raise ValueError("light_split must be 1 or 2")
+    monomials = [GaugeAction(li, iwasakiGaugeLoopParam(), float(ens["beta"]))] + light + [
         CloverWilsonAction(li, fermionRationalParam(1, *rp), m(float(ens["kappa_s"])), 1, tol, maxiter, csw),
     ]
     # Avoid QUDA's half-precision clover path in the multishift (RHMC) force: it aborts with
@@ -91,7 +101,7 @@ def run(ens, outdir, until, start=None, log=print):
             traj += 1
             lost_rec = {"traj": traj, "dH": None, "accept": False, "warm": False, "exp_mdH": 0.0, "sec": 0.0,
                         "lost": True, "n_lost": n_lost,
-                        "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"])}
+                        "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"]), "light_split": n_split}
             io.save_gauge(ck, U, {**meta, "traj": traj, "n_lost": n_lost}, precision="double")
             log(f"trajectory {traj} was interrupted (crash or eviction): counted as rejected", flush=True)
         else:
@@ -135,7 +145,7 @@ def run(ens, outdir, until, start=None, log=print):
         rec = {"traj": traj, "dH": float(dH), "accept": bool(acc), "warm": warm, "plaq": plaq,
                "exp_mdH": float(exp(min(-dH, 50))), "sec": time.perf_counter() - t0,
                "dK": float(k1 - k0), "dSg": float(g1 - g0), "dSf": float(f1 - f0),
-               "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"])}
+               "n_outer": int(h["n_outer"]), "n_inner": int(h["n_inner"]), "light_split": n_split}
         logf.write(json.dumps(rec) + "\n")
         logf.flush()
         log(json.dumps(rec), flush=True)
