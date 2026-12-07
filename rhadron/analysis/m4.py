@@ -108,7 +108,8 @@ def run(tag, qdir, out=None, unblind=False):
         stat = float(np.sqrt((n - 1) / n * np.sum((d - d.mean()) ** 2)))
         res["channels"][name] = {"ok": True, "aE_blinded": r["E"] + off, "err": r["err"], "window": r["window"],
                                  "a_dE_vs_gluelump_blinded": float(r["E"] + off - g["E"]),
-                                 "dE_stat": stat, "dE_syst": float(np.hypot(r["syst"], g["syst"]))}
+                                 "dE_stat": stat, "dE_syst": float(np.hypot(r["syst"], g["syst"])),
+                                 "dE_jk": [float(v) for v in d]}  # jackknife samples on the common bins
         res["symmetry"][name] = symmetry_checks(byk, keys)
     if out:
         json.dump(res, open(out, "w"), indent=1, default=float)
