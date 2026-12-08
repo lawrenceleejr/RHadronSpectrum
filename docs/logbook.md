@@ -762,3 +762,21 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Note: the lost-trajectory recovery also counts OOM start-up failures as rejected trajectories
   (proposal-independent, so still exact, but wasteful): GPU floor for split runs must be ≥ 20 GB.
 - qA62 enlarged R-glueball basis 52/136.
+
+## 2026-12-08 16:15 — dB410 switched to the light split; stuck streams recovered
+- Round 2 A/B (dB410 s2 traj 255, identical seeds, A100): light_split 2 with n_outer 12: 6/6 accepted,
+  dH −6e-6 … 0.08, no crashes, 1,560-1,940 s/traj; n_outer 16: 6/6, dH ≤ 0.03, 2,170-2,690 s.  The exact
+  monomial at n_outer 40 crashed 4/6 from the same configuration.  Per accepted trajectory the split at 12
+  is ~2× cheaper (exact: ~1,100 s/traj on A100 but 41% acceptance and ~25% lost).
+- dB410 production now: light_split 2, rational_light [20, 22, 5.0e-7, 10.0, 90], n_outer 12, GPU floor
+  20 GB (hmc.sub + RequireGPUs).  Switch trajectories: s0 200, s1 428, s2 255, s3 358.  dB570 kept on the
+  exact monomial (7 lost of 762, 1%).
+- dB410 streams 1-3 DAG had exited: each node failed 11×.  Cause: five genuine consecutive crashes under the
+  exact action left n_lost = 5 stored in the checkpoints, so every later attempt hit max_lost immediately
+  (a self-wedging guard).  Reset n_lost to 0 (in-flight marks kept → the crashed trajectory still counts as
+  rejected) and resubmitted the rescue DAG (cluster 44299540).  dB410 s0 job (held at the 20 h limit)
+  pointed at ≥ 20 GB GPUs and released.
+- Caveat: 40-trajectory segments at ~1,700 s/traj (A100; ~2× on V100) approach/exceed the 20 h execute
+  limit; persist.sh releases code-47 holds every 6 h and the job resumes from its checkpoint.  Shorter dB410
+  segments would remove the idle time (next time the DAG is rebuilt).
+- qA62 enlarged R-glueball basis 76/136.
