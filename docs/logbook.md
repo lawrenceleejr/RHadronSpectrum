@@ -748,3 +748,17 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   dB410 s0 held at the 20 h limit (code 47) → released; persist.sh now also releases HMC code-47 holds.
 - HMC streams: dB700 {680, 600, 440, 560} (production), dB570 {440, 480, 280, 480}, dB410 {160, 360, 255, 320},
   dC56 {240 ×4}, dC54 {280, 280, 280, 240}.  qA62 enlarged R-glueball basis 31/136.
+
+## 2026-12-08 06:10 — dB410 light-split A/B (from dB410 s2 traj 255, identical seeds)
+| variant              | GPU           | result (traj 256-261)                                   |
+|----------------------|---------------|---------------------------------------------------------|
+| exact 2-flavour, n40 | V100-16GB     | 4 of 6 lost (QUDA aborts); dH 4.02 (rej), -1.22 (acc); 2,150-2,200 s |
+| light_split 2, n24   | V100-16GB     | QUDA OOM at start every attempt (needs ~10.2 GB + margin) |
+| light_split 2, n32   | A100-80GB     | 6/6 accepted, dH ≈ 2e-6 (dK −1658, dSg +1606, dSf +51 cancel), 4,000-5,000 s |
+- Splitting the light pair into two 1-flavour rational pseudofermions removes the instability (the same
+  configuration crashed 4/6 with the exact monomial).  With smooth forces the 4th-order Omelyan integrator
+  is extremely accurate, so 32 steps is far more than needed; split at n_outer 12 / 16 on ≥ 20 GB GPUs
+  submitted (cluster 44274677) to choose the production setting (cost ∝ n_outer).
+- Note: the lost-trajectory recovery also counts OOM start-up failures as rejected trajectories
+  (proposal-independent, so still exact, but wasteful): GPU floor for split runs must be ≥ 20 GB.
+- qA62 enlarged R-glueball basis 52/136.
