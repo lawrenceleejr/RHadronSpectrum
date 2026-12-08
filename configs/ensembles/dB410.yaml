@@ -10,8 +10,10 @@ shape: [48, 24, 24, 24]
 seed: 4101
 hmc:
   tau: 0.5             # PACS-CS-like trajectory length
-  n_outer: 40           # 28: dH ~2-7 + spikes in A/B replay; 20 crashed (clover non-HPD) → 40
+  n_outer: 12           # light_split 2: A/B from s2 traj 255: 6/6 acc, dH <= 0.08, no crashes (exact n40: 4/6 crashed)
   n_inner: 5
+  light_split: 2         # n-th root trick: two 1-flavour rational light monomials (2026-12-08)
+  rational_light: [20, 22, 5.0e-7, 10.0, 90]   # covers light spectrum (lambda_min ~1.3e-5 measured)
   rational: [12, 15, 5.0e-5, 10.0, 50]   # strange range covers measured spectrum [2e-4, 3] (was [7e-4, 32])
   tol: 1.0e-9
   maxiter: 20000
