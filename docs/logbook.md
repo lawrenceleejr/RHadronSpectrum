@@ -780,3 +780,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   limit; persist.sh releases code-47 holds every 6 h and the job resumes from its checkpoint.  Shorter dB410
   segments would remove the idle time (next time the DAG is rebuilt).
 - qA62 enlarged R-glueball basis 76/136.
+
+## 2026-12-09 16:10 — dB410 split running; guard relaxed; HMC status
+- dB410 light_split 2, n_outer 12: 36 trajectories so far, acceptance 1.00, <exp(-dH)> 1.00, no spikes,
+  1,464 s/traj (median); 8 lost (interruptions).  dB410 s0 wedged again by the max_lost guard
+  (n_lost 5 stored at traj 236 after evictions / short slots: a V100 split trajectory takes ~50 min).
+  max_lost default 5 → 50 (a61cc1e; crash loops stay bounded by max_crash_per_job and DAG retries),
+  all HMC DAG code refreshed, s0 n_lost reset and its rescue DAG resubmitted (44358896).
+- Current settings (production-era data): dB700 n28 0.94 (1,880 traj), dB570 n36 0.70 (1,357; 12 lost),
+  dC56 n24 0.65 (1,200), dC54 n20 0.84 (1,640); <exp(-dH)> 1.00-1.09 everywhere.
+- Streams: dB700 {960, 760, 680, 680} (100 cfgs saved), dB570 {520, 680, 400, 680} (34 cfgs),
+  dB410 {236, 440, 280, 360}, dC56 {400, 360, 320, 320}, dC54 {400, 520, 440, 400} → β = 2.05 ensembles
+  reach production (traj 500) within days.  qA62 enlarged R-glueball basis 78/136.
