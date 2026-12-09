@@ -96,7 +96,11 @@ def run(ens, outdir, until, start=None, log=print):
         n_lost = int(at.get("n_lost", 0))
         if int(at.get("inflight", -1)) == traj + 1:
             n_lost += 1
-            if n_lost > int(h.get("max_lost", 5)):
+            # Guard against a configuration that cannot complete any trajectory.  Evictions and 20 h holds
+            # also count as interruptions on opportunistic resources, so a small limit wedges healthy
+            # streams (stored in the checkpoint); crash loops within a job are bounded by
+            # max_crash_per_job in cli.cmd_hmc.
+            if n_lost > int(h.get("max_lost", 50)):
                 raise RuntimeError(f"{n_lost} consecutive interrupted trajectories at {traj}: configuration suspect")
             traj += 1
             lost_rec = {"traj": traj, "dH": None, "accept": False, "warm": False, "exp_mdH": 0.0, "sec": 0.0,
