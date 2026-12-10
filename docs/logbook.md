@@ -792,3 +792,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Streams: dB700 {960, 760, 680, 680} (100 cfgs saved), dB570 {520, 680, 400, 680} (34 cfgs),
   dB410 {236, 440, 280, 360}, dC56 {400, 360, 320, 320}, dC54 {400, 520, 440, 400} → β = 2.05 ensembles
   reach production (traj 500) within days.  qA62 enlarged R-glueball basis 78/136.
+
+## 2026-12-10 16:20 — HMC status; dB410 kernel-launch failure on one node
+- Current settings: dB700 n28 0.94 (2,200 traj), dB570 n36 0.71 (1,556; 13 lost), dB410 split n12 1.00
+  (139 traj; 29 lost), dC56 n24 0.63 (1,360), dC54 n20 0.83 (1,880); <exp(-dH)> 0.99-1.10.
+- dB410 s1 traj 461-480: 20 consecutive crashes on rails06 (H100 80GB HBM3, driver 595.112):
+  "qudaLaunchKernel returned too many resources requested for launch".  The same stream then ran normally
+  on an H100 NVL (c1041.oscer, ~1,000 s/traj, all accepted), and split runs worked on A100s/V100-32GB:
+  node-specific.  dB410 hmc.sub now excludes Machine rails06 (H100s otherwise allowed).  The 20 lost
+  trajectories are proposal-independent rejections (chain stays exact).
+- Streams: dB700 {1040, 840, 720, 800} (136 cfgs), dB570 {560, 720, 480, 720} (50), dB410 {240, 480, 320, 400},
+  dC56 {440, 360, 360, 400}, dC54 {440, 560, 520, 480} (6).  qA62 enlarged R-glueball basis 82/136.
