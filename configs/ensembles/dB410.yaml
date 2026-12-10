@@ -38,7 +38,7 @@ quark:                       # Stage B valence sector: unitary (valence = sea ka
   seed: 700
 gluelump:
   ape_alpha: 0.5
-  ape_levels: [10, 25]
-  shapes: [plaq, chair, lplaq]
-  tmax: 12
+  ape_levels: [5, 10, 20, 35]            # enlarged basis as quenched (a ~ 0.09 fm)
+  shapes: [plaq, rect, chair, lplaq]
+  tmax: 14
   hyp1_every: 4

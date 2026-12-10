@@ -24,7 +24,7 @@ quark:                       # Stage B valence sector: unitary (valence = sea ka
   light_roles: [l1]
   link_smear: {alpha: 0.5, n: 10}
   smear_levels: [[0.25, 30], [0.25, 90]]
-  n_src: 8
+  n_src: 16                  # as qA60 final (fewer dynamical configs)
   pair_sep: 12
   densities: true            # light-quark charge/matter maps around the gluino (final visualisation)
   light_hadrons: true        # unitary pi, rho, N for the scale / m_pi
@@ -32,11 +32,12 @@ quark:                       # Stage B valence sector: unitary (valence = sea ka
   tol: 1.0e-9
   maxiter: 6000
   multigrid: [[4, 4, 4, 4], [2, 2, 2, 2]]   # lighter dynamical quarks: benchmark MG vs BiCGStab first
+  no_multigrid: true         # m_pi 700/570 MeV: BiCGStab as at beta=6.0 heavy kappas (MG unbenchmarked here)
   static_actions: [HYP2, HYP1]
   seed: 570
 gluelump:
   ape_alpha: 0.5
-  ape_levels: [10, 25]
-  shapes: [plaq, chair, lplaq]
-  tmax: 12
+  ape_levels: [5, 10, 20, 35]            # enlarged basis as quenched (a ~ 0.09 fm)
+  shapes: [plaq, rect, chair, lplaq]
+  tmax: 14
   hyp1_every: 4
