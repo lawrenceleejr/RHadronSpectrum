@@ -815,3 +815,16 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - DAGs: dB700 glue 140 cfgs (44400364), dB700 quark 140 × 2 roles (44400365), dB570 glue 50 (44400366),
   dB570 quark 50 × 2 (44400367).  Measurement jobs run at default priority below the HMC (priority 10).
   More configurations will be added by re-running the manifest as HMC proceeds.
+
+## 2026-12-10 20:30 — Bug in the density path (x0 overwritten); dynamical measurements restarted
+- First dynamical quark outputs: the unitary pion correlator repeated with period 12 (C(12)/C(0) = 1.007).
+  Cause: in solve_role the density block for the second member of each pair did `x0 = sites[2*pair]`,
+  overwriting the source-loop variable.  For odd sources the light hadrons then used the first member's
+  time origin (shifted by pair_sep) and the second smearing level was solved and sink-smeared at the first
+  member's site, so those R-hadron entries paired a light propagator with a Wilson line from another time
+  (gauge-variant, mean zero).  Only ensembles with densities: true are affected — the dB700/dB570
+  measurements of today; quenched qA60/qA62 have densities off (their R-hadron results stand; single-file
+  qA60 pions are clean, the odd ensemble average was an exceptional configuration).
+- Fixed (0c42535).  Affected outputs moved to data/dB{700,570}/quark_bug_x0_20261210/; quark DAGs rebuilt
+  and resubmitted: dB700 148 cfgs (44405347), dB570 50 cfgs (44405348).  Glue DAGs (unaffected) continue.
+- dB410: no "too many resources" errors since the rails06 exclusion.
