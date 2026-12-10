@@ -803,3 +803,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   trajectories are proposal-independent rejections (chain stays exact).
 - Streams: dB700 {1040, 840, 720, 800} (136 cfgs), dB570 {560, 720, 480, 720} (50), dB410 {240, 480, 320, 400},
   dC56 {440, 360, 360, 400}, dC54 {440, 560, 520, 480} (6).  qA62 enlarged R-glueball basis 82/136.
+
+## 2026-12-10 17:00 — Dynamical measurements launched (dB700, dB570)
+- Saved dynamical configurations verified: plaquette recomputed in numpy from the 2-row file of dB700 s0 c0001
+  (traj 510) = 0.569554, equal to the HMC/QUDA value (a leftover APBC sign would break the third-row
+  reconstruction).  Note: no r0/a measurement exists in the code — scale setting for our own 24³ ensembles
+  (static potential / Wilson loops on saved configs) still to be added.
+- Configs: enlarged R-glueball basis for all dynamical ensembles (β = 1.90: APE [5, 10, 20, 35]; β = 2.05:
+  [8, 16, 32, 56]; shapes plaq/rect/chair/lplaq, tmax 14); dB700/dB570 quark n_src 16, BiCGStab
+  (no_multigrid; MG unbenchmarked; similar masses to the quenched heavy κ).  Unitary valence κ (l1 = κ_ud, s).
+- DAGs: dB700 glue 140 cfgs (44400364), dB700 quark 140 × 2 roles (44400365), dB570 glue 50 (44400366),
+  dB570 quark 50 × 2 (44400367).  Measurement jobs run at default priority below the HMC (priority 10).
+  More configurations will be added by re-running the manifest as HMC proceeds.
