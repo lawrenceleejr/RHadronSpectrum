@@ -353,14 +353,16 @@ def solve_role(U_np, qcfg, cfg_id, role, outpath, n_src=None, log=print):
                 tau = (sites[2 * pair][3] + tau_off) % Lt
                 done[f"src{isrc}/slice_tau"] = to_numpy(Ssrc[tau].reshape(-1, 4, 3, 4, 3))
                 if member == 1:
-                    x0 = sites[2 * pair]
+                    # first member's site; must not overwrite the loop variable x0 (it is used below for the
+                    # light hadrons and for the next smearing level of this source)
+                    xa = sites[2 * pair]
                     from .apbc import sign as apbc_sign
                     t0u = sites[2 * pair][3]
                     tau_u, t1_u = t0u + tau_off, t0u + sep
                     Sy0 = apbc_sign(t0u, tau_u, Lt) * cp.asarray(done[f"src{2 * pair}/slice_tau"])
                     Sy1 = apbc_sign(t1_u, tau_u, Lt) * Ssrc[tau].reshape(-1, 4, 3, 4, 3)
                     S10 = cp.asarray(done[f"src{2 * pair}/S_0_0"][sep])  # S(x1 <- x0), smeared both ends
-                    Wl = wilson_lines(V4, x0[3], sep)[sep, x0[2], x0[1], x0[0]]
+                    Wl = wilson_lines(V4, xa[3], sep)[sep, xa[2], xa[1], xa[0]]
                     for cname, Gam in (("g5", qo.G5), ("gx", G[0])):
                         for jname, GJ in (("g4", G[3]), ("1", qo.ONE)):
                             cq, cqb = density_3pt(Sy0, Sy1, S10, Wl, Gam, GJ)
