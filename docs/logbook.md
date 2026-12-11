@@ -844,3 +844,18 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   jobs (quark 34, glue 40) outranked HMC (10) for the large GPUs.  HMC is the sequential critical path:
   all 20 HMC jobs set to JobPrio 60 (condor_prio), the five hmc.sub files and the manifest default to 60.
   (The extra "running" jobs under dB570/s1, s3 were the dB570 glue jobs, which share the stream directories.)
+
+## 2026-12-11 14:00 — First blinded dynamical M4 (dB700); scale setting implemented
+- dB700/dB570 glue running (dB700 4/9 nodes, dB570 3/5); outputs verified: 4 APE levels × 4 shapes,
+  T1g⁻ 28 operators, all 20 O_h^PC channels.  dB570 quark complete; dB700 quark 382 nodes done.
+- dB700 M4, BLINDED (results/dB700_M4_blinded_first.json; R-glueball on ~40 cfgs only): R-glueball fit
+  unstable (aE 0.81 ± 0.16, late window [8, 10]) — wait for full glue.  Blinding-independent R-hadron
+  internal splittings (a·ΔE): ud 1⁻ − 0⁻ −0.016(51); ud 0⁺ − 0⁻ +0.203(43); us 0⁻ − ud 0⁻ +0.016(54);
+  R-baryon octet ½ − ud 0⁻ +0.276(65).  Median R-meson channel error 0.038.
+- Scale setting: rhadron/gauge/potential.py (on-axis Wilson loops, APE-smeared spatial lines α 0.5 × 20,
+  HYP2 temporal lines; gauge invariance tested to 2e-13) + `rhadron wloop` + rhadron/analysis/r0.py
+  (Cornell fit, r²F = 1.65, jackknife).  CPU too slow (> 10 min/config): GPU jobs (cluster 44439038, 25 jobs)
+  on 20 qA60 configs (validation vs r0/a = 5.37) + all dB700 (160) and dB570 (64) configs.
+- HMC: dB700 {1080, 920, 760, 840} acc 0.93; dB570 {600, 760, 520, 760} 0.71; dB410 {280, 520, 320, 400}
+  1.00 (split); dC56 {480, 400, 360, 400} 0.62; dC54 {480, 600, 520, 480} 0.82; no held jobs.
+  qA62 enlarged R-glueball basis 86/136.
