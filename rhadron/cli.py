@@ -206,6 +206,31 @@ def cmd_glue(a):
         print(f"{name} {time.time() - t0:.0f}s", flush=True)
 
 
+def cmd_wloop(a):
+    """Wilson loops W(r, t) for scale setting (r0), one HDF5 file per configuration."""
+    import h5py
+    from .gauge import io
+    from .gauge.potential import wilson_loops
+    xp = _xp(not a.cpu)
+    os.makedirs(a.outdir, exist_ok=True)
+    for cfg in a.configs:
+        out = os.path.join(a.outdir, os.path.basename(cfg).replace(".h5", "_wloop.h5"))
+        if os.path.exists(out):
+            continue
+        t0 = time.time()
+        U, at = io.load_gauge(cfg)
+        W = wilson_loops(xp.asarray(U), rmax=a.rmax, tmax=a.tmax, ape_alpha=a.ape_alpha, ape_n=a.ape_n)
+        with h5py.File(out + ".tmp", "w") as f:
+            f["W"] = W
+            for k in ("stream", "cfg", "traj", "plaq", "ensemble"):
+                if k in at:
+                    f.attrs[k] = at[k]
+            f.attrs.update({"rmax": a.rmax, "tmax": a.tmax, "ape_alpha": a.ape_alpha, "ape_n": a.ape_n,
+                            "temporal": "HYP2", "git_sha": io.git_sha()})
+        os.replace(out + ".tmp", out)
+        print(f"{cfg}: W(1,1) {W[1, 1]:.5f}  {time.time() - t0:.1f}s", flush=True)
+
+
 def cmd_hmcspec(a):
     from . import hmc_dyn
     ens = yaml.safe_load(open(a.ensemble))
@@ -290,12 +315,20 @@ def main(argv=None):
     hm.add_argument("--until", type=int, required=True, help="absolute trajectory count")
     hm.add_argument("--start", default=None)
     hm.add_argument("--outdir", default="out")
+    wl = sub.add_parser("wloop", help="Wilson loops for the static potential / r0")
+    wl.add_argument("--configs", nargs="+", required=True)
+    wl.add_argument("--outdir", default="out")
+    wl.add_argument("--rmax", type=int, default=8)
+    wl.add_argument("--tmax", type=int, default=8)
+    wl.add_argument("--ape-alpha", type=float, default=0.5)
+    wl.add_argument("--ape-n", type=int, default=20)
+    wl.add_argument("--cpu", action="store_true")
     hs = sub.add_parser("hmcspec", help="diagnostic: extreme eigenvalues of the HMC fermion operators")
     hs.add_argument("--ensemble", required=True)
     hs.add_argument("--start", required=True)
     hs.add_argument("--outdir", default="out")
     a = p.parse_args(argv)
-    return {"hmcspec": cmd_hmcspec, "hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
+    return {"wloop": cmd_wloop, "hmcspec": cmd_hmcspec, "hmc": cmd_hmc, "glue": cmd_glue, "gen": cmd_gen, "bench": cmd_bench, "measq": cmd_measq, "solve": cmd_solve,
      "contract": cmd_contract}[a.cmd](a)
 
 
