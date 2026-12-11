@@ -35,7 +35,23 @@ def binned(W, keys, b):
     return np.array(out)
 
 
+def principal(Wm, t0=1):
+    """Smearing-matrix loops W[i, j, r, t] -> ground-state principal correlator P[r, t] (GEVP at t0)."""
+    L, _, R, T = Wm.shape
+    P = np.ones((R, T))
+    for r in range(1, R):
+        C0 = 0.5 * (Wm[:, :, r, t0] + Wm[:, :, r, t0].T)
+        w, v = np.linalg.eigh(C0)
+        Bm = v / np.sqrt(np.abs(w))                    # C0^(-1/2) in the eigenbasis
+        for t in range(T):
+            Ct = 0.5 * (Wm[:, :, r, t] + Wm[:, :, r, t].T)
+            P[r, t] = np.linalg.eigvalsh(Bm.T @ Ct @ Bm)[-1]
+    return P
+
+
 def r0_from(Wm, t, rmin, rmax):
+    if Wm.ndim == 4:                                # smearing matrix: variational ground state
+        Wm = principal(Wm)
     V = np.log(Wm[1:, t] / Wm[1:, t + 1])           # r = 1..
     r = np.arange(1, len(V) + 1, dtype=float)
     sel = (r >= rmin) & (r <= rmax)
@@ -49,14 +65,14 @@ def run(d, t=None, rmin=2, rmax=8, b=2):
     Wb = binned(W, keys, b)
     n = len(Wb)
     Wm = Wb.mean(axis=0)
-    ts = [t] if t is not None else list(range(2, Wm.shape[1] - 1))
+    ts = [t] if t is not None else list(range(2, Wm.shape[-1] - 1))
     res = {"n_cfg": len(W), "n_bins": n, "by_t": {}}
     for tt in ts:
-        r0, B, sig, V = r0_from(Wm, tt, rmin, min(rmax, Wm.shape[0] - 1))
+        r0, B, sig, V = r0_from(Wm, tt, rmin, min(rmax, Wm.shape[-2] - 1))
         jk = []
         for i in range(n):
             Wi = (Wm * n - Wb[i]) / (n - 1)
-            jk.append(r0_from(Wi, tt, rmin, min(rmax, Wm.shape[0] - 1))[0])
+            jk.append(r0_from(Wi, tt, rmin, min(rmax, Wm.shape[-2] - 1))[0])
         jk = np.array(jk)
         err = float(np.sqrt((n - 1) / n * np.sum((jk - jk.mean()) ** 2)))
         res["by_t"][tt] = {"r0_a": r0, "err": err, "B": B, "sigma_a2": sig, "V": [float(v) for v in V]}

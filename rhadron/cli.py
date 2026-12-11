@@ -210,7 +210,7 @@ def cmd_wloop(a):
     """Wilson loops W(r, t) for scale setting (r0), one HDF5 file per configuration."""
     import h5py
     from .gauge import io
-    from .gauge.potential import wilson_loops
+    from .gauge.potential import wilson_loops, wilson_loops_multi
     xp = _xp(not a.cpu)
     os.makedirs(a.outdir, exist_ok=True)
     for cfg in a.configs:
@@ -219,16 +219,20 @@ def cmd_wloop(a):
             continue
         t0 = time.time()
         U, at = io.load_gauge(cfg)
-        W = wilson_loops(xp.asarray(U), rmax=a.rmax, tmax=a.tmax, ape_alpha=a.ape_alpha, ape_n=a.ape_n)
+        if a.levels:
+            W = wilson_loops_multi(xp.asarray(U), levels=a.levels, rmax=a.rmax, tmax=a.tmax, ape_alpha=a.ape_alpha)
+        else:
+            W = wilson_loops(xp.asarray(U), rmax=a.rmax, tmax=a.tmax, ape_alpha=a.ape_alpha, ape_n=a.ape_n)
         with h5py.File(out + ".tmp", "w") as f:
             f["W"] = W
             for k in ("stream", "cfg", "traj", "plaq", "ensemble"):
                 if k in at:
                     f.attrs[k] = at[k]
             f.attrs.update({"rmax": a.rmax, "tmax": a.tmax, "ape_alpha": a.ape_alpha, "ape_n": a.ape_n,
+                            "levels": list(a.levels or []),
                             "temporal": "HYP2", "git_sha": io.git_sha()})
         os.replace(out + ".tmp", out)
-        print(f"{cfg}: W(1,1) {W[1, 1]:.5f}  {time.time() - t0:.1f}s", flush=True)
+        print(f"{cfg}: {time.time() - t0:.1f}s", flush=True)
 
 
 def cmd_hmcspec(a):
@@ -323,6 +327,7 @@ def main(argv=None):
     wl.add_argument("--ape-alpha", type=float, default=0.5)
     wl.add_argument("--ape-n", type=int, default=20)
     wl.add_argument("--cpu", action="store_true")
+    wl.add_argument("--levels", type=int, nargs="+", help="APE levels: smearing-matrix loops W[i,j,r,t] (GEVP)")
     hs = sub.add_parser("hmcspec", help="diagnostic: extreme eigenvalues of the HMC fermion operators")
     hs.add_argument("--ensemble", required=True)
     hs.add_argument("--start", required=True)
