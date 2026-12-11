@@ -859,3 +859,19 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - HMC: dB700 {1080, 920, 760, 840} acc 0.93; dB570 {600, 760, 520, 760} 0.71; dB410 {280, 520, 320, 400}
   1.00 (split); dC56 {480, 400, 360, 400} 0.62; dC54 {480, 600, 520, 480} 0.82; no held jobs.
   qA62 enlarged R-glueball basis 86/136.
+
+## 2026-12-11 22:00 — r0 validation; dynamical r0 needs a variational basis; dB700 blinded M4 (full)
+- r0 from single-level Wilson loops (APE 20, HYP2 temporal, t ≤ 8; results via rhadron.analysis.r0):
+  qA60 (10 cfgs): r0/a 5.27-5.35 for t = 3-7, e.g. 5.303(38) at t = 4 vs literature 5.368 (−1.2%, 1.7σ;
+  no tree-level-improved distances yet).  dB700 (160 cfgs): 4.52 (t=2) → 4.95(6) (t=6-7);
+  dB570 (64): 4.71 → 5.44(13), no plateau.  Excited-state contamination larger with sea quarks.
+  Expected trend (r0/a grows as the sea quarks get lighter) is seen.
+- Added smearing-matrix loops (APE 10/25/50, all 3×3 combinations, complex64, t ≤ 12) + GEVP ground state
+  in r0.py; tests: gauge invariant (2e-13), level-0 diagonal identical to the single-level code, W01 ≈ W10.
+  Jobs: cluster 44445174 (out2_*), same configurations.  Single-level jobs took ~630 s/config on a
+  Quadro RTX 6000 (complex128).
+- dB700 quark (444 nodes) and glue (9 nodes) complete.  M4 BLINDED (results/dB700_M4_blinded.json,
+  148 cfgs): R-glueball HYP2 aE 0.831(38), window [5, 10], 140 cfgs (quenched β = 6.0: ±0.009 with 586).
+  ud 0⁻ − R-glueball (blinded) error: stat 0.019, fit-window syst 0.035 → ≈ ±37 / ±68 MeV with
+  a⁻¹ ≈ 1.95 GeV.  Internal: ud 1⁻ − 0⁻ −0.003, 0⁺ − 0⁻ +0.180, us − ud +0.016, octet ½ − ud 0⁻ +0.278.
+  dB570 glue 4/5 nodes.  qA62 enlarged R-glueball basis 86/136 (8 running).
