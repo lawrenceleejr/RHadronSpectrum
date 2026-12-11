@@ -838,3 +838,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Glue DAGs (dB700 9 nodes, dB570 5) had not started in 9 h: FP64-only GPU requirement (≈ 3 free slots)
   and default priority below our own quark (34) and HMC (10) jobs.  Widened to cc 7.0-9.x ≥ 11 GB (as the
   quenched enlarged-basis runs) and job priority 40, via qedit (expression verified) and glue.sub.
+
+## 2026-12-11 12:50 — HMC re-prioritised above measurements
+- dB570 stuck at 64 cfgs and dC54 at 12 for ~18 h; all 8 β = 2.05 HMC jobs idle 7-23 h.  Our own measurement
+  jobs (quark 34, glue 40) outranked HMC (10) for the large GPUs.  HMC is the sequential critical path:
+  all 20 HMC jobs set to JobPrio 60 (condor_prio), the five hmc.sub files and the manifest default to 60.
+  (The extra "running" jobs under dB570/s1, s3 were the dB570 glue jobs, which share the stream directories.)

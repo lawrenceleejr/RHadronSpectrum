@@ -350,7 +350,7 @@ require_gpus = {a.gpureq}
 request_cpus = 1
 request_memory = {a.mem}
 request_disk = {a.disk}
-priority = 10
+priority = 60  # HMC is the sequential critical path: ahead of measurement jobs
 periodic_release = ((HoldReasonCode == 13 || HoldReasonCode == 12) && (NumJobStarts < 6)) || (HoldReasonCode == 47 && NumJobStarts < 20)
 log = $(IWD)/logs/{tag}_s$(STREAM).log
 output = $(IWD)/logs/{tag}_s$(STREAM)_u$(UNTIL).out
