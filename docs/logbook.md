@@ -828,3 +828,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Fixed (0c42535).  Affected outputs moved to data/dB{700,570}/quark_bug_x0_20261210/; quark DAGs rebuilt
   and resubmitted: dB700 148 cfgs (44405347), dB570 50 cfgs (44405348).  Glue DAGs (unaffected) continue.
 - dB410: no "too many resources" errors since the rails06 exclusion.
+
+## 2026-12-11 01:30 — Dynamical outputs verified after the x0 fix; glue jobs unblocked
+- Unitary pion (median over configs): dB700 (59 cfgs) C(12)/C(0) = 0.012, a·m_eff 0.343 → 0.314 over t = 4-14
+  (plateau ≈ 0.32, m_π ≈ 700 MeV at a ≈ 0.09 fm); dB570 (50 cfgs) a·m_eff ≈ 0.25-0.26.  Odd vs even sources
+  agree (C(8)/C(0) = 0.0663 vs 0.0661, 160 sources each).  R-meson 2×2 smearing matrices Hermitian
+  (C01/C10 = 0.99-1.01 for t ≤ 6).  Density maps present in the prop files (8 pairs × 24³, q and q̄).
+  dB570 quark DAG complete (150 nodes, no failures); dB700 189 done.
+- Glue DAGs (dB700 9 nodes, dB570 5) had not started in 9 h: FP64-only GPU requirement (≈ 3 free slots)
+  and default priority below our own quark (34) and HMC (10) jobs.  Widened to cc 7.0-9.x ≥ 11 GB (as the
+  quenched enlarged-basis runs) and job priority 40, via qedit (expression verified) and glue.sub.
