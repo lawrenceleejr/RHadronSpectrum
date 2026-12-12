@@ -21,6 +21,8 @@ for e in qA57 qA60 qA62 dB700 dB570 dB410 dB300 dC56 dC54; do
   rsync -a --prune-empty-dirs --include='*/' --include="${e}_s*_c[0-9][0-9][0-9][0-9].h5" --include='*_ckpt.h5' \
         --include='*_hmc_log*.jsonl' --exclude='*' "./$e/" "$O/$e/"
 done
+# Wilson loops for scale setting (r0), all job output directories
+[ -d wloop ] && mkdir -p "$P/correlators/wloop" && rsync -a --prune-empty-dirs --include='out*/' --include='*_wloop.h5' --exclude='*' ./wloop/ "$P/correlators/wloop/"
 rsync -a "$S/data/render/" "$P/renders/"
 rsync -a --prune-empty-dirs --include='*/' --include='*dag*/**.dag*' --include='*dag*/**.sub' --include='*dag*/**.yaml' \
       --include='*dag*/**.config' --include='*dag*/**.out' --include='*dag*/**.err' --include='*dag*/**.log' \
