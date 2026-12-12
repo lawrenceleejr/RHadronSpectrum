@@ -875,3 +875,20 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   ud 0⁻ − R-glueball (blinded) error: stat 0.019, fit-window syst 0.035 → ≈ ±37 / ±68 MeV with
   a⁻¹ ≈ 1.95 GeV.  Internal: ud 1⁻ − 0⁻ −0.003, 0⁺ − 0⁻ +0.180, us − ud +0.016, octet ½ − ud 0⁻ +0.278.
   dB570 glue 4/5 nodes.  qA62 enlarged R-glueball basis 86/136 (8 running).
+
+## 2026-12-12 08:00 — r0/a from the variational static potential; dB570 blinded M4; measurements extended
+- Smearing-matrix Wilson loops (APE 10/25/50, complex64, ~140 s/config) + GEVP ground state
+  (results/r0.json):  qA60 (20 cfgs) r0/a = 5.377 ± 0.027 (stat) ± 0.032 (plateau, t = 3 vs 4)
+  vs literature 5.368 — validated.  dB700 (160) 5.031 ± 0.060 ± 0.111 (t = 6-7; t = 8 gives 5.25(11));
+  dB570 (64) 5.533 ± 0.136 ± 0.10 (t = 6-7).  With r0 = 0.5 fm: a = 0.0994 fm (dB700), 0.0904 fm (dB570):
+  finer for lighter sea quarks, as expected (PACS-CS quote a ≈ 0.091 fm for this action at the physical point).
+  Single-level loops underestimated r0/a on dynamical configs (no plateau); the 3-level GEVP fixes it.
+- dB570 M4 BLINDED (results/dB570_M4_blinded.json, 50 cfgs): R-glueball HYP2 aE 0.8735(96), window [3, 8];
+  ud 0⁻ − R-glueball errors: stat 0.020, syst 0.027.  Internal: ud 1⁻ − 0⁻ +0.001, 0⁺ − 0⁻ +0.186,
+  us − ud +0.027, octet ½ − ud 0⁻ +0.269.  dB700's R-glueball (0.831(38), window [5, 10]) is limited by
+  a late fit window rather than statistics — revisit with the added configurations.
+- Measurements extended to new configurations: dB700 glue 32 cfgs (44451205) + quark 24 (44451206);
+  dB570 glue 18 (44451207) + quark 18 (44451208).  qA62 enlarged R-glueball basis (86/136, slow on ≥ 40 GB
+  GPUs, nodes 1-20 h, no failures): job priority 6 → 35.
+- HMC: dB700 {1120, 960, 800, 840} 0.93; dB570 {600, 760, 520, 800} 0.71; dB410 {280, 520, 320, 400} 1.00;
+  dC56 {480, 400, 400, 400} 0.62; dC54 {480, 640, 520, 480} 0.82.

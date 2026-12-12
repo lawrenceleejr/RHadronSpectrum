@@ -1,0 +1,40 @@
+{
+ "method": "smearing-matrix Wilson loops (APE 10/25/50, HYP2 temporal), GEVP t0=1, Cornell fit r=2..8, r^2 F = 1.65, jackknife (bin 2 for dynamical)",
+ "r0_fm_assumed": 0.5,
+ "ensembles": {
+  "qA60": {
+   "r0_a": 5.377,
+   "stat": 0.027,
+   "plateau_syst": 0.032,
+   "t_plateau": [
+    3,
+    4
+   ],
+   "n_cfg": 20,
+   "a_fm": 0.093,
+   "literature": 5.368
+  },
+  "dB700": {
+   "r0_a": 5.031,
+   "stat": 0.06,
+   "plateau_syst": 0.111,
+   "t_plateau": [
+    6,
+    7
+   ],
+   "n_cfg": 160,
+   "a_fm": 0.0994
+  },
+  "dB570": {
+   "r0_a": 5.533,
+   "stat": 0.136,
+   "plateau_syst": 0.1,
+   "t_plateau": [
+    6,
+    7
+   ],
+   "n_cfg": 64,
+   "a_fm": 0.0904
+  }
+ }
+}
