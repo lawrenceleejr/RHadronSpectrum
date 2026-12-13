@@ -892,3 +892,20 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   GPUs, nodes 1-20 h, no failures): job priority 6 → 35.
 - HMC: dB700 {1120, 960, 800, 840} 0.93; dB570 {600, 760, 520, 800} 0.71; dB410 {280, 520, 320, 400} 1.00;
   dC56 {480, 400, 400, 400} 0.62; dC54 {480, 640, 520, 480} 0.82.
+
+## 2026-12-13 08:30 — Dynamical blinded M4 v2 (extended statistics); dB700 R-glueball window
+- results/dB700_M4_blinded_v2.json (172 cfgs): R-glueball HYP2 aE 0.8412(338), window [5, 10];
+  ud 0⁻ − R-glueball errors stat 0.017, syst 0.032 (1⁻: 0.017 / 0.032).
+  results/dB570_M4_blinded_v2.json (68 cfgs): R-glueball 0.8738(116), window [3, 8]; ud 0⁻ stat 0.018 /
+  syst 0.022; ud 1⁻ 0.016 / 0.014.
+- dB700 R-glueball effective mass (GEVP-projected, 172 cfgs): 0.931, 0.896, 0.876(3), 0.875(6), 0.847(11),
+  0.857(25), 0.817(48), 0.717(93) for t = 1-8; plateau onset t = 4, S/N ≥ 4 up to t = 10.  The AIC average
+  includes long windows reaching t = 10 (C/σ ≈ 4), whose 1-2σ downward drift pulls the central value and
+  inflates the window spread (0.034).  dB570: flat 0.86-0.88 at t = 3-5, then upward noise.  No physical
+  lower state is expected in the 1⁺⁻ light channel (R-meson + π P-wave threshold ≈ +0.4 a⁻¹ above the
+  R-meson; P-wave isoscalar R-mesons ≈ +0.18 above the S-wave ones), so the drift is treated as noise.
+  PROPOSAL (to be frozen before unblinding, decided without looking at R-hadron − R-glueball):
+  for the R-glueball channel require C/σ ≥ 10 at the window end (instead of ≥ 4); apply to all ensembles.
+- Wilson loops for the new configurations: dB700 28, dB570 20 (cluster 44463729).
+- HMC: 16/20 streams running after the priority change; dB700 {1160, 1000, 840, 880}, dB570 {640, 800, 560, 840},
+  dB410 {320, 520, 320, 400}, dC56 {480, 440, 400, 440}, dC54 {520, 640, 520, 480}.  qA62 glue 92/136.
