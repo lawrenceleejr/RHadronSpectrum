@@ -924,3 +924,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   43 matching slots = 32 allowed + 11 excluded) and in the queued jobs.  All 4 dB410 streams running.
 - HMC: dB700 {1200, 1040, 960, 1080} 0.94; dB570 {720, 840, 600, 920} 0.71; dB410 {320, 560, 400, 440} 1.00;
   dC56 {480, 480, 440, 520} 0.61; dC54 {600, 720, 600, 520} 0.80; 19/20 running.
+
+## 2026-12-14 20:00 — dC54 measurements verified; qA62 m_π measurement launched
+- dC54 (β = 2.05, 32³×64), first 34 configurations: unitary pion falls cleanly (C(16)/C(0) = 0.0066), plateau
+  a·m_π ≈ 0.25 (m_π ≈ 700 MeV at a ≈ 0.07 fm: matches dB700 for the continuum comparison); R-meson smearing
+  matrices Hermitian (C01/C10 = 0.98-1.01); density maps present; QUDA peak 7.6 GB, no OOM on ≥ 39 GB GPUs.
+  dC54 quark 104 nodes done, glue 0/5 (running/queued).
+- qA62 has no pion masses (quark measurements ran with light_hadrons off; prop files hold point-sink data only).
+  Measuring them directly rather than quoting literature: 20 configurations × κ l1/l2/l3, light_hadrons on,
+  4 sources, separate output directory data/qA62/light_mpi (cluster 44500918, ≥ 39 GB GPUs).
+- qA62 enlarged R-glueball basis 124/136.
