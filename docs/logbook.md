@@ -909,3 +909,18 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Wilson loops for the new configurations: dB700 28, dB570 20 (cluster 44463729).
 - HMC: 16/20 streams running after the priority change; dB700 {1160, 1000, 840, 880}, dB570 {640, 800, 560, 840},
   dB410 {320, 520, 320, 400}, dC56 {480, 440, 400, 440}, dC54 {520, 640, 520, 480}.  qA62 glue 92/136.
+
+## 2026-12-14 08:30 — r0 update; measurements extended; β = 2.05 measurements started; dB410 GPU exclusion
+- r0/a with the new Wilson loops (results/r0.json): dB700 (188 cfgs) 5.025 ± 0.057 ± 0.10 (t = 5-8: 4.93, 5.02,
+  5.04, 5.19); dB570 (84) 5.475 ± 0.118 ± 0.10 (5.33, 5.46, 5.50, 5.37).  a = 0.0995 / 0.0913 fm.
+- Measurement DAGs for new configurations: dB700 56 cfgs (glue 44490530, quark 44490531), dB570 40 (44490533/4).
+  β = 2.05 measurements started on dC54 (44 cfgs; glue 44490535 on ≥ 40 GB GPUs, 16 GB host; quark 44490536 on
+  ≥ 39 GB GPUs — QUDA peaks at 7.6 GB on 32³×64 (qA62), the CuPy light-hadron/density contractions need the
+  rest); dC54/dC56: n_src 16, BiCGStab.
+- qA62 enlarged R-glueball basis 122/136 after the priority increase (was 92).
+- dB410 lost trajectories 29 → 70: stream 3 traj 421-440 crashed 19× on gpu058 (H100 80GB HBM3, driver 615) with
+  the same "too many resources requested for launch" seen on rails06 (H100 80GB HBM3, driver 595).  The H100 NVL
+  runs the split fine.  dB410 now excludes DeviceName "NVIDIA H100 80GB HBM3" in require_gpus (validated:
+  43 matching slots = 32 allowed + 11 excluded) and in the queued jobs.  All 4 dB410 streams running.
+- HMC: dB700 {1200, 1040, 960, 1080} 0.94; dB570 {720, 840, 600, 920} 0.71; dB410 {320, 560, 400, 440} 1.00;
+  dC56 {480, 480, 440, 520} 0.61; dC54 {600, 720, 600, 520} 0.80; 19/20 running.
