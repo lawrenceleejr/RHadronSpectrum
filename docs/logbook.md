@@ -934,3 +934,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Measuring them directly rather than quoting literature: 20 configurations × κ l1/l2/l3, light_hadrons on,
   4 sources, separate output directory data/qA62/light_mpi (cluster 44500918, ≥ 39 GB GPUs).
 - qA62 enlarged R-glueball basis 124/136.
+
+## 2026-12-15 08:00 — Large-GPU contention; qA62 jobs re-prioritised
+- qA62 light-hadron jobs (60) had not started in 12 h and qA62 glue stayed at 124/136: both need ≥ 40 GB GPUs,
+  now taken by β = 2.05 HMC (60), dC54 measurements and dynamical glue (40).  qA62 light jobs widened to
+  ≥ 30 GB (QUDA 7.6 GB + light-hadron contractions ≈ 15 GB fit a 32 GB V100) and both qA62 sets → priority 45
+  (still below HMC).  They gate the quenched continuum result.
+- dC54 quark complete (132 nodes, 44 cfgs); dC54 glue 0/5 queued (≥ 40 GB).  dB700/dB570 extended measurements
+  done (dB700 glue 4/5).  dB410: no new lost trajectories since the H100 80GB HBM3 exclusion (70 total).
+- HMC: dB700 {1280, 1120, 1080, 1160} 0.93; dB570 {760, 880, 680, 1000} 0.72; dB410 {400, 560, 440, 440} 1.00;
+  dC56 {520, 520, 520, 560} 0.60 (production started); dC54 {680, 800, 680, 560} 0.79.
