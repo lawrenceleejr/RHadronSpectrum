@@ -944,3 +944,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   done (dB700 glue 4/5).  dB410: no new lost trajectories since the H100 80GB HBM3 exclusion (70 total).
 - HMC: dB700 {1280, 1120, 1080, 1160} 0.93; dB570 {760, 880, 680, 1000} 0.72; dB410 {400, 560, 440, 440} 1.00;
   dC56 {520, 520, 520, 560} 0.60 (production started); dC54 {680, 800, 680, 560} 0.79.
+
+## 2026-12-15 18:00 — qA62 light jobs were blocked by the host-memory request
+- condor_q -better-analyze: the 60 qA62 light-hadron jobs requested 16 GB RAM / 20 GB disk; only 429 slots meet the
+  memory request and, combined with the ≥ 30 GB GPU filter, none were free ("0 slots match").  Lowered to
+  8 GB / 12 GB (as the regular qA62 quark jobs, which ran with 8 GB).  qA62 glue 125/136 (4 running, 4 idle;
+  kept at 16 GB host memory).  dC54 glue 0/5 queued.  The quenched continuum waits for both.
