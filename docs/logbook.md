@@ -967,3 +967,8 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - qA62 re-contraction with 4×4 cross-correlators from the stored propagators (1,584 files): old quark files moved
   to data/qA62/quark/pre_cross/, old DAG dir → quark_dag_v1_20261126; contract-only DAG 44523826 (396 nodes,
   priority 45).  Final quenched continuum on rmeson_x/rbaryon_x after it completes.
+
+## 2026-12-16 16:00 — qA62 pion masses final; recontraction in progress
+- results/qA62_mpi.json from all 60 light-hadron jobs (20 cfgs × 3 κ): a·m_π = 0.2823(20), 0.2182(21), 0.1873(23)
+  (t = 14-20 gives 0.2824, 0.2182, 0.1869) → 821, 635, 545 MeV with r0/a = 7.37.
+- qA62 recontraction 283/396; qA62 glue 131/136 (5 running); dC54 glue 0/5 queued.
