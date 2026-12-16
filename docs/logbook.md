@@ -950,3 +950,20 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   memory request and, combined with the ≥ 30 GB GPU filter, none were free ("0 slots match").  Lowered to
   8 GB / 12 GB (as the regular qA62 quark jobs, which ran with 8 GB).  qA62 glue 125/136 (4 running, 4 idle;
   kept at 16 GB host memory).  dC54 glue 0/5 queued.  The quenched continuum waits for both.
+
+## 2026-12-16 07:30 — β = 6.2: pion masses, M4, preliminary quenched continuum (diagonal channels)
+- qA62 pion masses (results/qA62_mpi.json; dedicated light-hadron solves on A40s, no OOM; 24/60 jobs so far,
+  7-9 cfgs per κ, plateau t = 12-20): a·m_π = 0.2835(28), 0.2196(29), 0.1885(33) for κ = 0.13460/0.13510/0.13530
+  → m_π ≈ 825, 640, 550 MeV with r0/a = 7.37 (β = 6.0: 840, 640, 520) — preliminary, to be refined.
+- qA62 M4 v2 (results/qA62_M4_v2_unblinded.json; quenched, unblinded since 2026-11-26): 396 cfgs; R-glueball
+  aE 0.6234(77), window [6, 13], 381 cfgs (enlarged basis 131/136 nodes).  qA62 has no cross-correlators
+  (measured before contract_cross).
+- rhadron/analysis/continuum.py: two spacings, linear in (a/r0)², y0 = w1 y1 + w2 y2 (w = −1.13, +2.13 for
+  r0/a = 5.368, 7.37), independent errors in quadrature; also the spacing difference in σ.
+- Diagonal channels at both spacings (results/qA6{0,2}_*_chiral_diag.json, results/quenched_continuum_diag.json):
+  all channels agree between spacings within 0.3-1.2σ (no visible a² effect), but β = 6.2 diagonal errors are large
+  (ud 0⁻ ±309, 1⁻ ±48 MeV) and the 2-point extrapolation doubles them → continuum ±110-650 MeV: not useful yet.
+  Constant fit for ud 1⁻: +55 ± 27 MeV, consistent with β = 6.0 cross-correlator +48 ± 27.
+- qA62 re-contraction with 4×4 cross-correlators from the stored propagators (1,584 files): old quark files moved
+  to data/qA62/quark/pre_cross/, old DAG dir → quark_dag_v1_20261126; contract-only DAG 44523826 (396 nodes,
+  priority 45).  Final quenched continuum on rmeson_x/rbaryon_x after it completes.
