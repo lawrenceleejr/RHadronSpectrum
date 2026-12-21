@@ -20,7 +20,7 @@ for e in qA57 qA60 qA62 dB700 dB570 dB410 dC56 dC54; do
   b=$(find "$O/$e" -name "${e}_s*_c[0-9][0-9][0-9][0-9].h5" 2>/dev/null | wc -l)
   counts="$counts $e=$a/$b"
 done
-q=$(timeout 300 condor_q llee -constraint 'regexp("^/scratch/llee/rhadron/", Iwd)' -af JobStatus 2>/dev/null |
+q=$(timeout 300 condor_q llee -constraint 'JobUniverse != 7 && regexp("^/scratch/llee/rhadron/", Iwd)' -af JobStatus 2>/dev/null |
     awk '{n[$1]++} END {printf "run=%d idle=%d held=%d", n[2]+0, n[1]+0, n[5]+0}')
 held=$(timeout 300 condor_q llee -constraint 'JobStatus == 5 && regexp("^/scratch/llee/rhadron/", Iwd)' -af ClusterId HoldReasonCode 2>/dev/null | tr '\n' ' ')
 sched=$(timeout 120 condor_status -schedd -af Name 2>/dev/null | grep -c '^ap23\.') # 1 = ap23 schedd visible in the OSPool collector
