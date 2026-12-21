@@ -1,6 +1,6 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
-Last update: 2026-12-21 20:45 UTC.  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-21 21:30 UTC.  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -13,7 +13,7 @@ Last update: 2026-12-21 20:45 UTC.  Branch `claude/osg-execution`.  Full history
 
 ## Milestones / gates
 - M0–M3 passed.  M4 passed and unblinded once (2026-11-26, quenched β = 6.0); user review done.
-- M2/M4 quenched continuum: IN PROGRESS (two spacings β = 6.0, 6.2; qA57 gluelumps only).
+- M2/M4 quenched continuum: DONE (two spacings β = 6.0, 6.2; ordering g̃g vs g̃qq̄ 1⁻ undecided, see logbook 2026-12-21).
 - M5 Stage B (dB700, dB570) + Stage C (dB410; β = 2.05 dC56/dC54 second spacing): HMC + measurements,
   dynamical M4 still BLINDED (R-glueball window proposal C/σ ≥ 10 pending freeze, logbook 2026-12-13).
 
@@ -35,14 +35,13 @@ OSG support must fix.  Check `condor_status -schedd -af Name | grep ap23`.
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions
-1. qA62 M4 v3 with cross-correlators + jackknife samples (results/qA62_M4_v3_unblinded.json), as qA60 v3.
-2. qA62 correlated chiral fit (r0/a 7.37, results/qA62_mpi.json) → results/qA62_M4_v3_chiral_corr.json.
-3. Quenched continuum (rhadron/analysis/continuum.py): linear in (a/r0)² + constant-fit alternative
-   (a² systematic) → results/quenched_continuum.json; Tufte figures (continuum with charges in labels,
-   level diagram with charges); report table to the user (send_message to session_01YCbY5MNHQ83AYWcTB2ZGr5).
-4. When the AP runs again: verify HMC resumes, dC54 glue, extend dynamical measurements; freeze the
-   dynamical R-glueball window rule, then dynamical M4.
-5. Rebuild dB410 DAG with shorter segments (40 traj ≈ 20 h limit).
+1. DONE 2026-12-21: qA62 M4 v3, chiral, quenched continuum (results/quenched_continuum.json, figures) —
+   reported to the user.  Redo when qA62 glue reaches 136/136 (tiny change expected).
+2. Watch for ap23 back in the collector (heartbeat `ap23_in_collector=1`); then verify HMC resumes,
+   dC54 glue (44530627) runs, extend dynamical measurements (≤ 10 32³×64 cfgs per glue node).
+3. Freeze the dynamical R-glueball window rule (C/σ ≥ 10) and run dynamical M4 (blinded) on all cfgs.
+4. Rebuild dB410 DAG with shorter segments (40 traj ≈ 20 h limit).
+5. qA62 ud 0⁻ chiral fit χ²/dof 15.7: inspect window choice per κ (quenched cross-check only).
 
 ## Open decisions
 - Dynamical R-glueball window rule (C/σ ≥ 10) — freeze before unblinding (agent decides, logged).

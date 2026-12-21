@@ -989,3 +989,32 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Rule: ≤ 10 dC54 configs per node.
 - workflows/cron_persist.sh written (persist.sh + heartbeat line); crontab install and git commit/push were
   blocked by the agent's permission policy — awaiting user approval.
+
+## 2026-12-21 21:30 UTC — qA62 M4 v3, chiral fits, quenched continuum (two spacings)
+- Analysis environment on the AP: `apptainer exec -B /scratch …/images/rhadron-gen-v2.sif` (h5py, numpy) for
+  M4/chiral; `rhadron-v2.sif` for matplotlib.  Host python has neither.
+- qA62 M4 v3 (results/qA62_M4_v3_unblinded.json): 396 cfgs, 4×4 cross-correlators (rmeson_x/rbaryon_x),
+  jackknife samples stored; R-glueball from 133/136 glue nodes.
+- qA62 correlated chiral fit (r0/a 7.37, results/qA62_mpi.json) → results/qA62_M4_v3_chiral_corr.json:
+  ud 1⁻ +1 ± 57, ud 0⁻ −16 ± 136 (χ²/dof 15.7/1, window systematic 0.34 r0 — unreliable), us 1⁻ +79 ± 48,
+  ss 1⁻ +146 ± 42, singlet ½ +348 ± 55, octet ½ +458 ± 73, ud 1⁺ +469 ± 46, octet 3/2 +602 ± 61 MeV.
+- Quenched continuum (results/quenched_continuum.json; linear in (a/r0)² through β = 6.0 [r0/a 5.368] and
+  6.2 [7.37]; constant fit = a²-form alternative; a2_syst = |linear − constant|):
+  | channel | Q | linear (MeV) | constant (MeV) | β6.0 vs 6.2 |
+  |---|---|---|---|---|
+  | g̃qq̄ 1⁻ | ±1,0 | −52 ± 125 | +39 ± 25 | 0.7σ |
+  | g̃qq̄ 0⁻ | ±1,0 | −93 ± 290 | +50 ± 24 | 0.5σ |
+  | g̃qs̄ 1⁻ | ±1,0 | +15 ± 112 | +111 ± 31 | 0.9σ |
+  | g̃qs̄ 0⁻ | ±1,0 | −6 ± 246 | +117 ± 29 | 0.5σ |
+  | g̃ss̄ 1⁻ | 0 | +93 ± 95 | +176 ± 24 | 0.9σ |
+  | g̃uds singlet ½ | 0 | +277 ± 133 | +379 ± 39 | 0.8σ |
+  | g̃qqq octet ½ | +1,0 | +401 ± 162 | +497 ± 34 | 0.6σ |
+  | g̃qq̄ 1⁺ | ±1,0 | +484 ± 102 | +460 ± 22 | 0.2σ |
+  | g̃qqq octet 3/2 | +1,0 | +574 ± 140 | +618 ± 36 | 0.3σ |
+  No channel differs between the spacings by > 1σ; the S-wave R-mesons drift down by ~50 MeV from β 6.0 to
+  6.2 (P-waves do not), so the linear extrapolation moves them to ≈ the R-glueball with 2.5-5× larger errors.
+  Ordering R-glueball vs lightest R-meson in the quenched continuum: NOT decided (linear: g̃qq̄ 1⁻ −52 ± 125;
+  constant: +39 ± 25).  R-baryons and P-wave R-mesons are robustly ≥ 280 MeV above.  The physical prediction
+  rests on the dynamical ensembles (quenched = cross-check), per the precision plan.
+- Figures: results/visuals/quenched_continuum.pdf (small multiples, charges in titles),
+  quenched_continuum_levels_charge.pdf (level diagram with charges); script plot_quenched_continuum.py.
