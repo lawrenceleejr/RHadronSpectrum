@@ -972,3 +972,20 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - results/qA62_mpi.json from all 60 light-hadron jobs (20 cfgs × 3 κ): a·m_π = 0.2823(20), 0.2182(21), 0.1873(23)
   (t = 14-20 gives 0.2824, 0.2182, 0.1869) → 821, 635, 545 MeV with r0/a = 7.37.
 - qA62 recontraction 283/396; qA62 glue 131/136 (5 running); dC54 glue 0/5 queued.
+
+## 2026-12-21 20:30 UTC — Session restart after bridge loss
+- Previous agent session died ~2026-12-16 18:45 UTC (bridge gone); its scheduled persist task reported success
+  while doing nothing.  Restarted from git ccae796 (clean tree).
+- **Nothing has run since ~2026-12-16 17:20 UTC.**  ap23 rebooted 2026-12-17 17:03 CST and 2026-12-21 11:16 CST;
+  all rhadron jobs idle since 2026-12-17 17:04 CST.  Cause: ap23's schedd is absent from the OSPool collector
+  (whole AP 0 running / ~4,800 idle, all users); SchedLog repeats "Token requested not yet approved; please ask
+  collector cm-1.ospool.osg-htc.org admin to approve request ID …".  Needs OSG staff — reported to the user.
+- Data: scratch intact.  persist.sh ran 2026-12-21 20:13 UTC.  Configs scratch = OSDF: qA57 1000, qA60 600,
+  qA62 512, dB700 312, dB570 176, dB410 8, dC56 36, dC54 104.
+- DAGs alive: HMC dB700 43306882, dB570 43306883 + dag_s2 43519915, dB410 dag_s123 44299540 + dag_s0 44358896,
+  dC56 43395415, dC54 43395416; qA62 glue 43307028 (133/136).  qA62 recontraction 44523826 finished 396/396.
+- dC54 glue node glue_s1_0 (20 cfgs, 7,681 MB) held since 2026-12-14 by MAX_TRANSFER_INPUT_MB 5,000 (code 32) —
+  why dC54 glue stayed 0/5.  DAG removed, node split into glue_s1_0a/0b, resubmitted as cluster 44530627.
+  Rule: ≤ 10 dC54 configs per node.
+- workflows/cron_persist.sh written (persist.sh + heartbeat line); crontab install and git commit/push were
+  blocked by the agent's permission policy — awaiting user approval.
