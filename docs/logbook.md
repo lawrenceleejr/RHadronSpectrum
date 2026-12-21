@@ -990,7 +990,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - workflows/cron_persist.sh written (persist.sh + heartbeat line); crontab install and git commit/push were
   blocked by the agent's permission policy — awaiting user approval.
 
-## 2026-12-21 21:30 UTC — qA62 M4 v3, chiral fits, quenched continuum (two spacings)
+## 2026-12-21 20:40 UTC — qA62 M4 v3, chiral fits, quenched continuum (two spacings)
 - Analysis environment on the AP: `apptainer exec -B /scratch …/images/rhadron-gen-v2.sif` (h5py, numpy) for
   M4/chiral; `rhadron-v2.sif` for matplotlib.  Host python has neither.
 - qA62 M4 v3 (results/qA62_M4_v3_unblinded.json): 396 cfgs, 4×4 cross-correlators (rmeson_x/rbaryon_x),

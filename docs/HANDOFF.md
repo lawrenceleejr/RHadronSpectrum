@@ -1,6 +1,6 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
-Last update: 2026-12-21 21:30 UTC.  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-21 20:45 UTC (check-in scheduled 2026-12-22 02:44 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
