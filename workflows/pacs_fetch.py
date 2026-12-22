@@ -36,6 +36,17 @@ SPECS = {
 SPEC = SPECS["pacs"]
 
 
+MIN_FREE_GB = 150  # /scratch has a 1 TB PER-USER quota (ZFS) that df does not show; shared with other projects
+
+
+def quota_free_gb():
+    """Free space under the user quota on /scratch; raises if it cannot be determined (never guess)."""
+    r = subprocess.run(["zfs", "get", "-Hp", "-o", "value", "userquota@llee,userused@llee", "tank/scratch"],
+                       capture_output=True, text=True, check=True)
+    q, u = (int(x) for x in r.stdout.split())
+    return (q - u) / 2 ** 30
+
+
 def _bdir():
     return f"{SPEC['lat']}_B{SPEC['beta'] * 1000:.0f}"
 
@@ -86,6 +97,8 @@ def one(tag, kud, ks, lfn):
     h5 = os.path.join(od, f"{tag}_s{s}_c{traj // 10:04d}.h5")
     if os.path.exists(h5):
         return None
+    if quota_free_gb() < MIN_FREE_GB:
+        return f"STOP quota: < {MIN_FREE_GB} GB free, not fetching {lfn}"
     base = lfn.rsplit("/", 1)[1]
     raw = os.path.join(DATA, tag, "raw", base)
     os.makedirs(os.path.dirname(raw), exist_ok=True)
