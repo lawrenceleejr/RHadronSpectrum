@@ -1,0 +1,35 @@
+# PACS-CS N_f = 2+1 ensemble DOWNLOADED from ILDG/JLDG (not generated here): Aoki et al., PRD 79, 034503 (2009),
+# arXiv:0807.1661; Iwasaki gauge + NP clover, beta 1.90, c_SW 1.715, 32^3x64, a = 0.0907(13) fm.
+# (kappa_ud, kappa_s) = (0.13754, 0.13640); published a m_pi = 0.18903(79) (m_pi ~ 411 MeV), m_pi L ~ 6.0.
+# Licence CC BY 4.0 (JLDG ensemble XML); DOI 10.34845/PACS-CS.00000N (docs/references.md).
+tag: pB754
+source: ildg
+action: iwasaki_clover_2p1
+beta: 1.90
+csw: 1.715
+kappa_ud: 0.13754
+kappa_s: 0.13640
+shape: [64, 32, 32, 32]
+quark:                       # unitary valence (valence = sea kappas)
+  csw: 1.715
+  kappas: {l1: 0.13754, s: 0.13640}
+  light_roles: [l1]
+  link_smear: {alpha: 0.5, n: 10}
+  smear_levels: [[0.25, 30], [0.25, 90]]
+  n_src: 16
+  pair_sep: 16
+  densities: true
+  light_hadrons: true
+  tmax: 18
+  tol: 1.0e-9
+  maxiter: 10000
+  multigrid: [[4, 4, 4, 4], [2, 2, 2, 2]]
+  no_multigrid: true         # BiCGStab: the path validated on dB700/dB570/dC54
+  static_actions: [HYP2, HYP1]
+  seed: 754
+gluelump:
+  ape_alpha: 0.5
+  ape_levels: [5, 10, 20, 35]            # as dB700/dB570 (a ~ 0.09 fm)
+  shapes: [plaq, rect, chair, lplaq]
+  tmax: 14
+  hyp1_every: 4
