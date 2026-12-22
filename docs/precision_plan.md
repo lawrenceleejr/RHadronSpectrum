@@ -32,3 +32,45 @@ G. Statistical improvements if still needed: all-mode averaging (cheap sloppy so
 Spent so far ≈ 1,500.  A ≈ 150, B ≈ 200, C ≈ 50; Stage B (dB700, dB570) ≈ 250 HMC + 600 measurements;
 Stage C dB410 ≈ 400 + 300, dB300 ≈ 1,500 + 800 (to be measured); second spacing ≈ 4,000–6,000.
 Total ≈ 10,000–12,000 GPU-h < 20,000.
+
+# Definition of done (fixed 2026-12-22, before any dynamical unblinding)
+User (2026-12-22): "Keep working on this until I get definitive answers for the physical mass spectrum."
+
+## Deliverable
+Splittings Λ̄_i − Λ̄_{R-glueball 1⁺⁻} at the physical pion mass and a → 0, N_f = 2+1 (dynamical ensembles
+only; quenched = cross-check), for every PLAN §1.3 channel that is computed, each with the full error budget
+stat ⊕ fit window ⊕ chiral form ⊕ a² form ⊕ static action (HYP1 vs HYP2) ⊕ scale (r0) ⊕ finite volume ⊕
+strange-mass mistuning.  Plus Δ_conv and the strong-decay thresholds (lightest state + π, + K, + η, + N for
+R-baryon conversion) evaluated AT the physical pion mass, so every level is labelled "stable" or "above
+threshold".  The table is also re-expressed relative to whichever state is lightest.
+Channels not computed (isoscalar g̃(uū+dd̄)/√2 disconnected diagrams and its mixing with the R-glueball;
+decuplet R-baryon if absent) are listed explicitly as limitations, with a quoted estimate of their likely
+effect, unless they are computed before unblinding.
+
+## Extrapolation (fixed now)
+Combined fit ΔΛ̄(m_π, a) = ΔΛ̄_phys + c1 (r0²m_π² − r0²m_π,phys²) + c2 (a/r0)², alternatives:
+(i) + c3 (r0 m_π)³ when ≥ 4 pion masses, (ii) c2 = 0, (iii) drop the heaviest pion mass.  Central value and
+"chiral form" / "a² form" systematics from AIC model averaging over these forms (spread of the weighted models).
+r0 = 0.5 fm (scale systematic: r0 = 0.47–0.50 fm).  Finite volume: m_π L ≥ 4 required for the central fit;
+ensembles below are kept only in a variant fit (spread → FV systematic).
+
+## Stopping rule (precision, never significance)
+- Primary quantity: S = Λ̄(lightest g̃qq̄, S-wave, max of 1⁻ and 0⁻ errors) − Λ̄(R-glueball).
+- A target total error σ_target on S is chosen from the BLINDED error budget forecast (logged before
+  unblinding, with the GPU-h it costs).  Unblind once, when σ_total(S) ≤ σ_target, or when the
+  20,000 GPU-h ceiling or the calendar limit agreed with the user is reached — whichever comes first —
+  reporting the precision achieved.
+- No data are added and no cut, window or fit form is changed because of the unblinded value.  Post-
+  unblinding changes are allowed only to fix demonstrated bugs, are logged, and the pre-fix result is kept.
+
+## Pre-committed wording (|S| and σ = total error, after unblinding)
+- |S| ≥ 3σ: "ordering resolved: the lightest R-hadron is X, by S ± σ MeV".
+- 2σ ≤ |S| < 3σ: "X is favoured to be lightest (S ± σ MeV)".
+- |S| < 2σ: "the R-glueball and the lightest R-meson are degenerate within D MeV (95% CL)", with
+  D = |S| + 2σ.  A small quantified D is a definitive answer; an ordering is not claimed.
+Same three categories for Δ_conv (sign of R-meson + N → R-baryon + π) and for each level vs its threshold.
+
+## Why these choices (vs the parent session's draft)
+- The total error includes strange-mass mistuning (self-generated PACS-CS κ_s gives m_K not tuned).
+- "Degenerate" is given a 95% CL bound D so that it is a number, not a non-result.
+- Unblinding can also be triggered by the budget/calendar cap, so the stopping rule cannot run forever.
