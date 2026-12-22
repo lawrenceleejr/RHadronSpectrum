@@ -123,3 +123,35 @@ A light β = 2.05 ensemble (32³, m_π ≈ 410) would cost ≈ 6,000+ GPU-h and 
 Dominant term: the a² coefficient (the β = 2.05 points sit at heavy pions only); then per-ensemble window systematics.
 **σ_target(S) = 50 MeV total** (fixed now, before unblinding), reachable within the ceiling with the planned
 statistics.  If the user authorises the light β = 2.05 ensemble, σ_target becomes 40 MeV.
+
+# Amendment 1 to the Definition of done (2026-12-22, BEFORE any dynamical unblinding)
+Trigger: public N_f = 2+1 configurations of the SAME action (Iwasaki + NP clover) on JLDG/ILDG
+(docs/jldg_survey_20261222.md; user decision 2026-11-27 "option A now, B if access").
+## Ensembles (central fit = m_πL ≥ 4; every downloaded ensemble is validated before use: LIME/size/LFN,
+## plaquette = MDC avePlaquette to 1e-12, and the published a m_π reproduced within 2σ on pB754)
+| tag | source | β | lattice | (κ_ud, κ_s) | m_π (MeV) | m_πL | role |
+|---|---|---|---|---|---|---|---|
+| pB700 | PACS-CS | 1.90 | 32³×64 | 0.13700, 0.13640 | 702 | 10.3 | central |
+| pB727 | PACS-CS | 1.90 | 32³×64 | 0.13727, 0.13640 | 570 | 8.4 | central |
+| pB754 | PACS-CS | 1.90 | 32³×64 | 0.13754, 0.13640 | 411 | 6.0 | central; validation |
+| pB770 | PACS-CS | 1.90 | 32³×64 | 0.13770, 0.13640 | 296 | 4.4 | central |
+| pB781 | PACS-CS | 1.90 | 32³×64 | 0.13781, 0.13640 | 156 | 2.3 | variant fit only (FV) |
+| pB754s | PACS-CS | 1.90 | 32³×64 | 0.13754, 0.13660 | 385 | 5.6 | strange-mass systematic |
+| cC540, cC560 | CP-PACS/JLQCD | 2.05 | 28³×56 | 0.13540/0.13560, 0.13510 | ~700/~620 (measure) | ≥ 6 | a² (fine) |
+| cA… (2 lightest) | CP-PACS/JLQCD | 1.83 | 16³×32 | κ_s 0.13710 | ~620-700 (measure) | ≥ 5.5 | a² (coarse) |
+| dB700, dB570 | own HMC | 1.90 | 24³×48 | = pB700, ≈ pB727 | 702, 570 | 8, 6 | finite-volume check vs 32³ |
+| dC54, dC56 | own HMC | 2.05 | 32³×64 | = cC540, cC560 | ~700, ~620 | ≥ 7 | FV check vs 28³ + statistics |
+dB410 (own, 24³, κ_ud 0.13754) is superseded by pB754: HMC stopped after the pB754 validation.
+Lattice spacings: our own r0/a (variational Wilson loops) on every ensemble, as before.
+## Forecast (blinded, design-matrix, equal σ_e per ensemble)
+σ_e = 25 MeV: 4 PACS-CS + β = 2.05 + β = 1.83 (+ dC54/dC56) → σ(S) ≈ 30 (28) MeV with a free a² term; without
+β = 1.83: 68 MeV.  σ_e = 20: 24 (22) MeV.  Three spacings remove the dominant a² term of forecast v1.
+Cost (measurement only for downloaded ensembles, ≈ 4-6 GPU-h per 32³×64 config, less for 28³/16³):
+≈ 7,000-8,000 GPU-h → total ≈ 16,000 of the 20,000 ceiling; dB410 HMC (≈ 2,600) no longer needed.
+**σ_target(S) = 35 MeV** (replaces 50 MeV; fixed before unblinding).  Stopping rule and wording unchanged.
+## Data licence (conservative)
+PACS-CS: MDC XML says CC BY 4.0 but the DOI/DataCite records say CC BY-NC-ND → treated as CC BY-NC-ND until
+JLDG clarifies: non-commercial research use, configurations (raw or converted) are NOT redistributed and NOT
+copied to OSDF/public storage; only derived correlators/results are published, with citations (PRD 79 034503,
+DOIs 10.34845/PACS-CS.000001-6, ILDG, JLDG).  CP-PACS/JLQCD: CC BY 4.0 (PRD 78 011502; PRD 65 094507;
+PRD 73 034501; PoS LAT2006 181).  Blinding: blind.offset(tag) applies to the new tags unchanged.
