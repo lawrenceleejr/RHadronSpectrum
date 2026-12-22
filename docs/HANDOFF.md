@@ -47,7 +47,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!) + quark DAGs for the 60 new cfgs;
    dC56: start measurements (manifest glue --batch 10, quark gpureq ≥ 39 GB) — 36 cfgs now.
 3. dB410: first measurements at ≥ 40 cfgs (quark gpureq ≥ 20 GB; MG may pay off at this mass).
-4. Compare quenched v4_sn10 vs v3 (effect of the frozen rule) and log.
+4. qA60 v4_sn10 vs v3 (qA62 done: negligible effect) and log.
 5. Combined chiral-continuum fit code (rhadron/analysis: AIC over forms in Definition of done), tested on blinded data.
 Tools: `~/rhadron_venv/bin/python workflows/manifest.py …` (host h5py+git); analysis in
 `apptainer exec -B /scratch …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.

@@ -1040,3 +1040,5 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Measurement extensions: dB700 glue 84 cfgs (44542378) + quark 84 (44542379); dB570 glue 68 (44542380) +
   quark 68 (44542381); priorities glue 40 / quark 34 (HMC 60).  good-since c7187ab (NOT a later SHA, which
   re-measures everything).  Host tools: ~/rhadron_venv/bin/python (h5py, pyyaml) for workflows/manifest.py.
+- Frozen rule on quenched qA62: R-glueball aE 0.6237(78) [6,13] → 0.6227(58) [6,12] (−0.13σ): negligible.
+  qA60 v4_sn10 still running.
