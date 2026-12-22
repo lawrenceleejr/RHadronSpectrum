@@ -1,17 +1,18 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-- DECISION (budget, 2026-12-22): forecast v1 (docs/precision_plan.md) gives σ(lightest R-meson − R-glueball)
-  ≈ 50 MeV at the physical point within the 20,000 GPU-h ceiling (≈ 16,000 total, 2-3 weeks).  A third,
-  light β = 2.05 ensemble (32³, m_π ≈ 410 MeV) would bring it to ≈ 40 MeV for ≈ 6,000 more GPU-h (total ≈ 22,000)
-  and ≥ 4 more weeks.  Default if no answer: stay within 20,000, target 50 MeV.
+- (resolved 2026-12-22) Budget question: public same-action ensembles (PACS-CS + CP-PACS/JLQCD) bring the
+  forecast to σ(S) ≈ 30 MeV within the 20,000 GPU-h ceiling; σ_target now 35 MeV (precision_plan amendment 1).
+- (optional, licence) PACS-CS configs: MDC XML says CC BY 4.0, the DOI/DataCite records say CC BY-NC-ND.  We treat
+  them as CC BY-NC-ND (research use, no redistribution of configs).  If you want CC BY confirmed, JLDG contact is
+  listed in docs/jldg_survey_20261222.md.
 
 GOAL (user, 2026-12-22): "Keep working on this until I get definitive answers for the physical mass spectrum."
 Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the work, not only monitor.
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-22 09:10 UTC (next check-in 15:10 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-22 13:40 UTC.  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -45,16 +46,19 @@ Last update: 2026-12-22 09:10 UTC (next check-in 15:10 UTC).  Branch `claude/osg
 | dC54/glue_dag | 44530627 | R-glueball, 44 cfgs, 6 nodes | dC54 blinded M4 |
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
-## Next actions
-1. (done) Forecast v1, σ_target = 50 MeV.  Production targets dB700/dB570 400, dB410/dC54/dC56 ≥ 300 cfgs:
-   all HMC DAGs run to traj 1500 = 400 cfgs/ensemble (covered).
-2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!, ≥ 40 GB, --mem 16GB) + quark DAGs
-   (gpureq ≥ 39 GB) for the 60 new cfgs; add `priority = 40/34` to the generated .sub files before submitting.
-3. dB410: first measurements at ≥ 40 cfgs (quark gpureq ≥ 20 GB; MG may pay off at this mass).
-4. (done) frozen rule on quenched: negligible shift; quenched_continuum_v2.json.
-5. Combined chiral-continuum fit code (rhadron/analysis: AIC over forms in Definition of done), tested on blinded data.
-Tools: `~/rhadron_venv/bin/python workflows/manifest.py …` (host h5py+git); analysis in
-`apptainer exec -B /scratch …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
+## Next actions (plan = precision_plan.md "Amendment 1")
+1. pB754 validation: 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
+   prio 34) → a m_π vs published 0.18903(79) (2σ).  Re-check MDC plaquettes of pB754 files converted before the
+   MDC check was added (loop in logbook 2026-12-22).  Then: stop dB410 HMC (DAG 44542113), log it.
+2. Bulk downloads (≤ 2-3 streams; `~/rhadron_venv/bin/python workflows/pacs_fetch.py <tag> <kud> <ks> <n>`):
+   pB754 all 450, pB770 400 of 800, pB700/pB727 200 each, pB754s 200, pB781 198; CP-PACS β = 2.05/1.83 needs a
+   fetch variant (mcu RC28x56_B2050…C1628 / RC16x32_B1830…C1761, see jldg_survey) + yaml per ensemble.
+3. Measurements per downloaded ensemble: glue (--batch ≤ 4 for 32³: 1.2 GB? no — converted h5 0.8 GB → ≤ 5)
+   + quark + Wilson loops (r0/a); dC54 glue regen when 44530627 finishes.
+4. Combined chiral-continuum fit code (AIC over forms), tested on blinded data.
+5. dC54/dC56 HMC: keep (FV check + statistics) unless budget tightens.
+Tools: `~/rhadron_venv/bin/python workflows/manifest.py …`; analysis in `apptainer exec -B /scratch
+…/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
 
 ## Open decisions
 - Dynamical R-glueball window rule (C/σ ≥ 10) — freeze before unblinding (agent decides, logged).
