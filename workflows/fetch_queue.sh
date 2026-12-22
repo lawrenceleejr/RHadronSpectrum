@@ -1,5 +1,7 @@
 #!/bin/bash
 # Sequential download queue for the public same-action ensembles (precision_plan.md amendment 1).
+# NOTE 2026-12-22: the full list exceeds the 1 TB /scratch user quota; do not run as is (docs/HANDOFF.md).
+echo "disabled: exceeds /scratch quota, see docs/HANDOFF.md"; exit 1
 # One ensemble at a time, 2 streams (shared academic server).  Idempotent: re-run resumes.
 cd "$(dirname "$0")/.." || exit 1
 PY=$HOME/rhadron_venv/bin/python

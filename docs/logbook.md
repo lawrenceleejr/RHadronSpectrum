@@ -1102,3 +1102,24 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   cC540 300 → cC560 300 → cA825 300 → cA800 300 → pB700 200 → pB727 200 → pB754s 200 → pB781 198.  ≈ 2,850 cfgs,
   ≈ 1.8 TB converted on scratch.  NOT restarted automatically after an AP reboot: re-run it (idempotent).
 - pB754 validation DAG 44567554: 3 running, 18 idle.
+
+## 2026-12-22 21:20 UTC — INCIDENT: /scratch user quota filled by the bulk download; recovered
+- Cause (agent error): /scratch has a **1 TB per-user ZFS quota** (`zfs get userquota@llee,userused@llee tank/scratch`)
+  that `df` does not show; only `df` was checked before queueing ≈ 1.8 TB of downloads.  Full from ≈ 09:40 CST.
+- Effects: every DAGMan crash-looped on log writes and was held by AP policy (> 10 starts, code 26); downloads died;
+  job outputs failed with errno 122; checkpoints of dB410 s0, dC56 s1, dC54 s3 vanished in failed rewrites.
+  The quota is shared with the user's other projects on /scratch (tutorial2026 194 GB, vr180, pairnet …): any
+  writes of theirs between ≈ 09:40 and 15:10 CST may have failed (no evidence seen; their logs were not examined closely).
+- Recovery: deleted 177 of my own pB754 downloads + 3 raw files (re-downloadable; the 40 validation configs kept);
+  3 checkpoints restored from OSDF (cmp-identical): dB410 s0 440, dC56 s1 560, dC54 s3 680 → one ≤ 40-trajectory segment
+  redone on dC56 s1 and dC54 s3.  Configs of those lost segments (dC56 s1 c0009; dC54 s3 c0019-21) moved to
+  s*/lost_segment_20261222/ so they cannot mix with the re-run chain (never measured).  dB570 s1 c0058 (traj 1080) is
+  absent although the checkpoint is at 1080 (that checkpoint IS this configuration: re-extract if needed).
+  108/108 HDF5 files written since 09:30 are readable.
+- DAGs resubmitted (hold policy not overridden): dB700 HMC 44584085, dB570 s2 HMC 44584083 (workflows/hmc_mark_done.py),
+  glue dB700 44584089, dB570 44584088, dC54 44584086 (94 cfgs), dC56 44584084 (batch 4: ≈ 1 h/config on L40, batches
+  of 10 hit the 20 h limit); quark dB700 44584090, dB570 44584092, dC56 44584091, pB754 validation 44584087 (prio 55).
+  Still held, because node jobs are running under them: HMC dB570 43306883, dC56 43395415, dC54 43395416,
+  dB410 44542113 → rebuild with hmc_mark_done.py once their running nodes finish.
+- Prevention: pacs_fetch stops below 150 GB free; heartbeat records scratch_quota=used/limit.
+- pB754 early look, 3 cfgs: a m_eff 0.18-0.20 vs published 0.18903(79).  NOT yet a pass (need the 40).
