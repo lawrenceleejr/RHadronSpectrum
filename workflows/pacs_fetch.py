@@ -25,13 +25,27 @@ sys.path.insert(0, os.path.dirname(HERE))
 from rhadron.gauge import ildg  # noqa: E402
 
 MDC = "https://ildgmdc.jldg.org/ildg/mdc"
-FILES = "https://www2.jldg.org/Config/PACS-CS/RCNF2+1/RC32x64_B1900"
 DATA = os.environ.get("RHADRON_DATA", "/scratch/llee/rhadron/data")
-NBYTES = 1207960480  # 32^3x64, 64-bit, three records
+# Collections on JLDG (same action: Iwasaki + NP clover).  kfmt: how kappa appears in the MCU/path.
+SPECS = {
+    "pacs": dict(coll="PACS-CS", lat="RC32x64", beta=1.90, csw=1.715, kfmt=lambda k: f"0{k * 1e5:.0f}00"),
+    "cp205": dict(coll="CP-PACS+JLQCD", lat="RC28x56", beta=2.05, csw=1.628, kfmt=lambda k: f"0{k * 1e5:.0f}"),
+    "cp183": dict(coll="CP-PACS+JLQCD", lat="RC16x32", beta=1.83, csw=1.761, kfmt=lambda k: f"0{k * 1e5:.0f}"),
+    "cp190": dict(coll="CP-PACS+JLQCD", lat="RC20x40", beta=1.90, csw=1.715, kfmt=lambda k: f"0{k * 1e5:.0f}"),
+}
+SPEC = SPECS["pacs"]
+
+
+def _bdir():
+    return f"{SPEC['lat']}_B{SPEC['beta'] * 1000:.0f}"
+
+
+def _kdir(kud, ks):
+    return f"Kud{SPEC['kfmt'](kud)}Ks{SPEC['kfmt'](ks)}"
 
 
 def mcu(kud, ks):
-    return f"mc://JLDG/PACS-CS/RCNF2+1/RC32x64_B1900Kud0{kud * 1e5:.0f}00Ks0{ks * 1e5:.0f}00C1715"
+    return f"mc://JLDG/{SPEC['coll']}/RCNF2+1/{_bdir()}{_kdir(kud, ks)}C{SPEC['csw'] * 1000:.0f}"
 
 
 def lfns(kud, ks):
@@ -61,7 +75,8 @@ def mdc_plaq(lfn):
 
 def parse(lfn):
     stream, traj = lfn.rsplit("-", 2)[1:]
-    return ord(stream) - ord("a"), int(traj)
+    s = int(stream) - 1 if stream.isdigit() else ord(stream) - ord("a")  # CP-PACS series 1.., PACS-CS a, b
+    return s, int(traj)
 
 
 def one(tag, kud, ks, lfn):
@@ -74,18 +89,23 @@ def one(tag, kud, ks, lfn):
     base = lfn.rsplit("/", 1)[1]
     raw = os.path.join(DATA, tag, "raw", base)
     os.makedirs(os.path.dirname(raw), exist_ok=True)
-    url = f"{FILES}/Kud0{kud * 1e5:.0f}00Ks0{ks * 1e5:.0f}00/{base}"
+    url = f"https://www2.jldg.org/Config/{SPEC['coll']}/RCNF2+1/{_bdir()}/{_kdir(kud, ks)}/{base}"
     for attempt in range(5):
         r = subprocess.run(["curl", "-sS", "--fail", "-C", "-", "--retry", "3", "--max-time", "3600", "-o", raw, url])
-        if os.path.exists(raw) and os.path.getsize(raw) == NBYTES:
-            break
-        if r.returncode == 33 or (os.path.exists(raw) and os.path.getsize(raw) > NBYTES):  # bad resume
+        if r.returncode in (0, 33) and os.path.exists(raw):
+            try:
+                ildg.records(raw)  # complete LIME file: records tile the file exactly
+                break
+            except Exception:
+                pass
+        if r.returncode == 33 and os.path.exists(raw):  # bad resume
             os.remove(raw)
     else:
         return f"FAIL download {lfn}"
     try:
         c, info = ildg.convert(raw, h5, {"ensemble": tag, "stream": s, "traj": traj, "cfg": traj // 10,
-                                         "kappa_ud": kud, "kappa_s": ks, "beta": 1.90, "c_sw": 1.715})
+                                         "kappa_ud": kud, "kappa_s": ks, "beta": SPEC["beta"], "c_sw": SPEC["csw"],
+                                         "collection": SPEC["coll"]})
         assert info["lfn"] == lfn, (info["lfn"], lfn)
         ref = mdc_plaq(lfn)
         if abs(ref - c["plaq"]) > 1e-12:
@@ -106,7 +126,10 @@ def main():
     p.add_argument("ks", type=float)
     p.add_argument("n", type=int)
     p.add_argument("--streams", type=int, default=2)
+    p.add_argument("--coll", default="pacs", choices=sorted(SPECS))
     a = p.parse_args()
+    global SPEC
+    SPEC = SPECS[a.coll]
     L = sorted(lfns(a.kud, a.ks), key=parse)
     step = max(1, len(L) // a.n)
     pick = L[::step][:a.n]
