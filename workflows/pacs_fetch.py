@@ -45,6 +45,13 @@ def lfns(kud, ks):
             return out
 
 
+def mdc_plaq(lfn):
+    """Average plaquette recorded by the producers (QCDml avePlaquette, MDC config metadata)."""
+    q = urllib.parse.urlencode({"id": lfn})
+    r = json.load(urllib.request.urlopen(f"{MDC}/config?{q}", timeout=60))["result"]
+    return float(r["quick-search"]["step"][-1]["avp"])
+
+
 def parse(lfn):
     stream, traj = lfn.rsplit("-", 2)[1:]
     return ord(stream) - ord("a"), int(traj)
@@ -73,10 +80,14 @@ def one(tag, kud, ks, lfn):
         c, info = ildg.convert(raw, h5, {"ensemble": tag, "stream": s, "traj": traj, "cfg": traj // 10,
                                          "kappa_ud": kud, "kappa_s": ks, "beta": 1.90, "c_sw": 1.715})
         assert info["lfn"] == lfn, (info["lfn"], lfn)
+        ref = mdc_plaq(lfn)
+        if abs(ref - c["plaq"]) > 1e-12:
+            os.remove(h5)
+            raise ValueError(f"plaquette {c['plaq']!r} != MDC avePlaquette {ref!r}")
     except Exception as e:  # keep the raw file for inspection
         return f"FAIL verify {lfn}: {e}"
     os.remove(raw)
-    return f"{lfn} s{s} traj {traj} plaq {c['plaq']:.6f} (s {c['plaq_s']:.6f} t {c['plaq_t']:.6f}) unit {c['max_unitarity_dev']:.1e}"
+    return f"{lfn} s{s} traj {traj} plaq {c['plaq']:.6f} (s {c['plaq_s']:.6f} t {c['plaq_t']:.6f}) unit {c['max_unitarity_dev']:.1e} MDC-plaq OK"
 
 
 def main():
