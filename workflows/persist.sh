@@ -13,13 +13,19 @@ exec >> "$LOG" 2>&1
 echo "== $(date -u +%FT%TZ) persist start"
 cp -p "$S/blind/secret" "$P/blind/secret" && chmod 600 "$P/blind/secret"
 cd "$S/data" || exit 1
-for e in qA57 qA60 qA62 dB700 dB570 dB410 dB300 dC56 dC54; do
+# Own ensembles (q*, d*): correlators + configs/checkpoints to OSDF.  Downloaded ILDG ensembles (pB* PACS-CS,
+# cA*/cC* CP-PACS/JLQCD): correlators only — configs are re-downloadable and PACS-CS is treated as
+# CC BY-NC-ND (no redistribution; docs/precision_plan.md amendment 1).
+for e in qA57 qA60 qA62 dB700 dB570 dB410 dB300 dC56 dC54 $(cd "$S/data" && ls -d pB* cA* cC* 2>/dev/null); do
   [ -d "$e" ] || continue
-  mkdir -p "$P/correlators/$e/gluelump" "$P/correlators/$e/quark" "$O/$e"
-  rsync -a --prune-empty-dirs --include='*/' --include='*_glue.h5' --exclude='*' "./$e/" "$P/correlators/$e/gluelump/"
+  mkdir -p "$P/correlators/$e/gluelump" "$P/correlators/$e/quark"
+  case $e in q*|d*) mkdir -p "$O/$e";; esac
+  rsync -a --prune-empty-dirs --exclude='raw/' --include='*/' --include='*_glue.h5' --exclude='*' "./$e/" "$P/correlators/$e/gluelump/"
   [ -d "$e/quark" ] && rsync -a --include='*/' --include='*.h5' --exclude='quda_tune/**' --exclude='*' "$e/quark/" "$P/correlators/$e/quark/"
+  case $e in q*|d*)
   rsync -a --prune-empty-dirs --include='*/' --include="${e}_s*_c[0-9][0-9][0-9][0-9].h5" --include='*_ckpt.h5' \
-        --include='*_hmc_log*.jsonl' --exclude='*' "./$e/" "$O/$e/"
+        --include='*_hmc_log*.jsonl' --exclude='*' "./$e/" "$O/$e/";;
+  esac
 done
 # Wilson loops for scale setting (r0), all job output directories
 [ -d wloop ] && mkdir -p "$P/correlators/wloop" && rsync -a --prune-empty-dirs --include='out*/' --include='*_wloop.h5' --exclude='*' ./wloop/ "$P/correlators/wloop/"
