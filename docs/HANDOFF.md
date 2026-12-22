@@ -1,6 +1,14 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
-Last update: 2026-12-22 02:45 UTC (next check-in 08:45 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+## NEEDS USER
+(nothing at the moment)
+
+GOAL (user, 2026-12-22): "Keep working on this until I get definitive answers for the physical mass spectrum."
+Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the work, not only monitor.
+Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
+this file is the channel to the user.
+
+Last update: 2026-12-22 04:00 UTC (next check-in 08:45 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -15,7 +23,7 @@ Last update: 2026-12-22 02:45 UTC (next check-in 08:45 UTC).  Branch `claude/osg
 - M0–M3 passed.  M4 passed and unblinded once (2026-11-26, quenched β = 6.0); user review done.
 - M2/M4 quenched continuum: DONE (two spacings β = 6.0, 6.2; ordering g̃g vs g̃qq̄ 1⁻ undecided, see logbook 2026-12-21).
 - M5 Stage B (dB700, dB570) + Stage C (dB410; β = 2.05 dC56/dC54 second spacing): HMC + measurements,
-  dynamical M4 still BLINDED (R-glueball window proposal C/σ ≥ 10 pending freeze, logbook 2026-12-13).
+  dynamical M4 BLINDED; R-glueball window rule C/σ ≥ 10 FROZEN 2026-12-22 (m4.GLUE_SN_MIN).
 
 ## BLOCKER resolved 2026-12-22 00:17 UTC (ap23 back in the collector; jobs running).
 
@@ -24,7 +32,9 @@ Last update: 2026-12-22 02:45 UTC (next check-in 08:45 UTC).  Branch `claude/osg
 |---|---|---|---|
 | dB700/dag | 43306882 | HMC 4 streams, configs | extend measurements (manifest quark/glue) |
 | dB570/dag, dB570/dag_s2 | 43306883, 43519915 | HMC | same |
-| dB410/dag_s123, dB410/dag_s0 | 44299540, 44358896 | HMC light_split 2, n_outer 12; excludes H100 80GB HBM3, rails06 | first measurements when ≥ 40 cfgs |
+| dB410/dag_v2 | 44542113 | HMC 20-traj segments to 1500, light_split 2, n_outer 12; excludes H100 80GB HBM3, rails06 | first measurements when ≥ 40 cfgs (now 8) |
+| dB700 glue_dag / quark_dag | 44542378 / 44542379 | 84 new cfgs | dB700 blinded M4 v4 |
+| dB570 glue_dag / quark_dag | 44542380 / 44542381 | 68 new cfgs | dB570 blinded M4 v4 |
 | dC56/dag | 43395415 | HMC β = 2.05 | start measurements (≤ 10 cfgs/glue node!) |
 | dC54/dag | 43395416 | HMC β = 2.05 | extend measurements |
 | qA62/glue_dag | 43307028 | enlarged R-glueball basis 133/136 | rerun qA62 M4 v3 |
@@ -32,13 +42,15 @@ Last update: 2026-12-22 02:45 UTC (next check-in 08:45 UTC).  Branch `claude/osg
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions
-1. DONE 2026-12-21: qA62 M4 v3, chiral, quenched continuum (results/quenched_continuum.json, figures) —
-   reported to the user.  Redo when qA62 glue reaches 136/136 (tiny change expected).
-2. Watch for ap23 back in the collector (heartbeat `ap23_in_collector=1`); then verify HMC resumes,
-   dC54 glue (44530627) runs, extend dynamical measurements (≤ 10 32³×64 cfgs per glue node).
-3. Freeze the dynamical R-glueball window rule (C/σ ≥ 10) and run dynamical M4 (blinded) on all cfgs.
-4. Rebuild dB410 DAG with shorter segments (40 traj ≈ 20 h limit).
-5. qA62 ud 0⁻ chiral fit χ²/dof 15.7: inspect window choice per κ (quenched cross-check only).
+1. Forecast v1 (precision_plan): GPU-h spent (condor_history accounting, delegate to a subagent), HMC
+   cost/config per ensemble, τ_int per stream, then fix σ_target and log it BEFORE unblinding.
+2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!) + quark DAGs for the 60 new cfgs;
+   dC56: start measurements (manifest glue --batch 10, quark gpureq ≥ 39 GB) — 36 cfgs now.
+3. dB410: first measurements at ≥ 40 cfgs (quark gpureq ≥ 20 GB; MG may pay off at this mass).
+4. Compare quenched v4_sn10 vs v3 (effect of the frozen rule) and log.
+5. Combined chiral-continuum fit code (rhadron/analysis: AIC over forms in Definition of done), tested on blinded data.
+Tools: `~/rhadron_venv/bin/python workflows/manifest.py …` (host h5py+git); analysis in
+`apptainer exec -B /scratch …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
 
 ## Open decisions
 - Dynamical R-glueball window rule (C/σ ≥ 10) — freeze before unblinding (agent decides, logged).

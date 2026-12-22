@@ -1029,3 +1029,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   window must end where C/σ ≥ 10 (contiguous from t = 0); R-hadron channels keep C/σ ≥ 4.  Applies to all
   ensembles: rhadron/analysis/m4.py GLUE_SN_MIN = 10 (override `--glue-sn-min=`; old behaviour = 4).
   Quenched results will be re-run with the rule as a check of its effect (they were unblinded under 4).
+
+## 2026-12-22 04:00 UTC — dB410 20-trajectory DAG; dynamical blinded M4 v3; definition of done; queue fed
+- dB410: old DAGs 44299540/44358896 removed (running jobs had < 1 trajectory since the restart; checkpoints
+  s0 440, s1 600, s2 480, s3 480); new single DAG data/dB410/dag_v2 (20-traj segments → 1500), cluster 44542113.
+- Blinded M4 v3 with the frozen rule: results/dB700_M4_blinded_v3.json (228 cfgs; R-glueball err 0.021,
+  window [5, 8]), dB570_M4_blinded_v3.json (108; 0.0089, [3, 8]).  S total error 48 / 34 MeV.
+  Quenched re-runs with the rule: results/qA6{0,2}_M4_v4_sn10_unblinded.json (comparison pending).
+- docs/precision_plan.md: Definition of done (before dynamical unblinding), forecast v0, physics checks.
+- Measurement extensions: dB700 glue 84 cfgs (44542378) + quark 84 (44542379); dB570 glue 68 (44542380) +
+  quark 68 (44542381); priorities glue 40 / quark 34 (HMC 60).  good-since c7187ab (NOT a later SHA, which
+  re-measures everything).  Host tools: ~/rhadron_venv/bin/python (h5py, pyyaml) for workflows/manifest.py.

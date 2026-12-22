@@ -74,3 +74,29 @@ Same three categories for Δ_conv (sign of R-meson + N → R-baryon + π) and fo
 - The total error includes strange-mass mistuning (self-generated PACS-CS κ_s gives m_K not tuned).
 - "Degenerate" is given a 95% CL bound D so that it is a number, not a non-result.
 - Unblinding can also be triggered by the budget/calendar cap, so the stopping rule cannot run forever.
+
+# Forecast v0 (2026-12-22, blinded errors only; to be refined with GPU-h accounting and dB410/β=2.05 data)
+Blinded per-ensemble total error on S (ud S-wave − R-glueball, HYP2, rule C/σ ≥ 10):
+dB700 48 MeV (228 cfgs; stat 0.013, window 0.021 a⁻¹ → window dominates), dB570 34 MeV (108 cfgs; stat
+0.013, window 0.009).  dB410: 8 cfgs, not yet measured.  dC54: 44 quark cfgs, R-glueball in progress.
+Propagation (equal per-ensemble error σ_e): linear chiral fit 700/570/410 → physical point ×1.5 σ_e;
+a² term from one β = 2.05 pair (two-point extrapolation weights −1.13/+2.13 as quenched) ×≈2.4 →
+(a) planned statistics (σ_e ≈ 30 MeV): ≈ 45 MeV with c2 = 0, ≈ 100 MeV with free c2; AIC-averaged ≈ 60-80 MeV.
+(b) AMA / more sources: reduces stat only; window systematic is comparable → ≲ 25% gain.
+(c) m_π ≈ 300 MeV point: needs m_πL ≥ 4 → L ≥ 2.6 fm → 32³ at a ≈ 0.09 fm; est. several thousand GPU-h and
+    weeks of HMC; chiral lever ×1.5 → ×1.2 only.
+Dominant terms: (1) the a² extrapolation (only one finer-spacing pair, at heavy pions), (2) fit-window
+systematic (R-glueball plateau).  Effort goes first to dC54/dC56 statistics + measurements and to the
+R-glueball operator/plateau, not to a 300 MeV ensemble.  σ_target to be fixed after forecast v1.
+
+# Physics checks for a physical claim (status 2026-12-22)
+- 410 → 135 MeV extrapolation: lever ratio x_phys/x_min = 0.12; model dependence via the AIC forms above.
+- Finite volume: L ≈ 2.2 fm everywhere: m_πL ≈ 4.5 (dB410), 6.3 (dB570), 7.9 (dB700), ≈ 7.9 (dC54), dC56 TBD.
+  All ≥ 4; direct volume check not planned unless a FV-sensitive channel appears (estimate ∝ e^{-m_πL}).
+- Autocorrelation: configs every 10 trajectories, 4 streams: τ_int of plaquette and of C_RG(t=4) per stream —
+  TO DO (forecast v1); bin size chosen ≥ 2 τ_int.
+- Strange mass: PACS-CS κ_s = 0.13640 vs physical-point 0.13663 (0911.2561): heavy by ~10% in m_s; affects
+  us/ss channels directly, ud only via the sea → strange-mistuning systematic from κ_s interpolation of the
+  valence s channels.
+- Isoscalar g̃(uū+dd̄) and mixing with the R-glueball (PLAN §1.3): not computed (disconnected loops);
+  stated as a limitation with an estimate unless computed before unblinding.
