@@ -1,6 +1,6 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
-Last update: 2026-12-21 20:45 UTC (check-in scheduled 2026-12-22 02:44 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-22 02:45 UTC (next check-in 08:45 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -17,10 +17,7 @@ Last update: 2026-12-21 20:45 UTC (check-in scheduled 2026-12-22 02:44 UTC).  Br
 - M5 Stage B (dB700, dB570) + Stage C (dB410; β = 2.05 dC56/dC54 second spacing): HMC + measurements,
   dynamical M4 still BLINDED (R-glueball window proposal C/σ ≥ 10 pending freeze, logbook 2026-12-13).
 
-## BLOCKER (2026-12-21)
-ap23 schedd not in the OSPool collector (token request awaiting OSG admin approval; SchedLog
-"Token requested not yet approved").  Nothing has run since ~2026-12-16 17:20 UTC.  Reported to the user;
-OSG support must fix.  Check `condor_status -schedd -af Name | grep ap23`.
+## BLOCKER resolved 2026-12-22 00:17 UTC (ap23 back in the collector; jobs running).
 
 ## In flight (DAGMan cluster IDs; all idle while the blocker lasts)
 | DAG (dir under /scratch/llee/rhadron/data) | cluster | produces | when done |

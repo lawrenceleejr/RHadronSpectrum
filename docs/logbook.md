@@ -1018,3 +1018,8 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   rests on the dynamical ensembles (quenched = cross-check), per the precision plan.
 - Figures: results/visuals/quenched_continuum.pdf (small multiples, charges in titles),
   quenched_continuum_levels_charge.pdf (level diagram with charges); script plot_quenched_continuum.py.
+
+## 2026-12-22 02:45 UTC — ap23 back in the OSPool collector; jobs running
+- Heartbeat 00:17 UTC: ap23_in_collector=1 (token approved).  17 rhadron jobs running, 10 idle, 0 held:
+  HMC on all ensembles (dB410 4/4, dB570 3/4, dB700 1/4, dC54 2/4, dC56 2/4), dC54 glue 4/6 (first outputs
+  written), qA62 glue last 3 nodes.  No new rescue DAGs.
