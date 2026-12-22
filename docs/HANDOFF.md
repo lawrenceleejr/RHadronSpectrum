@@ -1,7 +1,10 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-(nothing at the moment)
+- DECISION (budget, 2026-12-22): forecast v1 (docs/precision_plan.md) gives σ(lightest R-meson − R-glueball)
+  ≈ 50 MeV at the physical point within the 20,000 GPU-h ceiling (≈ 16,000 total, 2-3 weeks).  A third,
+  light β = 2.05 ensemble (32³, m_π ≈ 410 MeV) would bring it to ≈ 40 MeV for ≈ 6,000 more GPU-h (total ≈ 22,000)
+  and ≥ 4 more weeks.  Default if no answer: stay within 20,000, target 50 MeV.
 
 GOAL (user, 2026-12-22): "Keep working on this until I get definitive answers for the physical mass spectrum."
 Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the work, not only monitor.

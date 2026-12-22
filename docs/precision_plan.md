@@ -100,3 +100,26 @@ R-glueball operator/plateau, not to a 300 MeV ensemble.  σ_target to be fixed a
   valence s channels.
 - Isoscalar g̃(uū+dd̄) and mixing with the R-glueball (PLAN §1.3): not computed (disconnected loops);
   stated as a limitation with an estimate unless computed before unblinding.
+
+# Forecast v1 and σ_target (2026-12-22, blinded; supersedes v0) — results/gpu_accounting_20261222.md
+Measured costs (GPU-h per saved config, HMC + measurement): dB700 2.0 + 1.7, dB570 3.1 + 1.9, dB410 5.8 + ~3 (est.),
+dC54 2.5 + ~4 (est.; glue cost not yet representative), dC56 3.7 + ~4 (est.).  HMC duty: 45-67% of billed GPU
+time is trajectories (rest startup/I-O/eviction rework).  Plaquette τ_int ≤ 9 traj < 1 saved config (every 10):
+configurations ≈ independent; bin size 2 is conservative.
+Spent ≥ 6,017 GPU-h since 2026-12-03 (history before that rotated away) + ≈ 2,000-2,500 earlier (resources_used.md)
+→ ≈ 8,000-8,500 of the 20,000 GPU-h ceiling.
+Combined-fit projection (design matrix of the Definition-of-done fit, equal per-ensemble errors σ_e on S):
+| scenario | σ(S_phys) free a² | c2 = 0 |
+|---|---|---|
+| current-ish (σ_e ≈ 40 MeV) | 81 | 53 |
+| planned: dB700/dB570 400, dB410/dC54/dC56 300 cfgs (σ_e ≈ 25) | 51 | 33 |
+| planned with σ_e ≈ 20 | 41 | 26 |
+| + light β = 2.05 point (m_π ≈ 410, 32³) | 40 | — |
+| + 300 MeV at β = 1.90 | 46 | — |
+| without dB410 | 64 | — |
+Planned statistics cost ≈ 7,400 GPU-h more (dB410 ≈ 2,600, dC56 ≈ 2,100, dC54 ≈ 1,300, dB570 ≈ 1,100, dB700 ≈ 300)
+→ total ≈ 16,000 GPU-h, calendar ≈ 2-3 weeks (dB410/dC56 HMC at ~20 cfgs/day across 4 streams).
+A light β = 2.05 ensemble (32³, m_π ≈ 410) would cost ≈ 6,000+ GPU-h and ≥ 4 weeks: exceeds the ceiling.
+Dominant term: the a² coefficient (the β = 2.05 points sit at heavy pions only); then per-ensemble window systematics.
+**σ_target(S) = 50 MeV total** (fixed now, before unblinding), reachable within the ceiling with the planned
+statistics.  If the user authorises the light β = 2.05 ensemble, σ_target becomes 40 MeV.

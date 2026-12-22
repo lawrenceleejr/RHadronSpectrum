@@ -1053,3 +1053,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   +37 ± 20 (constant) MeV (v1: −52 ± 125 / +39 ± 25) — conclusions unchanged; the quenched continuum error
   is dominated by the β = 6.2 R-meson fits and the two-point a² extrapolation.
 - GPU-h accounting + τ_int (forecast v1) delegated; results to results/gpu_accounting_20261222.md.
+
+## 2026-12-22 — Forecast v1, σ_target fixed (blinded)
+- results/gpu_accounting_20261222.md (history since 2026-12-03 only): ≥ 6,017 GPU-h (HMC 3,973); HMC GPU-h/config
+  dB700 2.0, dB570 3.1, dB410 5.8, dC56 3.7, dC54 2.5; τ_int(plaq) ≤ 9 traj (< 1 config).
+- Forecast v1 in docs/precision_plan.md: planned statistics → σ(S) ≈ 51 MeV (free a²) / 33 (c2 = 0) for ≈ 7,400
+  more GPU-h (total ≈ 16,000).  σ_target = 50 MeV fixed.  Light β = 2.05 ensemble → 40 MeV but over the ceiling:
+  user decision requested in HANDOFF "NEEDS USER".
