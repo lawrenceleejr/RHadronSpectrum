@@ -8,7 +8,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-22 04:00 UTC (next check-in 08:45 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-22 09:10 UTC (next check-in 15:10 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -33,6 +33,7 @@ Last update: 2026-12-22 04:00 UTC (next check-in 08:45 UTC).  Branch `claude/osg
 | dB700/dag | 43306882 | HMC 4 streams, configs | extend measurements (manifest quark/glue) |
 | dB570/dag, dB570/dag_s2 | 43306883, 43519915 | HMC | same |
 | dB410/dag_v2 | 44542113 | HMC 20-traj segments to 1500, light_split 2, n_outer 12; excludes H100 80GB HBM3, rails06 | first measurements when ≥ 40 cfgs (now 8) |
+| dC56 glue_dag / quark_dag | 44558073 / 44558074 | 40 cfgs (first dC56 measurements) | dC56 m_π, blinded M4 |
 | dB700 glue_dag / quark_dag | 44542378 / 44542379 | 84 new cfgs | dB700 blinded M4 v4 |
 | dB570 glue_dag / quark_dag | 44542380 / 44542381 | 68 new cfgs | dB570 blinded M4 v4 |
 | dC56/dag | 43395415 | HMC β = 2.05 | start measurements (≤ 10 cfgs/glue node!) |
@@ -42,12 +43,12 @@ Last update: 2026-12-22 04:00 UTC (next check-in 08:45 UTC).  Branch `claude/osg
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions
-1. Forecast v1 (precision_plan): GPU-h spent (condor_history accounting, delegate to a subagent), HMC
+1. Forecast v1 (precision_plan): GPU-h spent (results/gpu_accounting_20261222.md, being produced), HMC
    cost/config per ensemble, τ_int per stream, then fix σ_target and log it BEFORE unblinding.
-2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!) + quark DAGs for the 60 new cfgs;
-   dC56: start measurements (manifest glue --batch 10, quark gpureq ≥ 39 GB) — 36 cfgs now.
+2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!, ≥ 40 GB, --mem 16GB) + quark DAGs
+   (gpureq ≥ 39 GB) for the 60 new cfgs; add `priority = 40/34` to the generated .sub files before submitting.
 3. dB410: first measurements at ≥ 40 cfgs (quark gpureq ≥ 20 GB; MG may pay off at this mass).
-4. qA60 v4_sn10 vs v3 (qA62 done: negligible effect) and log.
+4. (done) frozen rule on quenched: negligible shift; quenched_continuum_v2.json.
 5. Combined chiral-continuum fit code (rhadron/analysis: AIC over forms in Definition of done), tested on blinded data.
 Tools: `~/rhadron_venv/bin/python workflows/manifest.py …` (host h5py+git); analysis in
 `apptainer exec -B /scratch …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.

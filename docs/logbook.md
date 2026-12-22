@@ -1042,3 +1042,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   re-measures everything).  Host tools: ~/rhadron_venv/bin/python (h5py, pyyaml) for workflows/manifest.py.
 - Frozen rule on quenched qA62: R-glueball aE 0.6237(78) [6,13] → 0.6227(58) [6,12] (−0.13σ): negligible.
   qA60 v4_sn10 still running.
+
+## 2026-12-22 09:10 UTC — check-in: dC56 measurements started; frozen rule on quenched data
+- Queue: 34 running, 38 idle, 0 held.  dC54 glue 1/6 done (3 running).  Heartbeat 06:17: dB700 316, dB570 180 cfgs.
+- dC56 measurements (40 cfgs): glue 44558073 (--batch 10, ≥ 40 GB GPU, 16 GB host, prio 40), quark 44558074
+  (≥ 39 GB, BiCGStab, n_src 16, prio 34).
+- Frozen R-glueball rule (C/σ ≥ 10) on qA60: aE 0.7616(81) [3,12] → 0.7623(19) [3,10] (+0.08σ); HYP1 −0.18σ.
+  Central values unchanged, window systematic of the R-glueball largely removed.  Quenched v4 chain:
+  results/qA6{0,2}_M4_v4_chiral_corr.json, results/quenched_continuum_v2.json: g̃qq̄ 1⁻ −40 ± 121 (linear) /
+  +37 ± 20 (constant) MeV (v1: −52 ± 125 / +39 ± 25) — conclusions unchanged; the quenched continuum error
+  is dominated by the β = 6.2 R-meson fits and the two-point a² extrapolation.
+- GPU-h accounting + τ_int (forecast v1) delegated; results to results/gpu_accounting_20261222.md.
