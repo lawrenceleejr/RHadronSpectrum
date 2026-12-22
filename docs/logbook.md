@@ -1060,3 +1060,21 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Forecast v1 in docs/precision_plan.md: planned statistics → σ(S) ≈ 51 MeV (free a²) / 33 (c2 = 0) for ≈ 7,400
   more GPU-h (total ≈ 16,000).  σ_target = 50 MeV fixed.  Light β = 2.05 ensemble → 40 MeV but over the ceiling:
   user decision requested in HANDOFF "NEEDS USER".
+
+## 2026-12-22 13:30 UTC — PACS-CS configurations accessible (Stage C option B triggered)
+- Parent session (user's 2026-11-27 decision "option A now, B if access"): PACS-CS 32³×64 β = 1.90 configs are public
+  on JLDG/ILDG over plain HTTPS (no token).  Verified from ap23: MDC lists 800 LFNs for (0.13770, 0.13640)
+  (streams a, b × 400), 450 for (0.13754, 0.13640); download ≈ 15-24 MB/s (≈ 40 s per 1.2 GB config, 2 streams).
+  Files: LIME records ildg-format (64-bit, su3gauge, 32³×64), ildg-binary-data (1,207,959,552 B), ildg-data-lfn;
+  no checksum record; per-config QCDml (plaquette) not found via the MDC REST API.
+- rhadron/gauge/ildg.py (LIME reader; ILDG site order t slowest/x fastest, μ = x,y,z,t, row-major 3×3, big-endian;
+  SU(3) and plaquette checks) and workflows/pacs_fetch.py (evenly spaced selection, resumable curl, exact size +
+  LIME + LFN check, conversion to our HDF5 as data/<tag>/s<stream>/out/<tag>_s<k>_c<traj/10>.h5, LIME deleted
+  after conversion since re-downloadable).  Test pB770 (κ_ud 0.13770): 4 cfgs, plaquette 0.57049-0.57064,
+  spatial = temporal within 3e-5, unitarity 7e-16.
+- Validation (before any use): pB754 (κ_ud 0.13754, published a m_π = 0.18903(79)) — fetching 40 evenly spaced
+  configs; quark measurement with light hadrons next.  Gauge links carry no boundary condition; the fermion APBC
+  in time is ours (as for dB*); the a m_π match tests link ordering/orientation end to end.
+- CP-PACS/JLQCD (same action) has β = 1.83 (16³×32), 1.90 (20³×40) and 2.05 (28³×56) N_f = 2+1 ensembles on JLDG;
+  β = 2.05 includes (κ_ud, κ_s) = (0.13540, 0.13510) and (0.13560, 0.13510) = our dC54/dC56 parameters.  Survey of
+  counts/licences delegated (docs/jldg_survey_20261222.md).
