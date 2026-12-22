@@ -47,9 +47,16 @@ def lfns(kud, ks):
 
 def mdc_plaq(lfn):
     """Average plaquette recorded by the producers (QCDml avePlaquette, MDC config metadata)."""
+    import time
     q = urllib.parse.urlencode({"id": lfn})
-    r = json.load(urllib.request.urlopen(f"{MDC}/config?{q}", timeout=60))["result"]
-    return float(r["quick-search"]["step"][-1]["avp"])
+    for attempt in range(6):
+        try:
+            r = json.load(urllib.request.urlopen(f"{MDC}/config?{q}", timeout=120))["result"]
+            return float(r["quick-search"]["step"][-1]["avp"])
+        except Exception:
+            if attempt == 5:
+                raise
+            time.sleep(30 * (attempt + 1))
 
 
 def parse(lfn):
@@ -84,7 +91,9 @@ def one(tag, kud, ks, lfn):
         if abs(ref - c["plaq"]) > 1e-12:
             os.remove(h5)
             raise ValueError(f"plaquette {c['plaq']!r} != MDC avePlaquette {ref!r}")
-    except Exception as e:  # keep the raw file for inspection
+    except Exception as e:  # keep the raw file for inspection; never leave an unverified output
+        if os.path.exists(h5):
+            os.remove(h5)
         return f"FAIL verify {lfn}: {e}"
     os.remove(raw)
     return f"{lfn} s{s} traj {traj} plaq {c['plaq']:.6f} (s {c['plaq_s']:.6f} t {c['plaq_t']:.6f}) unit {c['max_unitarity_dev']:.1e} MDC-plaq OK"
