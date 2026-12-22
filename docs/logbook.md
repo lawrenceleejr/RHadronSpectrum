@@ -1023,3 +1023,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Heartbeat 00:17 UTC: ap23_in_collector=1 (token approved).  17 rhadron jobs running, 10 idle, 0 held:
   HMC on all ensembles (dB410 4/4, dB570 3/4, dB700 1/4, dC54 2/4, dC56 2/4), dC54 glue 4/6 (first outputs
   written), qA62 glue last 3 nodes.  No new rescue DAGs.
+
+## 2026-12-22 03:10 UTC — Dynamical R-glueball window rule FROZEN (before any dynamical unblinding)
+- Rule (proposed 2026-12-13, decided without looking at R-hadron − R-glueball): the R-glueball (T1g⁻) fit
+  window must end where C/σ ≥ 10 (contiguous from t = 0); R-hadron channels keep C/σ ≥ 4.  Applies to all
+  ensembles: rhadron/analysis/m4.py GLUE_SN_MIN = 10 (override `--glue-sn-min=`; old behaviour = 4).
+  Quenched results will be re-run with the rule as a check of its effect (they were unblinded under 4).

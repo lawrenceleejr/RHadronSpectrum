@@ -20,6 +20,9 @@ from .gluelump import binned, principal_correlator
 from .m3 import energy_jk, exceptional_configs
 
 BIN = 2
+# R-glueball window rule, frozen 2026-12-22 before any dynamical unblinding (proposal logbook 2026-12-13):
+# the R-glueball (T1g-) fit window must end where C/sigma >= 10 (R-hadron channels keep SN_MIN = 4).
+GLUE_SN_MIN = 10.0
 
 
 def _key(h):
@@ -56,13 +59,13 @@ def load_glue(tag, keys, action="HYP2", channel="T1g-"):
     return out
 
 
-def channel_energy(byk, keys, t0=1, td=2, tmax=None):
+def channel_energy(byk, keys, t0=1, td=2, tmax=None, sn_min=None):
     C = np.array([byk[k] for k in keys])
     meta = [(k[0], k[1], 0.0) for k in keys]
     Cs = 0.5 * (C + np.conj(C.swapaxes(2, 3))).real
     pc, nb = principal_correlator(Cs, t0, td)
     T = pc.shape[1] - 1 if tmax is None else tmax
-    return energy_jk(pc, meta, BIN, t0, T, True)
+    return energy_jk(pc, meta, BIN, t0, T, True, sn_min=sn_min)
 
 
 def symmetry_checks(byk, keys):
@@ -74,21 +77,21 @@ def symmetry_checks(byk, keys):
     return {"hermiticity_max_sigma": float(np.nanmax(hz[1:8])), "imag_max_sigma": float(np.nanmax(im[1:8]))}
 
 
-def run(tag, qdir, out=None, unblind=False):
+def run(tag, qdir, out=None, unblind=False, glue_sn_min=GLUE_SN_MIN):
     files = sorted(glob.glob(os.path.join(qdir, "*_quark.h5")))
     excl = exceptional_configs(files)
     data = load_quark(files, excl)
     keys_all = sorted(set.intersection(*[set(v) for v in data.values()]))
     glue = {a: load_glue(tag, keys_all, a) for a in ("HYP2", "HYP1")}
     off = 0.0 if unblind else blind.offset(tag)
-    res = {"tag": tag, "ncfg": len(keys_all), "excluded": sorted(excl), "blinded": not unblind, "channels": {},
+    res = {"tag": tag, "ncfg": len(keys_all), "excluded": sorted(excl), "blinded": not unblind, "glue_sn_min": glue_sn_min, "channels": {},
            "symmetry": {}}
     ref = {}
     for act in ("HYP2", "HYP1"):
         keys = sorted(k for k in keys_all if k in glue[act])
         if len(keys) < 10:
             continue
-        g = channel_energy(glue[act], keys)
+        g = channel_energy(glue[act], keys, sn_min=glue_sn_min)
         ref[act] = (keys, g)
         res["channels"][f"{act}/gluelump/T1g-"] = {"aE": g["E"], "err": g["err"], "window": g["window"], "n": len(keys)}
     for name, byk in sorted(data.items()):
@@ -119,7 +122,9 @@ def run(tag, qdir, out=None, unblind=False):
 if __name__ == "__main__":
     import sys
     tag, qdir = sys.argv[1], sys.argv[2]
-    r = run(tag, qdir, out=sys.argv[3] if len(sys.argv) > 3 else None, unblind="--UNBLIND" in sys.argv)
+    sn = [float(a.split("=")[1]) for a in sys.argv if a.startswith("--glue-sn-min=")]
+    r = run(tag, qdir, out=sys.argv[3] if len(sys.argv) > 3 and not sys.argv[3].startswith("--") else None,
+            unblind="--UNBLIND" in sys.argv, **({"glue_sn_min": sn[0]} if sn else {}))
     print("ncfg", r["ncfg"], "blinded", r["blinded"])
     for k, v in r["channels"].items():
         if v.get("ok", True) and "aE_blinded" in v:
