@@ -1091,3 +1091,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   after validation; forecast σ(S) ≈ 30 MeV; σ_target 35 MeV.  persist.sh: no config copies for pB*/cA*/cC*.
 - pB754 quark DAG (40 cfgs, light hadrons, ≥ 39 GB, prio 45): cluster 44567554.  Pass criterion: a m_π within 2σ of
   0.18903(79).  Bulk fetch of all 450 pB754 configs started (2 streams).
+
+## 2026-12-22 15:10 UTC — check-in: downloads queued; CP-PACS fetch validated
+- Queue 21 running / 95 idle, 0 held; heartbeat 12:17 ok (dB410 still 8 cfgs: superseded once pB754 validates).
+- pB754 fetch 164/450: 4 "FAIL verify" were MDC metadata timeouts after conversion (output left unchecked) → the 4
+  outputs verified by hand (Δplaq ≤ 1e-16); pacs_fetch now retries MDC and deletes any unverified output.
+- pacs_fetch --coll {pacs, cp205, cp183, cp190}; test cC560 (β = 2.05, 28³×56, κ 0.13560/0.13510): 2 cfgs,
+  plaquette 0.60398/0.60402 = MDC, unitarity 8e-16.  CP-PACS series 1.. → stream 0..; first stored traj 510.
+- workflows/fetch_queue.sh (nohup, log data/fetch_queue.log): sequential, 2 streams: pB754 (rest) → pB770 400 →
+  cC540 300 → cC560 300 → cA825 300 → cA800 300 → pB700 200 → pB727 200 → pB754s 200 → pB781 198.  ≈ 2,850 cfgs,
+  ≈ 1.8 TB converted on scratch.  NOT restarted automatically after an AP reboot: re-run it (idempotent).
+- pB754 validation DAG 44567554: 3 running, 18 idle.
