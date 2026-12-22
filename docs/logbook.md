@@ -1078,3 +1078,16 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - CP-PACS/JLQCD (same action) has β = 1.83 (16³×32), 1.90 (20³×40) and 2.05 (28³×56) N_f = 2+1 ensembles on JLDG;
   β = 2.05 includes (κ_ud, κ_s) = (0.13540, 0.13510) and (0.13560, 0.13510) = our dC54/dC56 parameters.  Survey of
   counts/licences delegated (docs/jldg_survey_20261222.md).
+
+## 2026-12-22 13:50 UTC — pB754 validation measurement submitted; plan amendment 1
+- MDC per-config metadata (GET $MDC/config?id=<lfn>) carries avePlaquette + crc: our plaquette equals it to all
+  digits (0.5704882529830247 for pB770 a-001880); 54/54 converted files match to 1e-12 (pacs_fetch now checks it).
+  NB the plaquette does not detect a global link transpose or μ permutation → the a m_π comparison is still needed
+  (such errors would be invertible on the converted files, so bulk downloads proceed in parallel).
+- JLDG survey (docs/jldg_survey_20261222.md): CP-PACS/JLQCD 30 ensembles (β 1.83 16³×32, 1.90 20³×40, 2.05 28³×56;
+  identical action; CC BY 4.0); PACS-CS 6 ensembles, licence conflict (MDC CC BY vs DOI CC BY-NC-ND → treated as NC-ND).
+- precision_plan.md "Amendment 1" (before dynamical unblinding): ensembles pB700/727/754/770 central, pB781 variant,
+  pB754s strange systematic, CP-PACS β = 2.05 + 1.83 for a², dB700/dB570/dC54/dC56 as FV checks; dB410 superseded
+  after validation; forecast σ(S) ≈ 30 MeV; σ_target 35 MeV.  persist.sh: no config copies for pB*/cA*/cC*.
+- pB754 quark DAG (40 cfgs, light hadrons, ≥ 39 GB, prio 45): cluster 44567554.  Pass criterion: a m_π within 2σ of
+  0.18903(79).  Bulk fetch of all 450 pB754 configs started (2 streams).
