@@ -46,8 +46,8 @@ Last update: 2026-12-22 09:10 UTC (next check-in 15:10 UTC).  Branch `claude/osg
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions
-1. Forecast v1 (precision_plan): GPU-h spent (results/gpu_accounting_20261222.md, being produced), HMC
-   cost/config per ensemble, τ_int per stream, then fix σ_target and log it BEFORE unblinding.
+1. (done) Forecast v1, σ_target = 50 MeV.  Production targets dB700/dB570 400, dB410/dC54/dC56 ≥ 300 cfgs:
+   all HMC DAGs run to traj 1500 = 400 cfgs/ensemble (covered).
 2. dC54: when glue DAG 44530627 finishes → regenerate glue (--batch 10!, ≥ 40 GB, --mem 16GB) + quark DAGs
    (gpureq ≥ 39 GB) for the 60 new cfgs; add `priority = 40/34` to the generated .sub files before submitting.
 3. dB410: first measurements at ≥ 40 cfgs (quark gpureq ≥ 20 GB; MG may pay off at this mass).
