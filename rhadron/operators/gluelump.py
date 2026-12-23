@@ -134,20 +134,21 @@ def correlators(ops, V4, tmax, t0_list=None):
     return out
 
 
-def _slice_ops(V_levels, t, shapes, dtype):
-    """Operators on timeslice t only: dict key -> [n_op, row, z, y, x, 8]."""
-    ops, labels = build_operators([V[:, t:t + 1] for V in V_levels], shapes=shapes, dtype=dtype)
+def _slice_ops(V_levels, t, shapes, dtype, xp=np):
+    """Operators on timeslice t only: dict key -> [n_op, row, z, y, x, 8].  V_levels may live in host memory."""
+    ops, labels = build_operators([xp.asarray(V[:, t:t + 1]) for V in V_levels], shapes=shapes, dtype=dtype)
     return {k: o[:, :, 0] for k, o in ops.items()}, labels
 
 
 def measure(V_levels, V4_by_action, tmax, shapes=None, dtype=np.float32):
     """Production gluelump correlators streamed over timeslices (memory ~ (tmax+1) slices of ops).
 
-    V_levels: spatially smeared link fields (list, one per smearing level).
+    V_levels: spatially smeared link fields (list, one per smearing level); host (numpy) arrays are fine: one
+    timeslice at a time goes to the device of V4 (saves 4.5 GB of GPU memory at 32^3x64 with 4 levels).
     V4_by_action: {'HYP2': V4, ...} temporal links for the static line(s).
     Returns ({action: {key: C[t, i, j]}}, labels).  Normalised per site, source time and row.
     """
-    xp = get_xp(V_levels[0])
+    xp = get_xp(next(iter(V4_by_action.values())))
     Lt = V_levels[0].shape[1]
     cache, labels = {}, None
     out = {a: {} for a in V4_by_action}
@@ -159,7 +160,7 @@ def measure(V_levels, V4_by_action, tmax, shapes=None, dtype=np.float32):
         for dt in range(tmax + 1):
             t1 = (t0 + dt) % Lt
             if t1 not in cache:
-                cache[t1], labels = _slice_ops(V_levels, t1, shapes, dtype)
+                cache[t1], labels = _slice_ops(V_levels, t1, shapes, dtype, xp)
         src = cache[t0]
         for act, V4 in V4_by_action.items():
             W = xp.broadcast_to(xp.eye(3, dtype=V4.dtype), V4.shape[1:]).copy()

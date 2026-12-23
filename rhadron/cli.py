@@ -37,7 +37,9 @@ def _rng(xp, seed):
 
 
 def gluelump_measure(U, gcfg, xp, with_hyp1):
-    V_levels = [ape_spatial(U, gcfg["ape_alpha"], n) for n in gcfg["ape_levels"]]
+    V_levels = [to_numpy(ape_spatial(U, gcfg["ape_alpha"], n)) for n in gcfg["ape_levels"]]  # host memory
+    if xp is not np:
+        xp.get_default_memory_pool().free_all_blocks()
     acts = {"HYP2": static_links(U, "HYP2")}
     if with_hyp1:
         acts["HYP1"] = static_links(U, "HYP1")
