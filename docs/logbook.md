@@ -1190,3 +1190,22 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   The rules stay frozen.  Redo the forecast with v4 errors when the first public ensemble is measured.
 - Storage: 125 GB free < the fetcher's 150 GB guard, so NO download can start now.  If the validation passes, measure the
   99 pB754 configurations already on disk first (40 + 59 waiting); then delete those downloads to make room for the next batch.
+
+## 2026-12-23 15:00 UTC — FINDING: our dynamical streams were not thermalised at trajectory 500
+- Seen because r0/a with all Wilson loops came out low: dB700 5.03 → 4.90 (188 → 328 cfgs), dB570 5.48 → 5.27 (84 → 195).
+  Same measurement code; plaquette of earlier vs later configurations differs too.  Plaquette fits: tau 185 / 202 / 223
+  trajectories (dB700 / dB570 / dC54), bias at the old cut 500 = 6.0 / 6.6 / 3.8 sigma; dC56 1.1 sigma.
+- The old statement "tau_int(plaq) ≤ 9 trajectories" described fast fluctuations and did not test for this drift.
+- Rule and cuts: precision_plan Amendment 2 (committed as code before M4 was run with a cut).  dB700: 168 of 328
+  configurations remain; dB570: 41 of 195.  dC54: no configuration passes yet (max trajectory 880).
+- r0/a after the cut (bin 8, t = 6-7): dB700 4.84(7)(6), dB570 4.96(8)(7) → a = 0.103, 0.101 fm (results/r0_v2.json).
+- Blinded M4, dB700, traj > 900 (121 cfgs, results/dB700_M4_blinded_v5_cut900.json): splittings move by -20 (0⁻) / -28 (1⁻) MeV vs
+  all configurations (bin 4: -30 / -40); early minus late +30 ± 38 / +46 ± 35 MeV (stat).  Errors 1⁻: 25 ⊕ 37 MeV.
+  R-glueball window with the cut: [3, 8] instead of [5, 8].  dB570 with the cut: 19 measured configurations, no usable fit.
+- Not affected: quenched results use heat-bath streams (their plaquette history is still to be checked the same way);
+  the central fit uses downloaded ensembles, dB/dC are finite-volume checks (Amendment 1).
+- Put on hold by me (reversible): quark dC54 44591853, glue dC54 44584086, quark dB570 44584092: mostly pre-cut configurations.
+- pB754 VALIDATION, interim, 36/40: a m_pi = 0.1881(10) [10,30] … 0.1874(10) [16,30]; all windows within 1.3 sigma of
+  0.18903(79).  Judged at 40.
+- HMC dB570 s1 restarted as 44613031 (dag_s1); old DAGMan 43306883 removed (no nodes left).  Quota 902 GB / 1 TB.
+- Wilson loops: dB700, dB570 complete; dC54 5/112, dC56 0/48.

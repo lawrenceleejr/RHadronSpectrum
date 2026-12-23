@@ -155,3 +155,13 @@ JLDG clarifies: non-commercial research use, configurations (raw or converted) a
 copied to OSDF/public storage; only derived correlators/results are published, with citations (PRD 79 034503,
 DOIs 10.34845/PACS-CS.000001-6, ILDG, JLDG).  CP-PACS/JLQCD: CC BY 4.0 (PRD 78 011502; PRD 65 094507;
 PRD 73 034501; PoS LAT2006 181).  Blinding: blind.offset(tag) applies to the new tags unchanged.
+
+# Amendment 2: thermalisation cut (2026-12-23, BEFORE any dynamical unblinding)
+Trigger: r0/a of dB700/dB570 fell by 3-4 % when later configurations were added; the plaquette of all 8 streams still relaxes
+after n_therm = 500 (tau ≈ 185-200 trajectories; fitted bias at 500 = 6 sigma of the mean plaquette).
+Rule (plaquette only; frozen before the effect on any mass was looked at): fit P_inf + A exp(-t/tau) to 50-trajectory blocks,
+t > 300, all streams; the cut is the smallest multiple of 100 with mean bias ≤ 1 sigma (workflows/therm_cut.py).
+Result: dB700 900, dB570 900.  dC54, dC56: determined by the same rule when their streams are long enough.  Once set for an
+ensemble the cut is not changed.  Applies to all quantities (masses, m_pi, r0/a).  Bin size: r0/a uses bin 8 (Wilson loops
+correlated over ≈ 3.5 configurations); splittings keep bin 2 (bin 8 gives the same error on dB700).
+The downloaded ensembles are thermalised by their authors; the same plaquette test is run on them before use.
