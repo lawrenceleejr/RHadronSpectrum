@@ -21,13 +21,16 @@ def _bwd(S, xp):
 
 
 def meson(S, Gamma, t0=0):
+    """One timeslice at a time: on 32^3x64 the propagator is 4.8 GB, so whole-lattice temporaries do not fit 24 GB GPUs."""
     xp = get_xp(S)
     Gm = xp.asarray(Gamma)
     Gb = xp.asarray(G[3] @ Gamma.conj().T @ G[3])
-    Sb = _bwd(S, xp)
-    X = xp.einsum("su,tzyxuavb->tzyxsavb", Gm, S)
-    X = xp.einsum("tzyxsavb,vw->tzyxsawb", X, Gb)
-    c = -xp.einsum("tzyxsawb,tzyxwbsa->t", X, Sb)
+    c = xp.zeros(S.shape[0], dtype=complex)
+    for t in range(S.shape[0]):
+        St = S[t:t + 1]
+        X = xp.einsum("su,tzyxuavb->tzyxsavb", Gm, St)
+        X = xp.einsum("tzyxsavb,vw->tzyxsawb", X, Gb)
+        c[t] = -xp.einsum("tzyxsawb,tzyxwbsa->", X, _bwd(St, xp))
     return xp.roll(c, -t0)
 
 
@@ -44,8 +47,8 @@ def nucleon_bar(F):
     return np.einsum("Ss,Tt,Uu,rsatbuc->rSaTbUc", g4, g4, g4, Fr).reshape(4, 12, 12, 12)
 
 
-def nucleon(S, t0=0):
-    """C(t) = sum_x sum_rho <O_rho(x,t) O_rho^dag(0)> (P+ projected)."""
+def nucleon(S, t0=0, chunk=4096):
+    """C(t) = sum_x sum_rho <O_rho(x,t) O_rho^dag(0)> (P+ projected); `chunk` sites at a time (memory)."""
     xp = get_xp(S)
     F = xp.asarray(nucleon_tensor())
     Fb = xp.asarray(nucleon_bar(nucleon_tensor()))
@@ -53,12 +56,13 @@ def nucleon(S, t0=0):
     Sm = S.reshape(Lt, -1, 12, 12)
     out = xp.zeros(Lt, dtype=complex)
     for t in range(Lt):
-        U = Sm[t]  # [V3, 12, 12]
-        X = xp.einsum("rABC,vAa->rvaBC", F, U)
-        Y = xp.einsum("rvaBC,vBb->rvabC", X, U)
-        direct = xp.einsum("rvabC,vCc,rabc->", Y, U, Fb)
-        exch = xp.einsum("rvabC,vCc,rcba->", Y, U, Fb)  # u1 <-> u2 exchange at the source
-        out[t] = direct - exch
+        for v0 in range(0, Sm.shape[1], chunk):
+            U = Sm[t, v0:v0 + chunk]  # [v, 12, 12]
+            X = xp.einsum("rABC,vAa->rvaBC", F, U)
+            Y = xp.einsum("rvaBC,vBb->rvabC", X, U)
+            direct = xp.einsum("rvabC,vCc,rabc->", Y, U, Fb)
+            exch = xp.einsum("rvabC,vCc,rcba->", Y, U, Fb)  # u1 <-> u2 exchange at the source
+            out[t] += direct - exch
     return xp.roll(out, -t0)
 
 

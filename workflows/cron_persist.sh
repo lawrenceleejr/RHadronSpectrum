@@ -24,5 +24,5 @@ q=$(timeout 300 condor_q llee -constraint 'JobUniverse != 7 && regexp("^/scratch
     awk '{n[$1]++} END {printf "run=%d idle=%d held=%d", n[2]+0, n[1]+0, n[5]+0}')
 held=$(timeout 300 condor_q llee -constraint 'JobStatus == 5 && regexp("^/scratch/llee/rhadron/", Iwd)' -af ClusterId HoldReasonCode 2>/dev/null | tr '\n' ' ')
 sched=$(timeout 120 condor_status -schedd -af Name 2>/dev/null | grep -c '^ap23\.') # 1 = ap23 schedd visible in the OSPool collector
-quota=$(zfs get -Hp -o value userquota@llee,userused@llee tank/scratch 2>/dev/null | tr '\n' ' ' | awk '{printf "%d/%dGB", $2/2^30, $1/2^30}') # per-user quota, not shown by df
+quota=$(/usr/sbin/zfs get -Hp -o value userquota@llee,userused@llee tank/scratch 2>/dev/null | tr '\n' ' ' | awk '{printf "%d/%dGB", $2/2^30, $1/2^30}') # per-user quota, not shown by df
 echo "$(date -u +%FT%TZ) scratch_quota=$quota persist_rc=$rc cfgs(scratch/osdf):$counts | jobs $q | held: ${held:-none} | ap23_in_collector=$sched" >> "$HB"
