@@ -60,8 +60,10 @@ def r0_from(Wm, t, rmin, rmax):
     return float(np.sqrt((1.65 - B) / sig)), float(B), float(sig), V
 
 
-def run(d, t=None, rmin=2, rmax=8, b=2):
+def run(d, t=None, rmin=2, rmax=8, b=2, min_cfg=0):
     W, keys = load(d)
+    ok = [i for i, k in enumerate(keys) if k[1] >= min_cfg]
+    W, keys = W[ok], [keys[i] for i in ok]
     Wb = binned(W, keys, b)
     n = len(Wb)
     Wm = Wb.mean(axis=0)
@@ -86,9 +88,10 @@ if __name__ == "__main__":
     p.add_argument("--rmin", type=float, default=2)
     p.add_argument("--rmax", type=float, default=8)
     p.add_argument("--bin", type=int, default=2)
+    p.add_argument("--min-cfg", type=int, default=0)
     p.add_argument("--out")
     a = p.parse_args()
-    r = run(a.dir, a.t, a.rmin, a.rmax, a.bin)
+    r = run(a.dir, a.t, a.rmin, a.rmax, a.bin, a.min_cfg)
     print("configs", r["n_cfg"], "bins", r["n_bins"])
     for tt, v in r["by_t"].items():
         print(f"t={tt}: r0/a = {v['r0_a']:.3f} +- {v['err']:.3f}   B = {v['B']:.3f}  sigma a^2 = {v['sigma_a2']:.4f}")
