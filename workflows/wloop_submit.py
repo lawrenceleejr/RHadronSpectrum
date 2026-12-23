@@ -33,13 +33,15 @@ periodic_release = (HoldReasonCode == 13 || HoldReasonCode == 12) && (NumJobStar
 log = logs/%s.log
 output = logs/%s_$(ens)_$(batch).out
 error = logs/%s_$(ens)_$(batch).err
+arguments = wloop --outdir out $(opts) --configs $(cfgs)
+queue ens,batch,opts,cfgs,inputs from {W}/%s.items
 """
 
 
 def main(run, tags):
     done = {os.path.basename(f)[:-len("_wloop.h5")] for f in glob.glob(f"{W}/out[2_]*/**/*_wloop.h5", recursive=True)
             if re.search(r"/out(2_|_run)", f)}
-    out = HEAD % (run, run, run, run)
+    out, items = HEAD % ((run,) * 5), []
     for t in tags:
         pat = re.compile(rf"{t}_s\d+_c\d+\.h5")
         fs = sorted(f for f in glob.glob(f"{R}/{t}/s*/out/{t}_s*.h5")
@@ -47,11 +49,11 @@ def main(run, tags):
         opt, b = SET[t[:2]]
         for i in range(0, len(fs), b):
             g = fs[i:i + b]
-            out += (f"\nens = {t}\nbatch = {i // b}\narguments = wloop --outdir out {opt} --configs "
-                    f"{' '.join(map(os.path.basename, g))}\ninputs = {','.join(g)}\nqueue\n")
+            items.append("\x1f".join([t, str(i // b), opt, " ".join(map(os.path.basename, g)), ",".join(g)]))
         print(t, len(fs), "configurations,", -(-len(fs) // b), "jobs")
     sha = manifest.code_tarball(os.path.join(W, "code.tar.gz"))
     open(f"{W}/{run}.sub", "w").write(out)
+    open(f"{W}/{run}.items", "w").write("\n".join(items) + "\n")  # fields separated by ASCII 31
     print(f"{W}/{run}.sub", sha)
 
 
