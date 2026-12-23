@@ -1124,7 +1124,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Prevention: pacs_fetch stops below 150 GB free; heartbeat records scratch_quota=used/limit.
 - pB754 early look, 3 cfgs: a m_eff 0.18-0.20 vs published 0.18903(79).  NOT yet a pass (need the 40).
 
-## 2026-12-23 00:30 UTC — check-in: combined-fit code; dC54 quarks; validation still queued
+## 2026-12-23 00:07 UTC — check-in: combined-fit code; dC54 quarks; validation still queued
 - Quota 894 GB / 1 TB.  2 orphan held nodes of my removed DAGs (44566530, 44569075) removed.
 - dC56 HMC DAG rebuilt (hmc_mark_done.py: 62/152 nodes DONE; ckpt s0 640, s1 560, s2 600, s3 680): cluster 44591633.
   dB570 (43306883) and dC54 (43395416) still have one running node each: rebuild later.
