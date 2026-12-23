@@ -1134,7 +1134,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   147) now accept >= 23 GB (condor_qedit RequireGPUs).  Evidence: 44584101 ran completely with 9.7 GB sampled peak; other 32³
   solves sampled 45 GB = the whole card, which CuPy pool caching would also give, so the true need is unknown.  An OOM
   failure is resubmitted by DAGMan RETRY with the .sub floor (39 GB).  If the canaries succeed: lower the .sub floor.
-- dC54 quark DAG for the 68 unmeasured configurations (136 solves, priority 20); submitted after this commit.
+- dC54 quark DAG for the 68 unmeasured configurations (136 solves, priority 20); submitted: cluster 44591853.
 - rhadron/analysis/combined.py: S = D + c1(x - x_phys) + c2(a/r0)², AIC over lin+a2, lin, drop-heaviest, (+cubic if >= 4
   masses); r0/a and a m_pi errors propagated; r0 = 0.47 fm and m_pi L < 4 variants.  5 synthetic-data tests pass
   (exact recovery, coverage, single spacing, volume cut, refusal of blinded files).

@@ -43,7 +43,7 @@ Last update: 2026-12-23 00:30 UTC (next check-in ~04:30 UTC).  Branch `claude/os
 | pB754/quark_dag (40-cfg VALIDATION, prio 55) | 44584087 | a m_π vs 0.18903(79), 2σ |
 | dB700/dag, dB570/dag_s2 (HMC) | 44584085, 44584083 | 400 cfgs → stop |
 | dC56/dag (HMC, rebuilt) | 44591633 | 400 cfgs → stop |
-| dC54/quark_dag (68 cfgs, prio 20) | DC54Q | blinded M4 |
+| dC54/quark_dag (68 cfgs, prio 20) | 44591853 | blinded M4 |
 | dB570/dag, dC54/dag, dB410/dag_v2 (HMC) | 43306883, 43395416, 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
 | dB700, dB570, dC54, dC56 glue_dag | 44584089, 44584088, 44584086, 44584084 | blinded M4 |
 | dB700, dB570, dC56 quark_dag | 44584090, 44584092, 44584091 | blinded M4 |
