@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-23 15:00 UTC (next check-in ~17:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-23 17:05 UTC (next check-in ~21:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -37,33 +37,25 @@ Last update: 2026-12-23 15:00 UTC (next check-in ~17:00 UTC).  Branch `claude/os
 
 ## BLOCKER resolved 2026-12-22 00:17 UTC (ap23 back in the collector; jobs running).
 
-## In flight (DAGMan cluster IDs; all idle while the blocker lasts)
-| DAG (dir under /scratch/llee/rhadron/data) | cluster | when done |
+## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
+| DAG | cluster | when done |
 |---|---|---|
-| pB754/quark_dag (40-cfg VALIDATION, prio 55) | 44584087 | a m_π vs 0.18903(79), 2σ |
-| dB700/dag, dB570/dag_s2 (HMC) | 44584085, 44584083 | 400 cfgs → stop |
-| dC56/dag (HMC, rebuilt) | 44591633 | 400 cfgs → stop |
-| wloop (r0/a, 59 jobs, no DAG) | 44597994 | rhadron.analysis.r0 per ensemble (dC: --rmin 2.6 --rmax 10.6) → results/r0.json |
-| dC54/quark_dag (68 cfgs, prio 20) | 44591853 | blinded M4 |
-| dB570/dag_s03, dC54/dag_s0, dC54/dag_s123 (HMC, split off with hmc_split.py) | 44598861, 44598862, 44603820 | 400 cfgs → stop |
-| dB570/dag_s1 (HMC) | 44613031 | see thermalisation |
-| dB410/dag_v2 (HMC) | 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
-| dB700, dB570, dC54, dC56 glue_dag | 44584089, 44584088, 44584086, 44584084 | blinded M4 |
-| dB700, dB570, dC56 quark_dag | 44584090, 44584092, 44584091 | blinded M4 |
+| pB754/quark_dag (59 cfgs), pB754/glue_dag (99), wloop run_20261223_pB754 (99) | 44617386, 44617387, 44617388 | first central ensemble: blinded M4, r0/a, new forecast; then delete the pB754 configs (own downloads) to make room |
+| dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
+| wloop run_20261223 (dC54, dC56 left) | 44597994 | r0/a (dC: --rmin 2.6 --rmax 10.6 --bin 8), only post-cut configurations count |
+| HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
+| HELD on purpose (code 1): dB700 HMC; dC56 quark, dC56 glue | 44584085; 44584091, 44584084 | dB700 HMC: STOPPED (168 post-cut cfgs suffice), condor_rm once h_s2_31, h_s3_33 are done; dC56: wait for its cut |
+Retired: dB410 HMC (superseded by pB754).  Removed: dC54 quark/glue (no post-cut configuration yet).
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions (plan = precision_plan.md "Amendment 1")
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
    (precision_plan Amendment 2, workflows/therm_cut.py): dB700, dB570 traj > 900 (--min-cfg=41 in m4/r0); dC54, dC56 not
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).
-   Held by me on purpose (code 1, release with condor_release): dC54 quark 44591853, dC54 glue 44584086, dB570 quark
-   44584092 (mostly pre-cut configurations).  TO DO: add a min-cfg option to manifest.py and rebuild these three for post-cut
-   configurations; decide on dC56 quark/glue.
-   After the pB754 validation decide whether dB700/dB570 HMC should continue at all (pB700/pB727 are the central ones).
-1. pB754 validation (36/40 measured: 0.1881(10), interim; judge at 40): 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
-   prio 34) → a m_π vs published 0.18903(79) (2σ).  Re-check MDC plaquettes of pB754 files converted before the
-   MDC check was added (loop in logbook 2026-12-22).  Then: stop dB410 HMC (DAG 44542113), log it.
-2. Downloads STOPPED (quota; 125 GB free < 150 GB guard).  After a pass: first measure the 99 pB754 cfgs already on disk.  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
+   dC54/dC56: rerun therm_cut.py as the streams grow; then manifest.py quark/glue --min-cfg, wloop_submit.py <tag>:<min cfg>.
+1. pB754 validation PASSED 2026-12-23 (40/40: a m_pi 0.18784(90) vs 0.18903(79), -1.0 sigma; worst window -1.5).  Public ensembles
+   may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
+2. Downloads STOPPED (quota; 125 GB free < 150 GB guard).  The 99 pB754 cfgs on disk are being measured.  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
    delete configs, repeat; check `zfs get -H userused@llee tank/scratch` (NOT df) first.  59 more pB754 configs wait
    in data/pB754/awaiting_validation (move to s*/out after the validation passes).
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³

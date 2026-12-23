@@ -1211,3 +1211,18 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Wilson loops: dB700, dB570 complete; dC54 5/112, dC56 0/48.
 - Quenched streams pass the same kind of test (every 3rd configuration; plaquette, first quarter − second half): qA57 +5(14)e-5,
   qA60 -2.2(2.8)e-5, qA62 -0.6(2.0)e-5.  No drift: the unblinded quenched results stand.
+
+## 2026-12-23 17:05 UTC — pB754 VALIDATION PASSED; public ensembles go into production
+- 40/40 configurations: a m_pi = 0.18784(90) [10,30], 0.18722(95) [16,30]; published 0.18903(79).  Pull -1.0 (main window), -1.5 (worst
+  window); bins 1, 2, 4, 5: -0.9 … -1.5.  Criterion (2 sigma, fixed 2026-12-22) met.  All windows lie on the low side.
+- Plaquette test on the 99 pB754 configurations: stream 0 slope 1.0 sigma, stream 1 (34 cfgs) +3.5 sigma, upward, opposite to our
+  own relaxation; errors ignore autocorrelation.  Unexplained; compare the two streams in the M4 of pB754.
+- Submitted (priority 55/55/50): pB754 quark 44617386 (59 cfgs), glue 44617387 (99), Wilson loops 44617388 (99).
+- Retired: dB410 HMC 44542113.  Stopped: dB700 HMC 44584085 (held; 2 running nodes finish; 168 post-cut configurations are
+  enough for the finite-volume check).  HMC of dB570, dC54, dC56 lowered from priority 60 to 5: measurements of the central
+  ensembles come first.  Removed: dC54 quark/glue DAGs.  dC56 quark/glue held until its cut is known.  dB570 quark rebuilt for
+  the 30 unmeasured post-cut configurations (44617525); 2 running pre-cut solves were stopped.
+- A condor_prio call with an unsupported -constraint option printed a warning; checked: it changed nothing.
+- Wilson-loop job 44597994.34 exceeded 8 GB: request raised to 12 GB, running again.  dC54 so far (82 pre-cut configurations): r0/a
+  rises from 7.6 (t = 6) to 8.0 (t = 8-9), no plateau: not usable yet.
+- Quota 903 GB / 1 TB: downloads stay stopped.
