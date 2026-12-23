@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-23 04:14 UTC (next check-in 06:43 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-23 06:47 UTC (next check-in ~10:47 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -45,22 +45,22 @@ Last update: 2026-12-23 04:14 UTC (next check-in 06:43 UTC).  Branch `claude/osg
 | dC56/dag (HMC, rebuilt) | 44591633 | 400 cfgs → stop |
 | wloop (r0/a, 59 jobs, no DAG) | 44597994 | rhadron.analysis.r0 per ensemble (dC: --rmin 2.6 --rmax 10.6) → results/r0.json |
 | dC54/quark_dag (68 cfgs, prio 20) | 44591853 | blinded M4 |
-| dB570/dag, dC54/dag, dB410/dag_v2 (HMC) | 43306883, 43395416, 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
+| dB570/dag_s03 (s0, s3), dC54/dag_s0 (HMC, split off) | 44598861, 44598862 | 400 cfgs → stop |
+| dB570/dag (only s1 left), dC54/dag (only s1-s3 left), dB410/dag_v2 (HMC) | 43306883, 43395416, 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
 | dB700, dB570, dC54, dC56 glue_dag | 44584089, 44584088, 44584086, 44584084 | blinded M4 |
 | dB700, dB570, dC56 quark_dag | 44584090, 44584092, 44584091 | blinded M4 |
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions (plan = precision_plan.md "Amendment 1")
-0. GPU canary no. 2: did 44592498/44592642/44593001/44593157/44593172/44593452 (pB754 solves, >= 23 GB cards, code 1c21d3d)
-   exit 0 (check ExitCode, not the memory number)?  The first canary ran out of memory; fixed by slicing.  If yes: set
-   GlobalMemoryMb >= 23000 in the pB754/dC54/dC56 quark_dag/solve.sub and qedit the idle jobs.
-1. pB754 validation (3/40 measured): 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
+0. 24 GB cards: 3 of 4 canaries exit 0; the 4th lacked 52 MB → fix 38ff5c1.  Floors are now 23 GB in the pB754/dC54/dC56
+   solve.sub.  CHECK that new solves exit 0 on 24 GB cards (ExitCode); if not, restore 39 GB (sed + qedit).
+1. pB754 validation (8/40 measured: 0.187(2), interim): 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
    prio 34) → a m_π vs published 0.18903(79) (2σ).  Re-check MDC plaquettes of pB754 files converted before the
    MDC check was added (loop in logbook 2026-12-22).  Then: stop dB410 HMC (DAG 44542113), log it.
 2. Downloads STOPPED (quota).  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
    delete configs, repeat; check `zfs get -H userused@llee tank/scratch` (NOT df) first.  59 more pB754 configs wait
    in data/pB754/awaiting_validation (move to s*/out after the validation passes).
-3. Measurements per downloaded ensemble (yaml per tag, like configs/ensembles/pB754.yaml): glue --batch 4 for 32³
+3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³
    + quark + Wilson loops (r0/a); dC54 glue regen when 44530627 finishes.
 4. Combined fit code DONE (rhadron/analysis/combined.py, synthetic tests).  It cannot run on blinded data: the offsets

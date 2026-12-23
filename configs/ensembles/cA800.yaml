@@ -1,0 +1,32 @@
+# N_f = 2+1 ensemble DOWNLOADED from ILDG/JLDG (not generated here): CP-PACS+JLQCD, arXiv:0704.1937, a ~ 0.12 fm; Iwasaki gauge + NP clover.
+# a m_pi to be measured.  Smearing scaled to the same physical radius as at a ~ 0.09 fm (steps ~ 1/a^2), fixed before any
+# measurement.  No density maps (visualisation only): 16 sources spread evenly in time.
+tag: cA800
+source: ildg
+action: iwasaki_clover_2p1
+beta: 1.83
+csw: 1.761
+kappa_ud: 0.13800
+kappa_s: 0.13710
+shape: [32, 16, 16, 16]
+quark:                       # unitary valence (valence = sea kappas)
+  csw: 1.761
+  kappas: {l1: 0.13800, s: 0.13710}
+  light_roles: [l1]
+  link_smear: {alpha: 0.5, n: 6}
+  smear_levels: [[0.25, 17], [0.25, 50]]
+  n_src: 16
+  densities: false
+  light_hadrons: true
+  tmax: 14
+  tol: 1.0e-9
+  maxiter: 10000
+  no_multigrid: true
+  static_actions: [HYP2, HYP1]
+  seed: 8001
+gluelump:
+  ape_alpha: 0.5
+  ape_levels: [3, 6, 11, 20]
+  shapes: [plaq, rect, chair, lplaq]
+  tmax: 11
+  hyp1_every: 4

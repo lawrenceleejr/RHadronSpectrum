@@ -1157,3 +1157,18 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Wilson loops for r0/a: cluster 44597994, 59 jobs, all 411 configurations without loops (dB700 140, dB570 111, dC54 112,
   dC56 48; workflows/wloop_submit.py).  beta = 2.05 uses APE 16/41/82, r <= 11, t <= 15 (beta = 1.90 settings scaled by
   a = 0.090 → 0.070 fm, fixed before seeing any result).  Outputs wloop/out_run_20261223_<ens>_<batch>.
+
+## 2026-12-23 06:47 UTC — check-in: 24 GB cards work with one more margin fix; stalled HMC streams restarted; yamls
+- Quota 896 GB / 1 TB; heartbeat now records it.  Held: only the 3 known HMC DAGMans.
+- Canary 2 (ExitCode read explicitly, 24 GB RTX A5000): 44592498, 44593001, 44593172 exit 0; 44592642 exit 1 (QUDA could
+  not allocate 52 MB for the clover term); 44593157, 44593452 still running.  Cause: CuPy's pool held the smearing
+  temporaries during QUDA setup.  Fix 38ff5c1: free the pool before make_dirac (no change to any number).
+  Floors lowered to 23 GB: solve.sub of pB754/dC54/dC56 and 55 idle solves; code.tar.gz rebuilt at 38ff5c1.  The latest fix
+  itself is not yet proven on a 24 GB card.  An A5000 needs ≈ 55 min per solve.
+- pB754 VALIDATION, interim, 8/40 configurations (NOT the test): a m_pi = 0.1873(19) [10,30], 0.1867(19) [14,30],
+  0.1863(20) [18,30]; published 0.18903(79).
+- HMC streams that had no job because their DAGMan is held: resubmitted as separate DAGs, dB570 s0+s3 = 44598861
+  (dag_s03; ckpt 920, 1160), dC54 s0 = 44598862 (dag_s0; ckpt 800).  Still under the held DAGMans: dB570 s1 (43306883),
+  dC54 s1-s3 (43395416).
+- Wilson loops 44597994: 59 idle, none started; GPU match widened to capability >= 6.0, >= 10.5 GB.
+- configs/ensembles: yamls for pB700, pB727, pB754s, pB770, pB781, cC540, cC560, cA825, cA800 (smearing steps ~ 1/a²).
