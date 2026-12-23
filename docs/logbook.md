@@ -1209,3 +1209,5 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   0.18903(79).  Judged at 40.
 - HMC dB570 s1 restarted as 44613031 (dag_s1); old DAGMan 43306883 removed (no nodes left).  Quota 902 GB / 1 TB.
 - Wilson loops: dB700, dB570 complete; dC54 5/112, dC56 0/48.
+- Quenched streams pass the same kind of test (every 3rd configuration; plaquette, first quarter − second half): qA57 +5(14)e-5,
+  qA60 -2.2(2.8)e-5, qA62 -0.6(2.0)e-5.  No drift: the unblinded quenched results stand.

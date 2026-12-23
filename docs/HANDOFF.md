@@ -58,7 +58,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).
    Held by me on purpose (code 1, release with condor_release): dC54 quark 44591853, dC54 glue 44584086, dB570 quark
    44584092 (mostly pre-cut configurations).  TO DO: add a min-cfg option to manifest.py and rebuild these three for post-cut
-   configurations; decide on dC56 quark/glue; check the plaquette history of the quenched qA60/qA62 streams.
+   configurations; decide on dC56 quark/glue.
    After the pB754 validation decide whether dB700/dB570 HMC should continue at all (pB700/pB727 are the central ones).
 1. pB754 validation (36/40 measured: 0.1881(10), interim; judge at 40): 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
    prio 34) → a m_π vs published 0.18903(79) (2σ).  Re-check MDC plaquettes of pB754 files converted before the
