@@ -56,14 +56,12 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 1. pB754 validation PASSED 2026-12-23 (40/40: a m_pi 0.18784(90) vs 0.18903(79), -1.0 sigma; worst window -1.5).  Public ensembles
    may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
 2. Downloads STOPPED (quota; 125 GB free < 150 GB guard).  The 99 pB754 cfgs on disk are being measured.  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
-   delete configs, repeat; check `zfs get -H userused@llee tank/scratch` (NOT df) first.  59 more pB754 configs wait
-   in data/pB754/awaiting_validation (move to s*/out after the validation passes).
+   delete configs, repeat; check `zfs get -H userused@llee tank/scratch` (NOT df) first.
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³
-   + quark + Wilson loops (r0/a); dC54 glue regen when 44530627 finishes.
+   + quark + Wilson loops (r0/a).
 4. Combined fit code DONE (rhadron/analysis/combined.py, synthetic tests).  It cannot run on blinded data: the offsets
    differ per ensemble.  Its inputs need r0/a per ensemble.
-5. dC54/dC56 HMC: keep (FV check + statistics) unless budget tightens.
 Tools: `~/rhadron_venv/bin/python workflows/manifest.py …`; analysis in `apptainer exec -B /scratch
 …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
 
