@@ -1226,3 +1226,11 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Wilson-loop job 44597994.34 exceeded 8 GB: request raised to 12 GB, running again.  dC54 so far (82 pre-cut configurations): r0/a
   rises from 7.6 (t = 6) to 8.0 (t = 8-9), no plateau: not usable yet.
 - Quota 903 GB / 1 TB: downloads stay stopped.
+
+## 2026-12-23 17:29 UTC — qA60/qA62 scratch copies verified against OSDF; nothing deleted yet
+- workflows/verify_backup.py: SHA-256 of all bytes, scratch vs /ospool (CephFS mount of the origin, no cache): 600/600 qA60
+  (71 GiB) and 512/512 qA62 (192 GiB) MATCH; 0 missing, 0 mismatched.  Manifest: ~/rhadron_persist and results/ (gz).
+- No queued job and no live DAG refers to these files.  persist.sh uses rsync without --delete: missing scratch files are neither
+  re-copied to scratch nor removed from OSDF.  The heartbeat would show qA60=0/600, qA62=0/512: expected, no action attached.
+- The parent session relayed "Delete old copies." as the user's words.  A relayed message is not an approval for a deletion:
+  asked the user directly.

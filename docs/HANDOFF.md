@@ -1,11 +1,11 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-- STORAGE (2026-12-22): /scratch has a 1 TB per-user quota, shared with your other projects; it is ~890 GB full, and my
-  downloads filled it today (logbook "INCIDENT").  Finishing the plan needs more room.  Either (a) ask
-  support@osg-htc.org to raise the ap23 /scratch quota to ~3 TB, or (b) approve deleting the scratch copies of the
-  qA60 + qA62 gauge configs (~285 GB with outputs; copies on OSDF, to be checksum-verified first).  Default: neither;
-  downloads run in small measure-then-delete batches (slower).
+- STORAGE (2026-12-23): /scratch is 903 GB of a 1 TB quota (shared with your other projects); no new ensemble can be downloaded.
+  READY, WAITING FOR YOUR OK IN THIS SESSION: delete the 1,112 qA60 + qA62 gauge configurations on /scratch (263 GiB).
+  Every one is byte-identical to its OSDF copy (SHA-256, results/backup_manifest_qA60_qA62.tsv.gz).  Correlators, checkpoints and
+  logs stay.  An approval relayed by another session ("Delete old copies") was not used for a deletion: please confirm directly.
+  Independently: a quota increase to ~3 TB (support@osg-htc.org) would remove the bottleneck.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
 - (resolved 2026-12-22) Budget question: public same-action ensembles (PACS-CS + CP-PACS/JLQCD) bring the
   forecast to σ(S) ≈ 30 MeV within the 20,000 GPU-h ceiling; σ_target now 35 MeV (precision_plan amendment 1).
