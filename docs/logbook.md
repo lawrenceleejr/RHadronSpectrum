@@ -1172,3 +1172,21 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   dC54 s1-s3 (43395416).
 - Wilson loops 44597994: 59 idle, none started; GPU match widened to capability >= 6.0, >= 10.5 GB.
 - configs/ensembles: yamls for pB700, pB727, pB754s, pB770, pB781, cC540, cC560, cA825, cA800 (smearing steps ~ 1/a²).
+
+## 2026-12-23 10:55 UTC — check-in: 24 GB cards proven; validation 24/40; dC54 HMC rebuilt; blinded M4 v4
+- Quota 899 GB / 1 TB.  Held: dB570 (43306883) and dB410 (44542113) HMC DAGMans only.
+- 24 GB cards: 33/33 pB754 solves finished since the last check have ExitCode 0 (incl. RTX A5000 on gpu08/gpu09).  Closed.
+- pB754 VALIDATION, interim, 24/40 (NOT the test): a m_pi = 0.1889(11) [10,30], 0.1884(11) [14,30], 0.1880(12) [18,30];
+  published 0.18903(79).
+- dC54 HMC: h_s3_17 finished (s3 ckpt 720); old DAGMan 43395416 removed with its 2 idle nodes (spool directories empty: no
+  progress lost).  s1-s3 → 44603820 (dag_s123, 59/114 DONE), s0 → 44598862.  Tool: workflows/hmc_split.py (refuses streams with
+  live nodes).  dB570 s1 and dB410 s0, s3 are running under the held DAGMans.
+- Wilson loops 44597994: 1 of 59 jobs finished (10 configurations, shape and values plausible), 3 running.
+- Blinded M4 v4 (frozen rules), error on ud 1⁻ − R-glueball (stat ⊕ window), a from r0 = 0.5 fm:
+  dB700 273 cfgs: 23 ⊕ 42 = 48 MeV (v3, 228 cfgs: 25 ⊕ 41 = 48).  dB570 154 cfgs: 35 ⊕ 19 = 40 MeV (v3, 108: 28 ⊕ 20 = 34).
+  dB570 got WORSE because the R-meson window start moved from t = 3 to 5: v3 was somewhat optimistic.
+  dB700 is limited by the R-glueball window systematic (aE error 0.0206, window [5, 8]), which did not fall with 20 %
+  more configurations.  RISK for the forecast sigma(S) ≈ 30 MeV: errors do not simply scale as 1/sqrt(N).
+  The rules stay frozen.  Redo the forecast with v4 errors when the first public ensemble is measured.
+- Storage: 125 GB free < the fetcher's 150 GB guard, so NO download can start now.  If the validation passes, measure the
+  99 pB754 configurations already on disk first (40 + 59 waiting); then delete those downloads to make room for the next batch.
