@@ -1142,7 +1142,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   ±0.08 in lattice units), so chi², slopes and AIC weights of a combined blinded fit are meaningless.  The forms are
   therefore fixed on synthetic data, before unblinding.
 
-## 2026-12-23 04:45 UTC — check-in: 24 GB canary FAILED (out of memory), fixed; Wilson loops submitted
+## 2026-12-23 04:14 UTC — check-in: 24 GB canary FAILED (out of memory), fixed; Wilson loops submitted
 - Quota 895 GB / 1 TB.  Held: only the 3 known HMC DAGMans.  Heartbeat had an empty scratch_quota (cron PATH lacks
   /usr/sbin): cron_persist.sh now calls /usr/sbin/zfs.
 - Canary: all 6 pB754 solves on 24 GB RTX A5000 cards failed (exit 1, CuPy OutOfMemory) in light.meson, which built
