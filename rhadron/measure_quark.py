@@ -331,6 +331,7 @@ def solve_role(U_np, qcfg, cfg_id, role, outpath, n_src=None, log=print):
         sep = int(qcfg["pair_sep"])
         tau_off = sep // 2
         t = lap("HYP2 static links (densities)", t)
+    cp.get_default_memory_pool().free_all_blocks()  # smearing temporaries: QUDA allocates outside the CuPy pool
     t0 = time.time()
     d = Q.make_dirac(li, gauge, qcfg["kappas"][role], qcfg["csw"], tol=qcfg["tol"], maxiter=qcfg["maxiter"],
                      multigrid=qcfg.get("multigrid") if not qcfg.get("no_multigrid") else None)
