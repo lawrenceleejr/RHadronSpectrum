@@ -123,6 +123,8 @@ def glue_dag(a):
     import glob as _glob
     todo = {}
     for cfgp in sorted(_glob.glob(os.path.join(base, "s*", "out", f"{tag}_s*_c[0-9][0-9][0-9][0-9].h5"))):
+        if int(cfgp[-7:-3]) < a.min_cfg:
+            continue
         gp = cfgp.replace(".h5", "_glue.h5")
         if not (os.path.exists(gp) and good(gp)):
             todo.setdefault(os.path.dirname(os.path.dirname(cfgp)), []).append(cfgp)
@@ -195,6 +197,7 @@ def quark_dag(a):
         shutil.copy(a.ensemble, os.path.join(dagdir, "ens.yaml"))
         shutil.copy(os.path.join(HERE, "wrapper.sh"), dagdir)
     cfgs = sorted(_glob.glob(os.path.join(base, "s*", "out", f"{tag}_s*_c[0-9][0-9][0-9][0-9].h5")))
+    cfgs = [c for c in cfgs if int(c[-7:-3]) >= a.min_cfg]
     if a.every > 1:
         cfgs = [c for c in cfgs if int(c[-7:-3]) % a.every == 0]
     if a.limit:
@@ -383,6 +386,7 @@ def main():
     gd.add_argument("ensemble")
     gd.add_argument("--good-since", required=True, help="first git SHA with the deterministic basis")
     gd.add_argument("--batch", type=int, default=20)
+    gd.add_argument("--min-cfg", type=int, default=0, help="thermalisation cut (workflows/therm_cut.py): c = (traj - 500) / 10")
     gd.add_argument("--image", required=True)
     gd.add_argument("--gpureq", default="(Capability == 7.0 || Capability == 8.0 || Capability == 9.0) && (GlobalMemoryMb >= 7000)")
     gd.add_argument("--mem", default="8GB")
@@ -398,6 +402,7 @@ def main():
     qd.add_argument("--maxjobs", type=int, default=20)
     qd.add_argument("--every", type=int, default=1, help="use every n-th configuration")
     qd.add_argument("--limit", type=int, default=0)
+    qd.add_argument("--min-cfg", type=int, default=0, help="thermalisation cut (workflows/therm_cut.py): c = (traj - 500) / 10")
     qd.add_argument("--pwave-role", default=None, help="static-light P-wave DAG for this kappa role only")
     qd.add_argument("--contract-only", action="store_true", help="contraction nodes only (from existing prop files)")
     qd.add_argument("--nucleon-roles", default=None, help="smeared-sink nucleon DAG for these roles (comma list)")

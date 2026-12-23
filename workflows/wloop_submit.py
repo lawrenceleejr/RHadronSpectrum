@@ -14,7 +14,8 @@ import manifest
 R = manifest.DATA
 W = os.path.join(R, "wloop")
 IMG = "osdf:///ospool/uc-shared/project/futurecolliders/llee/rhadron/images/rhadron-gen-v2.sif"
-SET = {"dB": ("--levels 10 25 50 --rmax 8 --tmax 12", 10), "dC": ("--levels 16 41 82 --rmax 11 --tmax 15", 5)}
+SET = {"dB": ("--levels 10 25 50 --rmax 8 --tmax 12", 10), "pB": ("--levels 10 25 50 --rmax 8 --tmax 12", 5),
+       "dC": ("--levels 16 41 82 --rmax 11 --tmax 15", 5)}
 HEAD = f"""universe = vanilla
 container_image = {IMG}
 executable = wrapper.sh
@@ -26,7 +27,7 @@ when_to_transfer_output = ON_EXIT_OR_EVICT
 request_gpus = 1
 require_gpus = (Capability >= 7.0) && (GlobalMemoryMb >= 11000) && (Capability < 10.0)
 request_cpus = 1
-request_memory = 8GB
+request_memory = 12GB
 request_disk = 8GB
 priority = 15
 periodic_release = (HoldReasonCode == 13 || HoldReasonCode == 12) && (NumJobStarts < 6)
@@ -42,10 +43,12 @@ def main(run, tags):
     done = {os.path.basename(f)[:-len("_wloop.h5")] for f in glob.glob(f"{W}/out[2_]*/**/*_wloop.h5", recursive=True)
             if re.search(r"/out(2_|_run)", f)}
     out, items = HEAD % ((run,) * 5), []
-    for t in tags:
+    for t in tags:                              # <tag> or <tag>:<first configuration after the thermalisation cut>
+        t, lo = (t.split(":") + ["0"])[:2]
         pat = re.compile(rf"{t}_s\d+_c\d+\.h5")
         fs = sorted(f for f in glob.glob(f"{R}/{t}/s*/out/{t}_s*.h5")
-                    if pat.fullmatch(os.path.basename(f)) and os.path.basename(f)[:-3] not in done)
+                    if pat.fullmatch(os.path.basename(f)) and os.path.basename(f)[:-3] not in done
+                    and int(f[-7:-3]) >= int(lo))
         opt, b = SET[t[:2]]
         for i in range(0, len(fs), b):
             g = fs[i:i + b]
