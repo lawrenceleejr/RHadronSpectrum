@@ -1,11 +1,8 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-- STORAGE (2026-12-23): /scratch is 903 GB of a 1 TB quota (shared with your other projects); no new ensemble can be downloaded.
-  READY, WAITING FOR YOUR OK IN THIS SESSION: delete the 1,112 qA60 + qA62 gauge configurations on /scratch (263 GiB).
-  Every one is byte-identical to its OSDF copy (SHA-256, results/backup_manifest_qA60_qA62.tsv.gz).  Correlators, checkpoints and
-  logs stay.  An approval relayed by another session ("Delete old copies") was not used for a deletion: please confirm directly.
-  Independently: a quota increase to ~3 TB (support@osg-htc.org) would remove the bottleneck.
+- STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
+  Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
 - (resolved 2026-12-22) Budget question: public same-action ensembles (PACS-CS + CP-PACS/JLQCD) bring the
   forecast to σ(S) ≈ 30 MeV within the 20,000 GPU-h ceiling; σ_target now 35 MeV (precision_plan amendment 1).
@@ -55,8 +52,11 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    dC54/dC56: rerun therm_cut.py as the streams grow; then manifest.py quark/glue --min-cfg, wloop_submit.py <tag>:<min cfg>.
 1. pB754 validation PASSED 2026-12-23 (40/40: a m_pi 0.18784(90) vs 0.18903(79), -1.0 sigma; worst window -1.5).  Public ensembles
    may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
-2. Downloads STOPPED (quota; 125 GB free < 150 GB guard).  The 99 pB754 cfgs on disk are being measured.  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
-   delete configs, repeat; check `zfs get -H userused@llee tank/scratch` (NOT df) first.
+2. Downloads in batches ≤ 100 GB (guard: stop below 150 GB free; quota via zfs, NOT df; never run fetch_queue.sh as is).
+   Batch 1 = pB770, 120 cfgs, started 2026-12-23 (2 streams, log data/pB770/fetch.log; restart with the same command:
+   `~/rhadron_venv/bin/python workflows/pacs_fetch.py pB770 0.13770 0.13640 120 --streams 2`).  When complete: plaquette trend test,
+   then manifest.py quark/glue + wloop_submit.py pB770.  Next: cC560, cC540, cA825, cA800 (small), then pB727, pB700.
+   qA60/qA62 configs, if ever needed again: copy back from OSDF.  Heartbeat shows qA60=0/600 qA62=0/512: expected.
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³
    + quark + Wilson loops (r0/a).

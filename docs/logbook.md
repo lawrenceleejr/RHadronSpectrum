@@ -1234,3 +1234,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   re-copied to scratch nor removed from OSDF.  The heartbeat would show qA60=0/600, qA62=0/512: expected, no action attached.
 - The parent session relayed "Delete old copies." as the user's words.  A relayed message is not an approval for a deletion:
   asked the user directly.
+
+## 2026-12-23 18:23 UTC — qA60/qA62 scratch configurations deleted (user approval in this session); downloads resumed
+- User, directly: "Yes, delete the 1,112 verified qA60 and qA62 gauge configurations from /scratch. Keep the OSDF copies."
+- Deleted file by file from the MATCH list, sizes and modification times re-checked first: 1,112 files, 263.2 GiB, 0 skipped.
+  Afterwards: OSDF 600 + 512 configurations present; scratch correlators (600 + 439 glue files) and checkpoints (10 + 16) kept.
+  List: ~/rhadron_persist/deleted_qA60_qA62.log.  Usage 904 → 641 GB of 1 TB (383 GB free).
+- Download batch 1 started: pB770 (m_pi ≈ 296 MeV), 120 configurations, 2 streams, 150 GB guard active.
