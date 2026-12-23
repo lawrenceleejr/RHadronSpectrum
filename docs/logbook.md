@@ -1141,3 +1141,19 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   CORRECTION to the plan: it cannot be "tested on blinded data".  The blinding offset differs per ensemble (up to
   ±0.08 in lattice units), so chi², slopes and AIC weights of a combined blinded fit are meaningless.  The forms are
   therefore fixed on synthetic data, before unblinding.
+
+## 2026-12-23 04:45 UTC — check-in: 24 GB canary FAILED (out of memory), fixed; Wilson loops submitted
+- Quota 895 GB / 1 TB.  Held: only the 3 known HMC DAGMans.  Heartbeat had an empty scratch_quota (cron PATH lacks
+  /usr/sbin): cron_persist.sh now calls /usr/sbin/zfs.
+- Canary: all 6 pB754 solves on 24 GB RTX A5000 cards failed (exit 1, CuPy OutOfMemory) in light.meson, which built
+  whole-lattice temporaries of the 4.8 GB propagator.  ≈ 1.8 GPU-h lost; DAGMan resubmitted them (1 of 3 retries used).
+  The sampled GPUsMemoryUsage is NOT a usable memory requirement (9-23 GB for jobs that ran out at ≈ 24 GB).
+- Fix (1c21d3d): light.meson per timeslice, light.nucleon in chunks of 4096 sites; equal to the old code to ≤ 1.2e-15
+  on random propagators.  code.tar.gz of the pB754, dC54, dC56 quark DAGs rebuilt at 1c21d3d (light.py is the only
+  measurement-code change; old archives kept as code_before_1c21d3d.tar.gz).  Mixed SHAs within an ensemble are harmless.
+- Second canary: 44592498, 44592642, 44593001, 44593157, 44593172, 44593452 at >= 23 GB (idle).  .sub floors stay at 39 GB.
+- pB754 VALIDATION: still 3/40 complete configurations; 5 solves running.  NOT decided.
+- HMC: dB570 (43306883) has h_s3_28 running, dC54 (43395416) h_s3_17 and h_s1_22 running → not rebuilt.  dB410 s2 running.
+- Wilson loops for r0/a: cluster 44597994, 59 jobs, all 411 configurations without loops (dB700 140, dB570 111, dC54 112,
+  dC56 48; workflows/wloop_submit.py).  beta = 2.05 uses APE 16/41/82, r <= 11, t <= 15 (beta = 1.90 settings scaled by
+  a = 0.090 → 0.070 fm, fixed before seeing any result).  Outputs wloop/out_run_20261223_<ens>_<batch>.
