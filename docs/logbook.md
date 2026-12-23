@@ -1123,3 +1123,21 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   dB410 44542113 → rebuild with hmc_mark_done.py once their running nodes finish.
 - Prevention: pacs_fetch stops below 150 GB free; heartbeat records scratch_quota=used/limit.
 - pB754 early look, 3 cfgs: a m_eff 0.18-0.20 vs published 0.18903(79).  NOT yet a pass (need the 40).
+
+## 2026-12-23 00:30 UTC — check-in: combined-fit code; dC54 quarks; validation still queued
+- Quota 894 GB / 1 TB.  2 orphan held nodes of my removed DAGs (44566530, 44569075) removed.
+- dC56 HMC DAG rebuilt (hmc_mark_done.py: 62/152 nodes DONE; ckpt s0 640, s1 560, s2 600, s3 680): cluster 44591633.
+  dB570 (43306883) and dC54 (43395416) still have one running node each: rebuild later.
+- pB754 VALIDATION: still 3/40 configurations, NOT decided.  Cosh fits, t_min 10-18, t_max 30: a m_pi = 0.1917-0.1925(16-26),
+  compatible with 0.18903(79) within 2σ, but 3 configurations give no trustworthy jackknife error.
+- The queue is GPU-limited: >= 39 GB matches only ~11 slots.  Canary: 6 idle pB754 solves (44584104, 118, 121, 135, 137,
+  147) now accept >= 23 GB (condor_qedit RequireGPUs).  Evidence: 44584101 ran completely with 9.7 GB sampled peak; other 32³
+  solves sampled 45 GB = the whole card, which CuPy pool caching would also give, so the true need is unknown.  An OOM
+  failure is resubmitted by DAGMan RETRY with the .sub floor (39 GB).  If the canaries succeed: lower the .sub floor.
+- dC54 quark DAG for the 68 unmeasured configurations (136 solves, priority 20); submitted after this commit.
+- rhadron/analysis/combined.py: S = D + c1(x - x_phys) + c2(a/r0)², AIC over lin+a2, lin, drop-heaviest, (+cubic if >= 4
+  masses); r0/a and a m_pi errors propagated; r0 = 0.47 fm and m_pi L < 4 variants.  5 synthetic-data tests pass
+  (exact recovery, coverage, single spacing, volume cut, refusal of blinded files).
+  CORRECTION to the plan: it cannot be "tested on blinded data".  The blinding offset differs per ensemble (up to
+  ±0.08 in lattice units), so chi², slopes and AIC weights of a combined blinded fit are meaningless.  The forms are
+  therefore fixed on synthetic data, before unblinding.

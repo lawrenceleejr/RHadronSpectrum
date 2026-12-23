@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-22 21:20 UTC (next check-in ~00:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-23 00:30 UTC (next check-in ~04:30 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,13 +42,17 @@ Last update: 2026-12-22 21:20 UTC (next check-in ~00:20 UTC).  Branch `claude/os
 |---|---|---|
 | pB754/quark_dag (40-cfg VALIDATION, prio 55) | 44584087 | a m_π vs 0.18903(79), 2σ |
 | dB700/dag, dB570/dag_s2 (HMC) | 44584085, 44584083 | 400 cfgs → stop |
-| dB570/dag, dC56/dag, dC54/dag, dB410/dag_v2 (HMC) | 43306883, 43395415, 43395416, 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
+| dC56/dag (HMC, rebuilt) | 44591633 | 400 cfgs → stop |
+| dC54/quark_dag (68 cfgs, prio 20) | DC54Q | blinded M4 |
+| dB570/dag, dC54/dag, dB410/dag_v2 (HMC) | 43306883, 43395416, 44542113 | DAGMan HELD (code 26): when no node is running → condor_rm, hmc_mark_done.py, archive lock/nodes.log, resubmit; dB410 only if validation FAILS |
 | dB700, dB570, dC54, dC56 glue_dag | 44584089, 44584088, 44584086, 44584084 | blinded M4 |
 | dB700, dB570, dC56 quark_dag | 44584090, 44584092, 44584091 | blinded M4 |
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions (plan = precision_plan.md "Amendment 1")
-1. pB754 validation: 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
+0. GPU canary: did pB754 solves 44584104/118/121/135/137/147 succeed on 24-32 GB cards?  If yes, lower the GPU floor in
+   the 32³ solve.sub files (and qedit idle jobs); if OOM, keep 39 GB.  Every 32³ solve takes ~10-20 min; slots are the limit.
+1. pB754 validation (3/40 measured): 40 cfgs fetched (data/pB754) → quark DAG (light hadrons; manifest quark, gpureq ≥ 39 GB,
    prio 34) → a m_π vs published 0.18903(79) (2σ).  Re-check MDC plaquettes of pB754 files converted before the
    MDC check was added (loop in logbook 2026-12-22).  Then: stop dB410 HMC (DAG 44542113), log it.
 2. Downloads STOPPED (quota).  Do NOT run fetch_queue.sh as is (1.8 TB > quota).  Plan: batches of ≤ 100 GB, measure,
@@ -57,7 +61,8 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 3. Measurements per downloaded ensemble (yaml per tag, like configs/ensembles/pB754.yaml): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³
    + quark + Wilson loops (r0/a); dC54 glue regen when 44530627 finishes.
-4. Combined chiral-continuum fit code (AIC over forms), tested on blinded data.
+4. Combined fit code DONE (rhadron/analysis/combined.py, synthetic tests).  It cannot run on blinded data: the offsets
+   differ per ensemble.  Its inputs need r0/a per ensemble.
 5. dC54/dC56 HMC: keep (FV check + statistics) unless budget tightens.
 Tools: `~/rhadron_venv/bin/python workflows/manifest.py …`; analysis in `apptainer exec -B /scratch
 …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
