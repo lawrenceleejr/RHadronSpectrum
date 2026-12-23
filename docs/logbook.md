@@ -1241,3 +1241,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Afterwards: OSDF 600 + 512 configurations present; scratch correlators (600 + 439 glue files) and checkpoints (10 + 16) kept.
   List: ~/rhadron_persist/deleted_qA60_qA62.log.  Usage 904 → 641 GB of 1 TB (383 GB free).
 - Download batch 1 started: pB770 (m_pi ≈ 296 MeV), 120 configurations, 2 streams, 150 GB guard active.
+
+## 2026-12-23 21:05 UTC — check-in: pB754 r0/a; pB770 in production; R-glueball code fits 24 GB
+- pB754: r0/a = 5.13(4)(2) (99 cfgs, bin 5, plateau t = 5-8) → a = 0.0975 fm with r0 = 0.5 fm.  Streams 0 / 1 at t = 6-7: 5.11(5) / 5.17(6): the
+  plaquette trend of stream 1 has no visible effect.  Order as expected: dB700 4.84 < dB570 4.96 < pB754 5.13.
+- pB754 progress: quark 45/99 (0 failures), glue 0/99: no glue job started in 4 h because >= 40 GB cards were required.  Memory
+  count at 32³×64: operator cache 12.7 GB + fields 6.2 GB.  Smeared fields moved to host memory (3ec1f5e, unit tests incl. production vs
+  reference pass) → ≈ 15 GB; floor lowered to 23 GB.  Not yet proven on a 24 GB card.
+- pB770: 122 configurations downloaded, all MDC plaquettes OK.  Stream means agree (0.570552(10), 0.570553(15)); slopes +1.1 / +3.3
+  sigma (autocorrelation ignored).  Submitted at priority 50: quark 44622072, glue 44622073, loops 44622074.
+- All Wilson loops of dC54, dC56 done (pre-cut configurations only so far).  dB700 HMC finished and removed (184 post-cut cfgs).
+  dC54/dC56: still no cut possible (streams did not advance).
+- Quota 730 GB / 1 TB.  Download batch 2 started: cA825 200, cA800 200, cC560 120 (≈ 80 GB).
