@@ -1292,8 +1292,8 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   2.3 sigma, 1.4-1.6 with the window errors; different windows were chosen.  To be repeated in equal windows with all 99.
 - Forecast with 39 MeV per ensemble: 51 MeV on S, target 35 → Amendment 3 (more configurations; errors only, still blinded).
 
-## 2026-12-24 08:50 UTC — check-in: no job failures; pB770 r0/a; extension downloads begin
-- 359 jobs finished since 06:25 UTC, all exit 0; one more ended without an exit code (loops 44627365.6, lost with its host voh3).
+## 2026-12-24 08:40 UTC — check-in: no job failures; pB770 r0/a; extension downloads begin
+- 360 jobs finished since 06:25 UTC, all exit 0; one more was terminated by its host voh3 (SIGTERM, loops 44627365.6, 6 cC560 configurations; resubmitted as 44632568).
   Counts (quark/glue/loops): pB754 94/91/99, pB770 0/32/122, cC560 0/0/78, cA825 102/153/25, cA800 102/80/0 (of 99, 122, 120, 200, 200).
 - pB754: 5 nodes lost on gpu04 resubmitted from the rescue DAG (44632532), all running.
 - r0/a pB770 = 5.18(4)(3) (t = 5-8, weighted; same recipe gives 5.13 for pB754); streams agree (5.198(48) vs 5.198(52) at t = 7).

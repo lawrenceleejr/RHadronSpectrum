@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-24 08:50 UTC (next check-in ~11:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-24 08:40 UTC (next check-in ~11:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,7 +42,7 @@ Last update: 2026-12-24 08:50 UTC (next check-in ~11:00 UTC).  Branch `claude/os
 | cC560 (120), cA825 (200), cA800 (200): glue | 44627354, 44627355, 44627357 | a² dependence |
 | the same three: quark | 44627358, 44627359, 44627364 | |
 | cC540 (120, no cut): glue; quark; loops run_20261224_cC540 | 44628692; 44628693; 44628694 | a² dependence, compare with dC54 |
-| the same three: loops run_20261224_c | 44627365 | r0/a (cC: --rmin 2.6 --rmax 10.6; cA: --rmin 1.5 --rmax 6) |
+| the same three: loops run_20261224_c (+ redo of batch 6) | 44627365, 44632568 | r0/a (cC: --rmin 2.6 --rmax 10.6; cA: --rmin 1.5 --rmax 6) |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
@@ -55,7 +55,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    the pB754 configs, then pB727 and pB700 (200 each), then extensions (AMENDMENT 3 of precision_plan.md).
    pacs_fetch.py: n = NEW TOTAL; it keeps every known configuration and spreads new ones between them (`--dry` shows the counts);
    configurations with quark + glue + loops outputs are never fetched again.  Do NOT regenerate a DAG directory (manifest.py) while
-   its DAG is in the queue: the cA800 extension (400, download started 08:48 UTC) is submitted after 44627357 / 44627364 finish.
+   its DAG is in the queue: the cA800 extension (400, download started 08:37 UTC) is submitted after 44627357 / 44627364 finish.
    TRIAL: pB770 solves 44622075, 076, 079, 080 accept >= 22,600 MiB (Quadro RTX 6000; peak seen 21,204).  If they pass there, lower
    the floor from 23,000 to 22,600 in the 32^3 solve.sub files (pB770, later pB727/pB700) and by condor_qedit.
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
