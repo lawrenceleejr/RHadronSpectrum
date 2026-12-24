@@ -1291,3 +1291,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   shifts -5 / -7 MeV, stat errors not larger.  Streams (60 vs 25 configurations): s0 - s1 = -127 ± 56 / -117 ± 50 MeV (stat), about
   2.3 sigma, 1.4-1.6 with the window errors; different windows were chosen.  To be repeated in equal windows with all 99.
 - Forecast with 39 MeV per ensemble: 51 MeV on S, target 35 → Amendment 3 (more configurations; errors only, still blinded).
+
+## 2026-12-24 08:50 UTC — check-in: no job failures; pB770 r0/a; extension downloads begin
+- 359 jobs finished since 06:25 UTC, all exit 0; one more ended without an exit code (loops 44627365.6, lost with its host voh3).
+  Counts (quark/glue/loops): pB754 94/91/99, pB770 0/32/122, cC560 0/0/78, cA825 102/153/25, cA800 102/80/0 (of 99, 122, 120, 200, 200).
+- pB754: 5 nodes lost on gpu04 resubmitted from the rescue DAG (44632532), all running.
+- r0/a pB770 = 5.18(4)(3) (t = 5-8, weighted; same recipe gives 5.13 for pB754); streams agree (5.198(48) vs 5.198(52) at t = 7).
+- Why pB770 quark has not started: contention, 4 matching slots at the time; its 23,000 MiB floor also excludes Quadro RTX 6000
+  (22,684 MiB, 14 slots visible).  Largest memory sampled in pB754 solves 21,204 MiB → 4 trial jobs with floor 22,600.
+- pacs_fetch.py would have picked mostly different trajectories for an extension (48 of 120 known ones kept for cC540): extension
+  mode added and tested.  cA800: 200 more configurations downloading (10 GB; quota 860 of 1,024 GB before).
