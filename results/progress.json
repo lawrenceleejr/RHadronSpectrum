@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24T17:02Z",
+ "as_of": "2026-12-24T21:00Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -24,8 +24,8 @@
   "pB770": {
    "planned": 122,
    "downloaded": 122,
-   "quark": 40,
-   "glue": 118,
+   "quark": 63,
+   "glue": 122,
    "loops": 122,
    "r0_over_a": {
     "value": 5.18,
@@ -37,7 +37,7 @@
   "cC560": {
    "planned": 120,
    "downloaded": 120,
-   "quark": 36,
+   "quark": 56,
    "glue": 42,
    "loops": 120,
    "r0_over_a": {
@@ -50,7 +50,7 @@
   "cC540": {
    "planned": 120,
    "downloaded": 120,
-   "quark": 34,
+   "quark": 54,
    "glue": 0,
    "loops": 120,
    "r0_over_a": {
@@ -84,7 +84,7 @@
    "downloaded": 400,
    "quark": 200,
    "glue": 200,
-   "loops": 200,
+   "loops": 400,
    "r0_over_a": {
     "value": 3.64,
     "stat": 0.03,
@@ -101,9 +101,9 @@
   "pB727": {
    "planned": null,
    "downloaded": 90,
-   "quark": 0,
-   "glue": 0,
-   "loops": 0,
+   "quark": 34,
+   "glue": 8,
+   "loops": 90,
    "r0_over_a": null,
    "S_error_blinded": null
   },
@@ -149,7 +149,7 @@
   "status": "2026-12-24 13:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV, 99 configurations); its window part fluctuates (24, 17, 28 MeV for 75, 91, 99), so the forecast is uncertain by about 5 MeV.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7595,
+  "recorded_since_2026-12-03": 7764,
   "unrecorded_before_estimate": [
    2000,
    2500
