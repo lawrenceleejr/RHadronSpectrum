@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-24T02:23Z",
+ "as_of": "2026-12-24T02:24Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 99,
    "downloaded": 99,
    "quark": 72,
-   "glue": 4,
+   "glue": 8,
    "loops": 99,
    "r0_over_a": {
     "value": 5.13,
@@ -103,7 +103,7 @@
   "status": "Amendment 1 (2026-12-22); to be redone with pB754: window errors do not fall like 1/sqrt(N), so 30 MeV may be optimistic"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7040,
+  "recorded_since_2026-12-03": 7041,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -1273,3 +1273,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   check-in (request relayed by the parent session).  GPU-hours recorded since 2026-12-03: 7,040 (incl. removed jobs), plus an
   estimated 2,000-2,500 before; ceiling 20,000.
 - First R-glueball job with the metadata fix finished with exit 0 (4 pB754 configurations).
+
+## 2026-12-24 02:25 UTC — check-in: new jobs work; cC540 submitted
+- All jobs finished in the last 8 h in the new DAGs exited 0: quark pB754 95, cA825 39, cA800 38; R-glueball pB754 2 (8/99
+  configurations).  pB770, cC560 not started yet.  R-glueball jobs so far finished only on 80 GB cards: 24 GB still unproven.
+- cC540: 120 configurations, streams agree (0.603825(12) vs 0.603819(24)), relaxation fit dchi2 = 0.8 -> no thermalisation cut.
+  Submitted glue 44628692, quark 44628693, loops 44628694 (code a242966, submit files identical to cC560 except the tag).
+- Quota 856 of 1,024 GB used; propagators are small (< 40 MB each).  Next downloads wait for the pB754 deletion.

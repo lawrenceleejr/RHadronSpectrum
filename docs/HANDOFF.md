@@ -41,6 +41,7 @@ Last update: 2026-12-24 01:10 UTC (next check-in ~02:30 UTC).  Branch `claude/os
 | pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, 44622074 | second central ensemble |
 | cC560 (120), cA825 (200), cA800 (200): glue | 44627354, 44627355, 44627357 | a² dependence |
 | the same three: quark | 44627358, 44627359, 44627364 | |
+| cC540 (120, no cut): glue; quark; loops run_20261224_cC540 | 44628692; 44628693; 44628694 | a² dependence, compare with dC54 |
 | the same three: loops run_20261224_c | 44627365 | r0/a (cC: --rmin 2.6 --rmax 10.6; cA: --rmin 1.5 --rmax 6) |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
@@ -56,9 +57,8 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 1. pB754 validation PASSED 2026-12-23 (40/40: a m_pi 0.18784(90) vs 0.18903(79), -1.0 sigma; worst window -1.5).  Public ensembles
    may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
 2. Downloads in batches ≤ 100 GB (guard: stop below 150 GB free; quota via zfs, NOT df; never run fetch_queue.sh as is).
-   Complete: pB770 122, cA825 200, cA800 200, cC560 120.  Running: cC540 120 (`pacs_fetch.py cC540 0.13540 0.13510 120
-   --coll cp205 --streams 2`, log /tmp/fetch_cC540.log).  Then: yaml exists → trend test, glue --batch 6, quark, loops (floor
-   15,500 MB).  After pB754 is measured and its configs deleted: pB727, pB700.
+   Complete: pB770 122, cA825 200, cA800 200, cC560 120, cC540 120 (all measured or submitted).  168 GB free on 2026-12-24.
+   After pB754 is measured and its configs deleted: pB727, pB700.
    qA60/qA62 configs, if ever needed again: copy back from OSDF.  Heartbeat shows qA60=0/600 qA62=0/512: expected.
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³
