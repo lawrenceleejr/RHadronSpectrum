@@ -1353,7 +1353,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Forecast redone with it: present samples 44, planned samples 27-38 MeV (target 35); without β = 1.83 59-79.
 - r0/a pB727 = 5.04(4)(4), 90 configurations (t = 5-8, rising from 5.00 to 5.11).
 - HUNG SOLVE (cA825 s1 c0089 s): hung on a second GPU type as well.  Its first start was evicted after 1 min and returned a partial
-  out/quda_tune/tunecache.tsv, which later starts loaded; no completed cA825 solve ever loaded a cache.  Fresh retry submitted (44647312).
+  out/quda_tune/tunecache.tsv, which later starts loaded; no completed cA825 solve ever loaded a cache.  Fresh retry 44647312 on the SAME node solves normally: cause confirmed.
   Fix: wrapper.sh keeps the cache outside out/ and clears it (also in the live quark DAG directories).
 - cC* and pB727 R-glueball jobs waited > 18 h for V100/A100/H100 cards while quark jobs took them: their priority is now 56.
 - Submitted: cA825 extension glue 44647415, loops 44647416.  Quota 874 of 1,024 GB, no download possible until pB770 or cC* is cleared.
