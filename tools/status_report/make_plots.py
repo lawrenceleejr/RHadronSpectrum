@@ -114,7 +114,7 @@ def spectrum():
     ax.set_xticklabels([r"$\tilde g g$ (R-glueball)"] + [c[2] for c in CHANNELS], rotation=35, ha="right")
     ax.tick_params(axis="x", length=0)
     ax.set_ylabel("Energy above the R-glueball [MeV]")
-    ax.set_yticks([-400, -200, 0, 200, 400, 600])
+    ax.set_yticks([t for t in range(-1000, 1001, 200) if min(ends) <= t <= max(ends)])
     ax.spines["left"].set_bounds(min(ends), max(ends))
     ax.spines["bottom"].set_visible(False)
     ax.text(-0.3, 720, "filled: no lattice-spacing dependence assumed", color=INK, fontsize=8)
