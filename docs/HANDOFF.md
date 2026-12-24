@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-24 06:45 UTC (next check-in ~08:35 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-24 06:30 UTC (next check-in ~08:35 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -50,7 +50,7 @@ Retired: dB410 HMC (superseded by pB754), dB700 HMC (184 post-cut cfgs).  Remove
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions (plan = precision_plan.md "Amendment 1")
--1. pB754 quark DAG 44617386 ends with 5 failed solve nodes (one broken node, gpu04 at PDX-Coeus, all 46 failures 05:00-07:00 UTC):
+-1. pB754 quark DAG 44617386 ends with 5 failed solve nodes (one broken node, gpu04 at PDX-Coeus, all 46 failures 04:08-05:01 UTC):
    when it has left the queue run `condor_submit_dag pB754_quark.dag` in pB754/quark_dag (picks up the rescue file).  The host is now
    excluded and retries avoid the last machine (manifest.AVOID; also patched into the live submit files and queued jobs).
    Then: M4 v2 on all 99, streams compared in the SAME windows (first look: s0 - s1 = -117 +- 50 stat, 1.6 sigma with window errors;

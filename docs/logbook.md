@@ -1281,7 +1281,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Submitted glue 44628692, quark 44628693, loops 44628694 (code a242966, submit files identical to cC560 except the tag).
 - Quota 856 of 1,024 GB used; propagators are small (< 40 MB each).  Next downloads wait for the pB754 deletion.
 
-## 2026-12-24 06:45 UTC — check-in: first central-ensemble error (39 MeV); one broken node; plan extended
+## 2026-12-24 06:30 UTC — check-in: first central-ensemble error (39 MeV); one broken node; plan extended
 - Exit codes since 02:20 UTC: 351 jobs exit 0; 46 exit 1, all quark pB754 on host gpu04 (PDX-Coeus): cudaErrorUnknown at device
   initialisation.  It failed jobs in 1-4 minutes and took the next ones; 5 nodes used all retries.  Not our code.  Fix:
   manifest.AVOID (host excluded by name; a retry never goes back to the last machine; max_retries 2), in the templates, in 25 live
