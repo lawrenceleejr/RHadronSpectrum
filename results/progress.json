@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-24T06:28Z",
+ "as_of": "2026-12-24T08:35Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 99,
    "downloaded": 99,
-   "quark": 85,
-   "glue": 87,
+   "quark": 94,
+   "glue": 91,
    "loops": 99,
    "r0_over_a": {
     "value": 5.13,
@@ -25,8 +25,8 @@
    "planned": 122,
    "downloaded": 122,
    "quark": 0,
-   "glue": 12,
-   "loops": 75,
+   "glue": 32,
+   "loops": 122,
    "r0_over_a": null,
    "S_error_blinded": null
   },
@@ -35,7 +35,7 @@
    "downloaded": 120,
    "quark": 0,
    "glue": 0,
-   "loops": 0,
+   "loops": 78,
    "r0_over_a": null,
    "S_error_blinded": null
   },
@@ -51,17 +51,17 @@
   "cA825": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 51,
-   "glue": 93,
-   "loops": 0,
+   "quark": 102,
+   "glue": 153,
+   "loops": 25,
    "r0_over_a": null,
    "S_error_blinded": null
   },
   "cA800": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 52,
-   "glue": 40,
+   "quark": 102,
+   "glue": 80,
    "loops": 0,
    "r0_over_a": null,
    "S_error_blinded": null
@@ -113,7 +113,7 @@
   "status": "Amendment 3 (2026-12-24): first pB754 error is 39 MeV, not 25; more configurations planned.  33 if all errors fall like 1/sqrt(N), 41 if window errors do not fall"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7136,
+  "recorded_since_2026-12-03": 7225,
   "unrecorded_before_estimate": [
    2000,
    2500

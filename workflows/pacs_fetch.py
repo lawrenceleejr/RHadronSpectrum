@@ -12,6 +12,7 @@
 Data: PACS-CS (Aoki et al., PRD 79, 034503 (2009)), via ILDG/JLDG, CC BY 4.0 (docs/references.md).
 """
 import argparse
+import glob
 import json
 import os
 import subprocess
@@ -90,12 +91,19 @@ def parse(lfn):
     return s, int(traj)
 
 
+def measured(tag, name, od):
+    """Quark, R-glueball and Wilson-loop outputs all exist: the configuration may have been deleted, do not fetch it again."""
+    return (os.path.exists(os.path.join(DATA, tag, "quark", "out", f"{name}_quark.h5"))
+            and os.path.exists(os.path.join(od, f"{name}_glue.h5"))
+            and bool(glob.glob(os.path.join(DATA, "wloop", "out_run_*", "**", f"{name}_wloop.h5"), recursive=True)))
+
+
 def one(tag, kud, ks, lfn):
     s, traj = parse(lfn)
     od = os.path.join(DATA, tag, f"s{s}", "out")
     os.makedirs(od, exist_ok=True)
     h5 = os.path.join(od, f"{tag}_s{s}_c{traj // 10:04d}.h5")
-    if os.path.exists(h5):
+    if os.path.exists(h5) or measured(tag, os.path.basename(h5)[:-3], od):
         return None
     if quota_free_gb() < MIN_FREE_GB:
         return f"STOP quota: < {MIN_FREE_GB} GB free, not fetching {lfn}"
@@ -132,6 +140,20 @@ def one(tag, kud, ks, lfn):
     return f"{lfn} s{s} traj {traj} plaq {c['plaq']:.6f} (s {c['plaq_s']:.6f} t {c['plaq_t']:.6f}) unit {c['max_unitarity_dev']:.1e} MDC-plaq OK"
 
 
+def cfg_name(tag, lfn):
+    s, traj = parse(lfn)
+    return f"{tag}_s{s}_c{traj // 10:04d}"
+
+
+def extend(L, known, n):
+    """known + (n - len(known)) entries spread evenly over the rest of L, in the order of L."""
+    k = set(known)
+    rest = [x for x in L if x not in k]
+    m = min(max(0, n - len(k)), len(rest))
+    new = {rest[int((i + 0.5) * len(rest) / m)] for i in range(m)}
+    return [x for x in L if x in k or x in new]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("tag")
@@ -139,6 +161,7 @@ def main():
     p.add_argument("ks", type=float)
     p.add_argument("n", type=int)
     p.add_argument("--streams", type=int, default=2)
+    p.add_argument("--dry", action="store_true", help="count only")
     p.add_argument("--coll", default="pacs", choices=sorted(SPECS))
     a = p.parse_args()
     global SPEC
@@ -146,8 +169,15 @@ def main():
     L = sorted(lfns(a.kud, a.ks), key=parse)
     step = max(1, len(L) // a.n)
     pick = L[::step][:a.n]
+    old = {os.path.basename(f)[:-len(x)] for x in ("_glue.h5", ".h5") for f in
+           glob.glob(os.path.join(DATA, a.tag, "s*", "out", f"{a.tag}_s?_c????{x}"))}
+    if old:  # extension: keep every known configuration, spread the new ones evenly over the remaining trajectories
+        pick = extend(L, [n for n in L if cfg_name(a.tag, n) in old], a.n)
+    print(f"{len(L)} public; {len(old)} known; {len(pick)} selected, {sum(cfg_name(a.tag, x) not in old for x in pick)} new")
+    if a.dry:
+        return
     log = open(os.path.join(DATA, a.tag, "fetch.log") if os.makedirs(os.path.join(DATA, a.tag), exist_ok=True) is None else "", "a")
-    log.write(f"# {len(L)} configurations in {mcu(a.kud, a.ks)}; fetching {len(pick)} (every {step})\n")
+    log.write(f"# {len(L)} configurations in {mcu(a.kud, a.ks)}; selected {len(pick)}, known {len(old)}\n")
     log.flush()
     with ThreadPoolExecutor(min(a.streams, 3)) as ex:
         for msg in ex.map(lambda l: one(a.tag, a.kud, a.ks, l), pick):
