@@ -10,8 +10,8 @@
   {"tag": "cA800", "label": "coarser spacing, 2nd", "planned": 200, "downloaded": 200, "quark": null, "glue": null}
  ],
  "sigma_S_MeV": [
-  {"label": "Our 700 MeV ensemble", "value": 48, "kind": "measured", "note": "273 configurations, before the thermalisation cut"},
-  {"label": "Our 570 MeV ensemble", "value": 40, "kind": "measured", "note": "154 configurations, before the thermalisation cut"},
+  {"label": "Our 700 MeV ensemble", "value": 45, "kind": "measured", "note": "1-, 25 stat + 37 window in quadrature; 121 configurations after the thermalisation cut (dB700_M4_blinded_v5_cut900)"},
+  {"label": "Our 570 MeV ensemble", "value": null, "kind": "measured", "note": "19 measured configurations after the thermalisation cut: no usable fit"},
   {"label": "Physical point, forecast", "value": 30, "kind": "forecast", "note": "Amendment 1; to be redone"}
  ],
  "sigma_target_MeV": 35

@@ -74,6 +74,9 @@ def precision(p):
     for i, r in enumerate(rows):
         fc = r["kind"] == "forecast"
         ax.text(-1.5, -i, r["label"], ha="right", va="center", color=INK)
+        if r["value"] is None:
+            ax.text(1, -i, "no usable fit yet", va="center", color=MUTED, fontsize=8)
+            continue
         ax.plot(r["value"], -i, "o", ms=5.5, mfc="white" if fc else INK, mec=INK, mew=0.9)
         ax.text(r["value"] + 1.6, -i, str(r["value"]), va="center", color=INK)
     ax.plot([target] * 2, [-len(rows) + 0.5, 0.55], color=RED, lw=0.8, zorder=0)
