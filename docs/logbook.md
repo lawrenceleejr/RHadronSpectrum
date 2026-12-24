@@ -1330,3 +1330,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754 gauge configurations (99, 74.3 GiB, own JLDG downloads) deleted after: all outputs readable, mirror sizes equal, no job using them.
 - Downloads started: cA825 to 400, then 90 pB727 (every 4th trajectory).  Quota 796 of 1,024 GB.
 - Trial of the 22,600 MiB floor: 2 jobs exit 0, but on RTX A5000 / V100-32GB; no Quadro RTX 6000 yet.
+
+## 2026-12-24 17:10 UTC — check-in: no failures; pB727 and cA800 extension submitted
+- 363 jobs since 13:00 UTC, all exit 0.  quark/glue/loops: pB770 40/118/122, cC560 36/42/120, cC540 34/0/120, cA825 199/200/200,
+  cA800 200/200/200.  GPU-hours recorded since 2026-12-03: 7,593.
+- Downloads complete: cA825 400, pB727 90 (all in stream s1, trajectories 1310-4870).  Drift tests: cA825 dchi2 = 5.5, streams 0.548154(29) vs
+  0.548107(53); pB727 dchi2 = 5.4; both < 9 → no cut.
+- One solve (cA825 s1 c0089 s, V100 at Notre Dame) hung for 6 h with 0 % GPU use after link smearing.  Vacated (my own job); quark
+  jobs now carry allowed_execute_duration = 4 h (templates and the submit files of the live DAGs).
+- Submitted (code of the preceding commit): pB727 glue 44644084, quark 44644085, loops 44644088; cA800 extension glue 44644086, quark
+  44644087, loops 44644089 (lower priority).  Quark DAGs of pB770, cC560, cC540: job cap raised from 20 to 40 (they were at the cap).
+- Quota 874 of 1,024 GB: exactly at the 150 GB guard, no further download until an ensemble is cleared.

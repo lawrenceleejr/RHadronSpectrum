@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24T17:00Z",
+ "as_of": "2026-12-24T17:02Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -149,7 +149,7 @@
   "status": "2026-12-24 13:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV, 99 configurations); its window part fluctuates (24, 17, 28 MeV for 75, 91, 99), so the forecast is uncertain by about 5 MeV.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7593,
+  "recorded_since_2026-12-03": 7595,
   "unrecorded_before_estimate": [
    2000,
    2500
