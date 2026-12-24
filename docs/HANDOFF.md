@@ -65,6 +65,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    + quark + Wilson loops (r0/a).
 4. Combined fit code DONE (rhadron/analysis/combined.py, synthetic tests).  It cannot run on blinded data: the offsets
    differ per ensemble.  Its inputs need r0/a per ensemble.
+Every check-in: `~/rhadron_venv/bin/python workflows/progress.py` → results/progress.json, push (read by the 12-hourly user report).
 Tools: `~/rhadron_venv/bin/python workflows/manifest.py …`; analysis in `apptainer exec -B /scratch
 …/rhadron-gen-v2.sif python3 -m rhadron.analysis.…`; plots in rhadron-v2.sif.
 

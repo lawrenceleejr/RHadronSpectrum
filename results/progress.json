@@ -1,0 +1,114 @@
+{
+ "as_of": "2026-12-24T02:23Z",
+ "note": "counts from output files; errors only, blinded central values are never written",
+ "ensembles": {
+  "pB754": {
+   "planned": 99,
+   "downloaded": 99,
+   "quark": 72,
+   "glue": 4,
+   "loops": 99,
+   "r0_over_a": {
+    "value": 5.13,
+    "stat": 0.04,
+    "syst": 0.02
+   },
+   "S_error_blinded": null
+  },
+  "pB770": {
+   "planned": 122,
+   "downloaded": 122,
+   "quark": 0,
+   "glue": 0,
+   "loops": 65,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "cC560": {
+   "planned": 120,
+   "downloaded": 120,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "cC540": {
+   "planned": 120,
+   "downloaded": 120,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "cA825": {
+   "planned": 200,
+   "downloaded": 200,
+   "quark": 10,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "cA800": {
+   "planned": 200,
+   "downloaded": 200,
+   "quark": 10,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "pB727": {
+   "planned": null,
+   "downloaded": 0,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "pB700": {
+   "planned": null,
+   "downloaded": 0,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "pB754s": {
+   "planned": null,
+   "downloaded": 0,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  },
+  "pB781": {
+   "planned": null,
+   "downloaded": 0,
+   "quark": 0,
+   "glue": 0,
+   "loops": 0,
+   "r0_over_a": null,
+   "S_error_blinded": null
+  }
+ },
+ "forecast": {
+  "total_error_on_S_MeV": 30,
+  "target_MeV": 35,
+  "status": "Amendment 1 (2026-12-22); to be redone with pB754: window errors do not fall like 1/sqrt(N), so 30 MeV may be optimistic"
+ },
+ "gpu_hours": {
+  "recorded_since_2026-12-03": 7040,
+  "unrecorded_before_estimate": [
+   2000,
+   2500
+  ],
+  "ceiling": 20000,
+  "comment": "finished and removed jobs, not the running ones; Dec 22 may be partly counted twice"
+ }
+}

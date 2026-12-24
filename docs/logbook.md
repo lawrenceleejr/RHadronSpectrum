@@ -1267,3 +1267,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   will be reported for both.
 - Submitted: cC560, cA825, cA800 glue 44627354 / 355 / 357, quark 44627358 / 359 / 364, loops 44627365.
 - Quota 803 GB / 1 TB.  Download started: cC540 120 (≈ 57 GB; 150 GB guard).
+
+## 2026-12-24 02:25 UTC — results/progress.json for the 12-hourly user report
+- workflows/progress.py writes counts (from output files), r0/a, blinded ERRORS only, forecast and GPU-hours; run and pushed at every
+  check-in (request relayed by the parent session).  GPU-hours recorded since 2026-12-03: 7,040 (incl. removed jobs), plus an
+  estimated 2,000-2,500 before; ceiling 20,000.
+- First R-glueball job with the metadata fix finished with exit 0 (4 pB754 configurations).
