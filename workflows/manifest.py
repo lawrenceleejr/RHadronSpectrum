@@ -282,11 +282,13 @@ def quark_dag(a):
             lines.append(f"PRIORITY s_{name}_{r} {max(0, 50 - n // 4)}")  # finish configs in order
         lines.append(f"PARENT {' '.join(f's_{name}_{r}' for r in roles)} CHILD {cnode}")
         n += 1
+    # 4 h limit: a hung QUDA solve (2026-12-24: 6 h, idle GPU) is held with code 47 and released by periodic_release
     common = f"""universe = vanilla
 executable = {dagdir}/wrapper.sh
 arguments = $(ARGS)
 initialdir = {qdir}
 should_transfer_files = YES
+allowed_execute_duration = 14400
 transfer_input_files = $(INPUTS)
 transfer_output_files = out
 when_to_transfer_output = ON_EXIT_OR_EVICT
