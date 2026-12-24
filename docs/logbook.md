@@ -1301,3 +1301,21 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   (22,684 MiB, 14 slots visible).  Largest memory sampled in pB754 solves 21,204 MiB → 4 trial jobs with floor 22,600.
 - pacs_fetch.py would have picked mostly different trajectories for an extension (48 of 120 known ones kept for cC540): extension
   mode added and tested.  cA800: 200 more configurations downloading (10 GB; quota 860 of 1,024 GB before).
+
+## 2026-12-24 11:10 UTC — check-in: no failures; r0/a on all a² ensembles; streams agree; forecast revised
+- 402 jobs since 08:35 UTC, all exit 0.  quark/glue/loops: pB754 99/91/99, pB770 0/80/122, cC560 0/0/120, cC540 0/0/120, cA825
+  156/200/200, cA800 156/140/200.
+- CORRECTION: "ncfg" in the M4 files counts quark configurations.  The splitting used 75 (not 85) in pB754 v1, 91 in v2.  progress.py fixed.
+- r0/a (bin 5, plateau at the same physical t as pB): cA825 3.74(3)(1), cA800 3.64(3)(2), cC560 7.14(9)(2), cC540 6.97(7)(5) →
+  a = 0.134, 0.137, 0.070, 0.072 fm.  β = 1.83 is coarser than the published 0.12 fm (their scale at the physical point, ours at these
+  masses with r0 = 0.5 fm).
+- cA800, 400 configurations: streams 0.547089(32) vs 0.547151(49), relaxation dchi2 = 2.2 < 9 → no cut.
+- Blinded errors (stat ⊕ window, MeV): pB754 26 ⊕ 17 = 31 (91 cfgs), cA825 16 ⊕ 39 = 42 (157; 0⁻ window spread), cA800 19 ⊕ 16 = 24 (118).
+- pB754 streams (61 vs 30 cfgs) in EQUAL windows: s0 - s1 between -33(48) and +77(75) (0⁻), -14(54) and +116(79) (1⁻) over 8 window
+  pairs; most ≤ 1 sigma, largest 1.5.  R-glueball alone +13(13) / +18(21).  The earlier -117 ± 50 came from different automatic windows.
+- FORECAST with the measured r0/a and errors (31 MeV assumed for the ensembles not yet measured): present samples 33 MeV; Amendment 3
+  samples 20 (all errors fall) to 25 (window part fixed).  CAUTION: this leans on β = 1.83.  Without it: present 76, planned 51-60.
+  The a² term is assumed linear up to a = 0.135 fm; higher orders there cannot be separated with three spacings.  The fit without
+  β = 1.83 was not in the registered set; added as a reported cross-check (precision_plan Amendment 3, combined.py; still blinded).
+- R-glueball job time per 32³ configuration: H100 7-13 min, A100 8, V100 17, L40 43, RTX A5000 123 (weak double precision; 24 GB is
+  enough memory).  Waiting pB770/cC jobs restricted to V100/A100/H100.  The quark solves and contractions vary much less (≤ 4x).

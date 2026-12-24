@@ -180,3 +180,7 @@ New forecast: σ(S) ≈ 33 MeV if all errors fall as 1/sqrt(N), ≈ 41 MeV if th
 35 MeV; fit rules, cuts, channels and the stopping rule are unchanged.  Redo the forecast when pB754 has 99 and 200 configurations.
 Order: finish the present samples and clear them from disk first (150 GB guard); then pB727, pB700, then the extensions (new
 trajectories between the present ones), starting with those that reduce σ(S) most per GPU-h: cA800/cA825, pB770, pB754.
+Addition (2026-12-24 11:15 UTC, still blinded): measured spacings are 0.135 (β = 1.83), 0.097 and 0.071 fm.  The forecast is 20-25 MeV with the
+planned samples but 51-60 MeV without β = 1.83, so the result leans on an a² law that holds up to 0.135 fm.  The combined fit therefore
+also REPORTS the result without β = 1.83 (combined.full → "without_coarse").  It never enters the average or the error; a shift
+above 2σ of the difference is quoted as evidence for higher-order cutoff effects, next to the main result.

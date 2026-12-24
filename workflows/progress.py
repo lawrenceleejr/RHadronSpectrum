@@ -17,9 +17,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 99, "pB770": 122, "cC560": 120, "cC540": 120, "cA825": 200, "cA800": 200, "pB727": None, "pB700": None,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [33, 41], "with_present_samples_MeV": 51, "target_MeV": 35,
-            "status": "Amendment 3 (2026-12-24): first pB754 error is 39 MeV, not 25; more configurations planned.  33 if all errors "
-            "fall like 1/sqrt(N), 41 if window errors do not fall"}
+FORECAST = {"total_error_on_S_MeV": [20, 25], "with_present_samples_MeV": 33, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [51, 60],
+            "status": "2026-12-24 11:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
+            "not fall.  Unmeasured ensembles are assumed to have the pB754 error (31 MeV).  Relies on the a = 0.135 fm ensembles "
+            "following a linear a^2 law; without them 51-60 MeV"}
 
 
 def n(pattern, rx):
@@ -57,7 +59,7 @@ def main():
             if d["blinded"] and all(x.get("ok") for x in ch):
                 w = max(ch, key=lambda x: math.hypot(x["dE_stat"], x["dE_syst"]))
                 k = 197.327 / 0.5 * r0[t]["r0_a"]
-                e["S_error_blinded"] = {"ncfg": d["ncfg"], "stat_MeV": round(w["dE_stat"] * k), "window_MeV": round(w["dE_syst"] * k),
+                e["S_error_blinded"] = {"ncfg": d["channels"]["HYP2/gluelump/T1g-"]["n"], "stat_MeV": round(w["dE_stat"] * k), "window_MeV": round(w["dE_syst"] * k),
                                         "total_MeV": round(math.hypot(w["dE_stat"], w["dE_syst"]) * k), "source": os.path.basename(fs[-1])}
         ens[t] = e
     g = gpu_hours()

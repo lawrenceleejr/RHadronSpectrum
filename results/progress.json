@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-24T08:35Z",
+ "as_of": "2026-12-24T11:06Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 99,
    "downloaded": 99,
-   "quark": 94,
+   "quark": 99,
    "glue": 91,
    "loops": 99,
    "r0_over_a": {
@@ -14,20 +14,24 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 85,
-    "stat_MeV": 31,
-    "window_MeV": 24,
-    "total_MeV": 39,
-    "source": "pB754_M4_blinded_v1.json"
+    "ncfg": 91,
+    "stat_MeV": 26,
+    "window_MeV": 17,
+    "total_MeV": 31,
+    "source": "pB754_M4_blinded_v2.json"
    }
   },
   "pB770": {
    "planned": 122,
    "downloaded": 122,
    "quark": 0,
-   "glue": 32,
+   "glue": 80,
    "loops": 122,
-   "r0_over_a": null,
+   "r0_over_a": {
+    "value": 5.18,
+    "stat": 0.04,
+    "syst": 0.03
+   },
    "S_error_blinded": null
   },
   "cC560": {
@@ -35,8 +39,12 @@
    "downloaded": 120,
    "quark": 0,
    "glue": 0,
-   "loops": 78,
-   "r0_over_a": null,
+   "loops": 120,
+   "r0_over_a": {
+    "value": 7.14,
+    "stat": 0.09,
+    "syst": 0.02
+   },
    "S_error_blinded": null
   },
   "cC540": {
@@ -44,27 +52,51 @@
    "downloaded": 120,
    "quark": 0,
    "glue": 0,
-   "loops": 0,
-   "r0_over_a": null,
+   "loops": 120,
+   "r0_over_a": {
+    "value": 6.97,
+    "stat": 0.07,
+    "syst": 0.05
+   },
    "S_error_blinded": null
   },
   "cA825": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 102,
-   "glue": 153,
-   "loops": 25,
-   "r0_over_a": null,
-   "S_error_blinded": null
+   "quark": 157,
+   "glue": 200,
+   "loops": 200,
+   "r0_over_a": {
+    "value": 3.74,
+    "stat": 0.03,
+    "syst": 0.01
+   },
+   "S_error_blinded": {
+    "ncfg": 157,
+    "stat_MeV": 16,
+    "window_MeV": 39,
+    "total_MeV": 42,
+    "source": "cA825_M4_blinded_v1.json"
+   }
   },
   "cA800": {
    "planned": 200,
-   "downloaded": 200,
-   "quark": 102,
-   "glue": 80,
-   "loops": 0,
-   "r0_over_a": null,
-   "S_error_blinded": null
+   "downloaded": 400,
+   "quark": 159,
+   "glue": 140,
+   "loops": 200,
+   "r0_over_a": {
+    "value": 3.64,
+    "stat": 0.03,
+    "syst": 0.02
+   },
+   "S_error_blinded": {
+    "ncfg": 118,
+    "stat_MeV": 19,
+    "window_MeV": 16,
+    "total_MeV": 24,
+    "source": "cA800_M4_blinded_v1.json"
+   }
   },
   "pB727": {
    "planned": null,
@@ -105,15 +137,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   33,
-   41
+   20,
+   25
   ],
-  "with_present_samples_MeV": 51,
+  "with_present_samples_MeV": 33,
   "target_MeV": 35,
-  "status": "Amendment 3 (2026-12-24): first pB754 error is 39 MeV, not 25; more configurations planned.  33 if all errors fall like 1/sqrt(N), 41 if window errors do not fall"
+  "without_the_coarse_ensembles_MeV": [
+   51,
+   60
+  ],
+  "status": "2026-12-24 11:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (31 MeV).  Relies on the a = 0.135 fm ensembles following a linear a^2 law; without them 51-60 MeV"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7225,
+  "recorded_since_2026-12-03": 7324,
   "unrecorded_before_estimate": [
    2000,
    2500

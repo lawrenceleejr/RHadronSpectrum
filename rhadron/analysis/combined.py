@@ -18,6 +18,7 @@ import numpy as np
 
 HBARC = 197.327
 M_PI_PHYS = 135.0
+R0A_COARSE = 4.5  # below: a > 0.11 fm (beta = 1.83)
 
 
 def _forms(npi):
@@ -88,11 +89,19 @@ def fit(points, r0_fm=0.5, nmc=2000, seed=1, min_mpiL=4.0):
 
 
 def full(points, **kw):
-    """Central result plus the scale (r0 = 0.47 fm) and finite-volume (all ensembles) variants."""
+    """Central result plus the scale (r0 = 0.47 fm) and finite-volume (all ensembles) variants, and the cross-check without the coarsest spacing."""
     c = fit(points, **kw)
     s = fit(points, **{**kw, "r0_fm": 0.47})
     v = fit(points, **{**kw, "min_mpiL": 0.0}) if c["excluded_mpiL"] else c
     c["err_scale_MeV"], c["err_fv_MeV"] = abs(s["D_MeV"] - c["D_MeV"]), abs(v["D_MeV"] - c["D_MeV"])
+    fine = [p for p in points if p["r0a"] >= R0A_COARSE]
+    if len(fine) < len(points):  # reported next to the result, never part of the average or of the error
+        try:
+            n = fit(fine, **kw)
+            c["without_coarse"] = dict(D_MeV=n["D_MeV"], err_MeV=n["err_MeV"], shift_MeV=n["D_MeV"] - c["D_MeV"],
+                                       ensembles=n["ensembles"])
+        except ValueError as e:
+            c["without_coarse"] = dict(failed=str(e))
     c["err_total_MeV"] = float(np.sqrt(c["err_MeV"] ** 2 + c["err_scale_MeV"] ** 2 + c["err_fv_MeV"] ** 2))
     return c
 

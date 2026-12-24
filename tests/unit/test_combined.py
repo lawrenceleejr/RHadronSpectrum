@@ -54,3 +54,11 @@ def test_refuses_blinded(tmp_path):
     f.write_text(json.dumps({"blinded": True, "channels": {}}))
     with pytest.raises(RuntimeError):
         load_points([dict(tag="x", m4=str(f))], "rmeson_x/l1/ud/1m")
+
+
+def test_without_coarse_is_reported_but_not_used():
+    c = full(make(60.0, 0.08, 0.5), nmc=300)
+    n = c["without_coarse"]
+    assert len(c["ensembles"]) == 8 and n["ensembles"] == [e[0] for e in ENS if e[0][:2] != "cA"]
+    assert n["err_MeV"] > c["err_MeV"]
+    assert c["err_total_MeV"] == pytest.approx(np.sqrt(c["err_MeV"] ** 2 + c["err_scale_MeV"] ** 2 + c["err_fv_MeV"] ** 2))
