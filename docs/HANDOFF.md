@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-24 11:10 UTC (next check-in ~13:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-24 13:10 UTC (next check-in ~17:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -37,10 +37,9 @@ Last update: 2026-12-24 11:10 UTC (next check-in ~13:00 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB754 glue, last 2 jobs (quark, loops done, r0/a 5.13) | 44627352 | first central ensemble: blinded M4, new forecast; then delete the pB754 configs (own downloads) |
 | pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, (loops done, r0/a 5.18) | second central ensemble |
 | cC560 (120), cA800 (200): glue (cA825 done) | 44627354, 44627357 | a² dependence |
-| the same three: quark | 44627358, 44627359, 44627364 | |
+| cC560 quark; cA825 quark (last job; cA800 done) | 44627358; 44627359 | |
 | cC540 (120, no cut): glue; quark | 44628692; 44628693 | a² dependence, compare with dC54 |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
@@ -50,16 +49,18 @@ Retired: dB410 HMC (superseded by pB754), dB700 HMC (184 post-cut cfgs).  Remove
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
 
 ## Next actions (plan = precision_plan.md "Amendment 1")
--1. pB754: quark 99, loops 99, R-glueball 91; the last 8 are in 44627352 (glue_s0_13, glue_s1_5; slow A5000 cards, due ~11:30 UTC).
-   Then: /tmp/chk754.py-style check (every config has readable quark, glue, wloop files), M4 v3, delete the pB754 configs
-   (74 GiB, own downloads, `lfn` attribute present), fetch pB727 and pB700 (200 each), then extensions (Amendment 3).
+-1. pB754 DONE at 99/99 (M4 v3: 24 + 28 = 37 MeV blinded).  Its 99 configurations were deleted 13:05 UTC (list with LFNs:
+   ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
+   DOWNLOADING: workflows/fetch_batch3.sh (log /tmp/fetch_batch3.log): cA825 to 400, then 90 pB727 (every 4th; the 150 GB guard does
+   not allow 200 now).  Next: trend test on both; pB727 glue --batch 4 / quark / loops at once (floors below); when pB770 or cC* are
+   measured and cleared: pB727 to 200, pB700, then the other extensions.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  Do NOT regenerate a DAG directory while its DAG is in the queue: the
    cA800 extension (400 on disk, no cut, dchi2 2.2) is submitted after 44627357 / 44627364 finish; likewise cA825 (still to fetch).
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
-   TRIAL: pB770 solves 44622075, 076, 079, 080 accept >= 22,600 MiB (Quadro RTX 6000; peak seen 21,204); not started yet.
+   TRIAL (floor 22,600 MiB for 32^3 solves): 44622076 and 44622080 exit 0 but on 24/32 GB cards; RTX 6000 (22,684) still unproven.
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
    (precision_plan Amendment 2, workflows/therm_cut.py): dB700, dB570 traj > 900 (--min-cfg=41 in m4/r0); dC54, dC56 not
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).

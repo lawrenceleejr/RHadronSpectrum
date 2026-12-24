@@ -17,11 +17,12 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 99, "pB770": 122, "cC560": 120, "cC540": 120, "cA825": 200, "cA800": 200, "pB727": None, "pB700": None,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [20, 25], "with_present_samples_MeV": 33, "target_MeV": 35,
-            "without_the_coarse_ensembles_MeV": [51, 60],
-            "status": "2026-12-24 11:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
-            "not fall.  Unmeasured ensembles are assumed to have the pB754 error (31 MeV).  Relies on the a = 0.135 fm ensembles "
-            "following a linear a^2 law; without them 51-60 MeV"}
+FORECAST = {"total_error_on_S_MeV": [25, 32], "with_present_samples_MeV": 37, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [60, 79],
+            "status": "2026-12-24 13:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
+            "not fall.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV, 99 configurations); its window part "
+            "fluctuates (24, 17, 28 MeV for 75, 91, 99), so the forecast is uncertain by about 5 MeV.  Relies on the a = 0.135 fm "
+            "ensembles following a linear a^2 law"}
 
 
 def n(pattern, rx):

@@ -1,10 +1,10 @@
 {
- "as_of": "2026-12-24T13:01Z",
+ "as_of": "2026-12-24T13:03Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 99,
-   "downloaded": 99,
+   "downloaded": 0,
    "quark": 99,
    "glue": 99,
    "loops": 99,
@@ -62,7 +62,7 @@
   },
   "cA825": {
    "planned": 200,
-   "downloaded": 200,
+   "downloaded": 212,
    "quark": 199,
    "glue": 200,
    "loops": 200,
@@ -137,19 +137,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   20,
-   25
+   25,
+   32
   ],
-  "with_present_samples_MeV": 33,
+  "with_present_samples_MeV": 37,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   51,
-   60
+   60,
+   79
   ],
-  "status": "2026-12-24 11:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (31 MeV).  Relies on the a = 0.135 fm ensembles following a linear a^2 law; without them 51-60 MeV"
+  "status": "2026-12-24 13:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV, 99 configurations); its window part fluctuates (24, 17, 28 MeV for 75, 91, 99), so the forecast is uncertain by about 5 MeV.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7387,
+  "recorded_since_2026-12-03": 7388,
   "unrecorded_before_estimate": [
    2000,
    2500

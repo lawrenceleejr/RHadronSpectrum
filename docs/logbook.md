@@ -1319,3 +1319,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   β = 1.83 was not in the registered set; added as a reported cross-check (precision_plan Amendment 3, combined.py; still blinded).
 - R-glueball job time per 32³ configuration: H100 7-13 min, A100 8, V100 17, L40 43, RTX A5000 123 (weak double precision; 24 GB is
   enough memory).  Waiting pB770/cC jobs restricted to V100/A100/H100.  The quark solves and contractions vary much less (≤ 4x).
+
+## 2026-12-24 13:10 UTC — check-in: pB754 complete and cleared; quark jobs on pB770/cC running
+- 257 jobs since 11:00 UTC, all exit 0.  quark/glue/loops: pB754 99/99/99, pB770 0/106/122, cC560 0/6/120, cC540 0/0/120, cA825
+  199/200/200, cA800 200/180/200.  pB770, cC560 and cC540 quark jobs run now (33 GPUs) since the cA jobs are finished.
+- pB754 blinded M4 with all 99: 1⁻ 24 ⊕ 28 = 37 MeV, 0⁻ 21 ⊕ 11.  The stat part falls with N (31, 26, 24 for 75, 91, 99); the window
+  part fluctuates (24, 17, 28).  cA825 (199) 15 ⊕ 25 = 29, cA800 (180) 18 ⊕ 17 = 25 MeV.
+- Forecast redone (37 MeV for unmeasured ensembles): present samples 37, planned samples 25-32 MeV; without β = 1.83: 60-79 MeV.  The
+  previous 20-25 was too optimistic because it took the 17 MeV window error at face value.
+- pB754 gauge configurations (99, 74.3 GiB, own JLDG downloads) deleted after: all outputs readable, mirror sizes equal, no job using them.
+- Downloads started: cA825 to 400, then 90 pB727 (every 4th trajectory).  Quota 796 of 1,024 GB.
+- Trial of the 22,600 MiB floor: 2 jobs exit 0, but on RTX A5000 / V100-32GB; no Quadro RTX 6000 yet.
