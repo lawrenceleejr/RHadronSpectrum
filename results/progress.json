@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-24T11:06Z",
+ "as_of": "2026-12-24T13:01Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 99,
    "downloaded": 99,
    "quark": 99,
-   "glue": 91,
+   "glue": 99,
    "loops": 99,
    "r0_over_a": {
     "value": 5.13,
@@ -14,18 +14,18 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 91,
-    "stat_MeV": 26,
-    "window_MeV": 17,
-    "total_MeV": 31,
-    "source": "pB754_M4_blinded_v2.json"
+    "ncfg": 99,
+    "stat_MeV": 24,
+    "window_MeV": 28,
+    "total_MeV": 37,
+    "source": "pB754_M4_blinded_v3.json"
    }
   },
   "pB770": {
    "planned": 122,
    "downloaded": 122,
    "quark": 0,
-   "glue": 80,
+   "glue": 106,
    "loops": 122,
    "r0_over_a": {
     "value": 5.18,
@@ -38,7 +38,7 @@
    "planned": 120,
    "downloaded": 120,
    "quark": 0,
-   "glue": 0,
+   "glue": 6,
    "loops": 120,
    "r0_over_a": {
     "value": 7.14,
@@ -63,7 +63,7 @@
   "cA825": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 157,
+   "quark": 199,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -72,18 +72,18 @@
     "syst": 0.01
    },
    "S_error_blinded": {
-    "ncfg": 157,
-    "stat_MeV": 16,
-    "window_MeV": 39,
-    "total_MeV": 42,
-    "source": "cA825_M4_blinded_v1.json"
+    "ncfg": 199,
+    "stat_MeV": 15,
+    "window_MeV": 25,
+    "total_MeV": 29,
+    "source": "cA825_M4_blinded_v2.json"
    }
   },
   "cA800": {
    "planned": 200,
    "downloaded": 400,
-   "quark": 159,
-   "glue": 140,
+   "quark": 200,
+   "glue": 180,
    "loops": 200,
    "r0_over_a": {
     "value": 3.64,
@@ -91,11 +91,11 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 118,
-    "stat_MeV": 19,
-    "window_MeV": 16,
-    "total_MeV": 24,
-    "source": "cA800_M4_blinded_v1.json"
+    "ncfg": 180,
+    "stat_MeV": 18,
+    "window_MeV": 17,
+    "total_MeV": 25,
+    "source": "cA800_M4_blinded_v2.json"
    }
   },
   "pB727": {
@@ -149,7 +149,7 @@
   "status": "2026-12-24 11:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Unmeasured ensembles are assumed to have the pB754 error (31 MeV).  Relies on the a = 0.135 fm ensembles following a linear a^2 law; without them 51-60 MeV"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7324,
+  "recorded_since_2026-12-03": 7387,
   "unrecorded_before_estimate": [
    2000,
    2500
