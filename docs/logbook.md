@@ -1253,3 +1253,17 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - All Wilson loops of dC54, dC56 done (pre-cut configurations only so far).  dB700 HMC finished and removed (184 post-cut cfgs).
   dC54/dC56: still no cut possible (streams did not advance).
 - Quota 730 GB / 1 TB.  Download batch 2 started: cA825 200, cA800 200, cC560 120 (≈ 80 GB).
+
+## 2026-12-24 01:10 UTC — check-in: R-glueball jobs of the public ensembles all failed (my bug), fixed; three more ensembles in production
+- ERROR: all 42 pB754 glue jobs exited 1 with KeyError 'sweeps': downloaded configurations have no sweep count, and the field was
+  read only after the measurement, so each run lost one computed configuration.  I had not run the code end to end on a downloaded file before submitting.
+  Fixed (falls back to the trajectory number) and tested end to end on a cA825 configuration.  Rebuilt: pB754 44627352, pB770
+  44627353.  The failed runs were on A40/H100 cards, so the 24 GB memory change is still unproven.
+- pB754: quark 66/99, 82/82 exits 0.  a m_pi with 67 configurations 0.18926(76) [10,30], 0.18864(79) [16,30] vs 0.18903(79): the low
+  values at 40 configurations were a fluctuation.
+- Downloads complete, all MDC plaquettes OK: cA825 200, cA800 200, cC560 120.  Trend tests: cC560 clean (Δchi² 1.2); cA825, cA800 series
+  1 have slopes -2.9 / -4.3 sigma, but no relaxation is resolved (tau at the 2000-trajectory bound, Δchi² 4.3 / 5.3 for 2 parameters).
+  Criterion fixed before any mass is measured: a downloaded ensemble gets a cut only if Δchi² >= 9.  No cut; an early/late comparison
+  will be reported for both.
+- Submitted: cC560, cA825, cA800 glue 44627354 / 355 / 357, quark 44627358 / 359 / 364, loops 44627365.
+- Quota 803 GB / 1 TB.  Download started: cC540 120 (≈ 57 GB; 150 GB guard).

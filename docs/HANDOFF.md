@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-23 21:05 UTC (next check-in ~01:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-24 01:10 UTC (next check-in ~02:30 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -37,8 +37,11 @@ Last update: 2026-12-23 21:05 UTC (next check-in ~01:15 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB754/quark_dag (59 cfgs), pB754/glue_dag (99), wloop run_20261223_pB754 (99) | 44617386, 44617387, 44617388 | first central ensemble: blinded M4, r0/a, new forecast; then delete the pB754 configs (own downloads) to make room |
-| pB770/quark_dag (122), pB770/glue_dag (122), wloop run_20261223_pB770 (prio 50) | 44622072, 44622073, 44622074 | second central ensemble (m_π ≈ 296 MeV) |
+| pB754 quark, glue (99; loops done, r0/a 5.13) | 44617386, 44627352 | first central ensemble: blinded M4, new forecast; then delete the pB754 configs (own downloads) |
+| pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, 44622074 | second central ensemble |
+| cC560 (120), cA825 (200), cA800 (200): glue | 44627354, 44627355, 44627357 | a² dependence |
+| the same three: quark | 44627358, 44627359, 44627364 | |
+| the same three: loops run_20261224_c | 44627365 | r0/a (cC: --rmin 2.6 --rmax 10.6; cA: --rmin 1.5 --rmax 6) |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
@@ -53,9 +56,9 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 1. pB754 validation PASSED 2026-12-23 (40/40: a m_pi 0.18784(90) vs 0.18903(79), -1.0 sigma; worst window -1.5).  Public ensembles
    may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
 2. Downloads in batches ≤ 100 GB (guard: stop below 150 GB free; quota via zfs, NOT df; never run fetch_queue.sh as is).
-   Batch 1 (pB770, 122) complete.  Batch 2 running: `nohup workflows/fetch_batch2.sh` (cA825 200, cA800 200, cC560 120; log
-   /tmp/fetch_batch2.log; restartable) → plaquette trend test, then manifest.py quark/glue + wloop_submit.py per tag (add a "cA"/"cC"
-   entry to SET in wloop_submit.py).  Then: delete pB754 configs once fully measured; cC540, pB727, pB700.
+   Complete: pB770 122, cA825 200, cA800 200, cC560 120.  Running: cC540 120 (`pacs_fetch.py cC540 0.13540 0.13510 120
+   --coll cp205 --streams 2`, log /tmp/fetch_cC540.log).  Then: yaml exists → trend test, glue --batch 6, quark, loops (floor
+   15,500 MB).  After pB754 is measured and its configs deleted: pB727, pB700.
    qA60/qA62 configs, if ever needed again: copy back from OSDF.  Heartbeat shows qA60=0/600 qA62=0/512: expected.
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³

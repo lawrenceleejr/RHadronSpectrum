@@ -164,4 +164,6 @@ t > 300, all streams; the cut is the smallest multiple of 100 with mean bias ≤
 Result: dB700 900, dB570 900.  dC54, dC56: determined by the same rule when their streams are long enough.  Once set for an
 ensemble the cut is not changed.  Applies to all quantities (masses, m_pi, r0/a).  Bin size: r0/a uses bin 8 (Wilson loops
 correlated over ≈ 3.5 configurations); splittings keep bin 2 (bin 8 gives the same error on dB700).
-The downloaded ensembles are thermalised by their authors; the same plaquette test is run on them before use.
+The downloaded ensembles are thermalised by their authors; the same plaquette fit is run on them before use and a cut is applied
+only if it resolves a relaxation (Δchi² >= 9 for its 2 parameters; fixed 2026-12-24 before any of their masses except m_pi of
+pB754 was measured).
