@@ -27,6 +27,7 @@ transfer_output_files = out
 transfer_output_remaps = "out = out_%s_$(ens)_$(batch)"
 when_to_transfer_output = ON_EXIT_OR_EVICT
 request_gpus = 1
+{manifest.AVOID}
 require_gpus = (Capability >= 7.0) && (GlobalMemoryMb >= 11000) && (Capability < 10.0)
 request_cpus = 1
 request_memory = 12GB

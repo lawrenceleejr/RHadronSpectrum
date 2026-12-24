@@ -20,6 +20,13 @@ REPO = os.path.dirname(HERE)
 DATA = os.environ.get("RHADRON_DATA", "/scratch/llee/rhadron/data")
 
 
+# A retry inside the same cluster must go to another machine (2026-12-24: one node with a broken CUDA driver took 46 jobs
+# in a row); that node is also excluded by name.
+AVOID = ('requirements = !(TARGET.Machine =?= "gpu04" && TARGET.GLIDEIN_Site =?= "PDX-Coeus") && '
+         '(regexp(strcat("@", TARGET.Machine, "$"), MY.LastRemoteHost) =!= True)\n'
+         "max_retries = 2")
+
+
 def code_tarball(dest):
     sha = subprocess.check_output(["git", "-C", REPO, "rev-parse", "HEAD"]).decode().strip()
     dirty = subprocess.run(["git", "-C", REPO, "diff", "--quiet", "HEAD", "--", "rhadron"]).returncode
@@ -150,6 +157,7 @@ transfer_input_files = $(INPUTS)
 transfer_output_files = out
 when_to_transfer_output = ON_EXIT_OR_EVICT
 request_gpus = 1
+{AVOID}
 require_gpus = {a.gpureq}
 request_cpus = 1
 request_memory = {a.mem}
@@ -283,6 +291,7 @@ transfer_input_files = $(INPUTS)
 transfer_output_files = out
 when_to_transfer_output = ON_EXIT_OR_EVICT
 request_gpus = 1
+{AVOID}
 request_cpus = 1
 periodic_release = ((HoldReasonCode == 13 || HoldReasonCode == 12) && (NumJobStarts < 6)) || (HoldReasonCode == 47 && NumJobStarts < 20)
 log = {dagdir}/logs/quark.log
@@ -349,6 +358,7 @@ transfer_input_files = $(INPUTS)
 transfer_output_files = out
 when_to_transfer_output = ON_EXIT_OR_EVICT
 request_gpus = 1
+{AVOID}
 require_gpus = {a.gpureq}
 request_cpus = 1
 request_memory = {a.mem}
