@@ -1339,5 +1339,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - One solve (cA825 s1 c0089 s, V100 at Notre Dame) hung for 6 h with 0 % GPU use after link smearing.  Vacated (my own job); quark
   jobs now carry allowed_execute_duration = 4 h (templates and the submit files of the live DAGs).
 - Submitted (code of the preceding commit): pB727 glue 44644084, quark 44644085, loops 44644088; cA800 extension glue 44644086, quark
-  44644087, loops 44644089 (lower priority).  Quark DAGs of pB770, cC560, cC540: job cap raised from 20 to 40 (they were at the cap).
+  44644087, loops 44644089 (lower priority).  Quark DAGs of pB770, cC560, cC540 sit at their
+  cap of 20 jobs; condor_qedit of DAGMan_MaxJobs to 40 has no effect on a running DAGMan (attribute set, log still says 20).  Left as is; new
+  32³ quark DAGs use --maxjobs 40.
 - Quota 874 of 1,024 GB: exactly at the 150 GB guard, no further download until an ensemble is cleared.
