@@ -15,14 +15,14 @@ import time
 R = "/scratch/llee/rhadron/data"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
-PLAN = {"pB754": 99, "pB770": 122, "cC560": 120, "cC540": 120, "cA825": 200, "cA800": 200, "pB727": None, "pB700": None,
+PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "cA800": 400, "pB727": 200, "pB700": 200,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [25, 32], "with_present_samples_MeV": 37, "target_MeV": 35,
-            "without_the_coarse_ensembles_MeV": [60, 79],
-            "status": "2026-12-24 13:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
-            "not fall.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV, 99 configurations); its window part "
-            "fluctuates (24, 17, 28 MeV for 75, 91, 99), so the forecast is uncertain by about 5 MeV.  Relies on the a = 0.135 fm "
-            "ensembles following a linear a^2 law"}
+FORECAST = {"total_error_on_S_MeV": [27, 38], "with_present_samples_MeV": 44, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [59, 79],
+            "status": "2026-12-24 21:15 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
+            "not fall.  Includes the first pB770 error (58 MeV, 63 configurations).  The window errors come mostly from noisy "
+            "late-time windows, so they should fall with N.  Unmeasured ensembles are assumed to have the pB754 error (37 MeV).  "
+            "Relies on the a = 0.135 fm ensembles following a linear a^2 law"}
 
 
 def n(pattern, rx):

@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-24 17:10 UTC (next check-in ~21:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-24 21:20 UTC (next check-in ~01:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,6 +40,7 @@ Last update: 2026-12-24 17:10 UTC (next check-in ~21:00 UTC).  Branch `claude/os
 | pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, (loops done, r0/a 5.18) | second central ensemble |
 | cC560 (120) glue | 44627354 | a² dependence |
 | pB727 (90): glue; quark; loops run_20261224_pB727 | 44644084; 44644085; 44644088 | third central ensemble |
+| cA825 extension (200): glue; loops run_20261224_cA825x (quark not yet) | 44647415; 44647416 | |
 | cA800 extension (200): glue; quark; loops run_20261224_cA800x | 44644086; 44644087; 44644089 | then M4 on 400 |
 | cC560 quark; cA825 quark (last job; cA800 done) | 44627358; 44627359 | |
 | cC540 (120, no cut): glue; quark | 44628692; 44628693 | a² dependence, compare with dC54 |
@@ -53,9 +54,9 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 ## Next actions (plan = precision_plan.md "Amendment 1")
 -1. pB754 DONE at 99/99 (M4 v3: 24 + 28 = 37 MeV blinded).  Its 99 configurations were deleted 13:05 UTC (list with LFNs:
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
-   On disk and submitted: pB727 90 (every 4th; no cut), cA800 to 400.  On disk, NOT submitted: cA825 200 new (no cut) - submit like
-   cA800 (glue --batch 20, quark, loops run_<date>_cA825x, priority 40/42) once 44627359 has left the queue (its last job hung 6 h
-   on one host, moved at 17:05 UTC).  Quark jobs now have a 4 h limit (hold code 47, released automatically).
+   On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (glue, loops only).  cA825 extension QUARK: generate and submit
+   like cA800 (manifest.py quark, --mem 8GB, priority 40) once the old quark DAG 44627359 (1 configuration left) has ended.
+   Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
    Next downloads when pB770 or cC* are measured, mirrored and cleared: pB727 to 200, pB700 200, other extensions.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
