@@ -1280,3 +1280,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - cC540: 120 configurations, streams agree (0.603825(12) vs 0.603819(24)), relaxation fit dchi2 = 0.8 -> no thermalisation cut.
   Submitted glue 44628692, quark 44628693, loops 44628694 (code a242966, submit files identical to cC560 except the tag).
 - Quota 856 of 1,024 GB used; propagators are small (< 40 MB each).  Next downloads wait for the pB754 deletion.
+
+## 2026-12-24 06:45 UTC — check-in: first central-ensemble error (39 MeV); one broken node; plan extended
+- Exit codes since 02:20 UTC: 351 jobs exit 0; 46 exit 1, all quark pB754 on host gpu04 (PDX-Coeus): cudaErrorUnknown at device
+  initialisation.  It failed jobs in 1-4 minutes and took the next ones; 5 nodes used all retries.  Not our code.  Fix:
+  manifest.AVOID (host excluded by name; a retry never goes back to the last machine; max_retries 2), in the templates, in 25 live
+  submit files and in 240 queued jobs.  Failed nodes to be resubmitted from the rescue file.
+- R-glueball jobs PASS on cards with 23,040 MiB (cA825 4, cA800 2; 16³) and 32,768 MiB (pB754, pB770).  For 32³ no 24 GB card yet.
+- pB754 blinded M4, 85 configurations (results/pB754_M4_blinded_v1.json): errors 0⁻ 28 ⊕ 16, 1⁻ 31 ⊕ 24 MeV.  Bin 4 instead of 2:
+  shifts -5 / -7 MeV, stat errors not larger.  Streams (60 vs 25 configurations): s0 - s1 = -127 ± 56 / -117 ± 50 MeV (stat), about
+  2.3 sigma, 1.4-1.6 with the window errors; different windows were chosen.  To be repeated in equal windows with all 99.
+- Forecast with 39 MeV per ensemble: 51 MeV on S, target 35 → Amendment 3 (more configurations; errors only, still blinded).

@@ -17,8 +17,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 99, "pB770": 122, "cC560": 120, "cC540": 120, "cA825": 200, "cA800": 200, "pB727": None, "pB700": None,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": 30, "target_MeV": 35, "status": "Amendment 1 (2026-12-22); to be redone with pB754: window errors do "
-            "not fall like 1/sqrt(N), so 30 MeV may be optimistic"}
+FORECAST = {"total_error_on_S_MeV": [33, 41], "with_present_samples_MeV": 51, "target_MeV": 35,
+            "status": "Amendment 3 (2026-12-24): first pB754 error is 39 MeV, not 25; more configurations planned.  33 if all errors "
+            "fall like 1/sqrt(N), 41 if window errors do not fall"}
 
 
 def n(pattern, rx):

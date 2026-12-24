@@ -167,3 +167,16 @@ correlated over ≈ 3.5 configurations); splittings keep bin 2 (bin 8 gives the 
 The downloaded ensembles are thermalised by their authors; the same plaquette fit is run on them before use and a cut is applied
 only if it resolves a relaxation (Δchi² >= 9 for its 2 parameters; fixed 2026-12-24 before any of their masses except m_pi of
 pB754 was measured).
+
+# Amendment 3: more configurations per ensemble (2026-12-24, BEFORE any dynamical unblinding; based on ERRORS only)
+Trigger: first blinded M4 on a central ensemble.  pB754, 85 configurations: error on S 31 (stat) ⊕ 24 (window) = 39 MeV (1⁻; 0⁻ 28 ⊕ 16);
+the forecast of Amendment 1 assumed 25 MeV per ensemble.  Propagated with the same linear + a² fit (8 ensembles, equal errors;
+this re-computation gives 33 MeV for σ_e = 25, Amendment 1 quoted 30): σ_e = 39 → σ(S) ≈ 51 MeV, above σ_target = 35.
+The R-meson dominates (28 stat, R-glueball 18), so both more configurations and more sources would help; configurations help all channels.
+Measured cost for 32³×64: 2 × 0.54 (solves) + 0.43 (contraction) + 0.29 (R-glueball) ≈ 1.8 GPU-h per configuration, not 4-6.
+New planned sizes (public totals in brackets): pB754 200 (450), pB770 250 (800), pB727 200 (400), pB700 200 (399), cC540 and cC560 240,
+cA825 and cA800 400 (800).  Cost of everything still to measure ≈ 3,000 GPU-h → total ≈ 12,500 of 20,000.
+New forecast: σ(S) ≈ 33 MeV if all errors fall as 1/sqrt(N), ≈ 41 MeV if the window part does not fall at all.  The target stays
+35 MeV; fit rules, cuts, channels and the stopping rule are unchanged.  Redo the forecast when pB754 has 99 and 200 configurations.
+Order: finish the present samples and clear them from disk first (150 GB guard); then pB727, pB700, then the extensions (new
+trajectories between the present ones), starting with those that reduce σ(S) most per GPU-h: cA800/cA825, pB770, pB754.

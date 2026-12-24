@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-24T06:25Z",
+ "as_of": "2026-12-24T06:28Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -13,13 +13,19 @@
     "stat": 0.04,
     "syst": 0.02
    },
-   "S_error_blinded": null
+   "S_error_blinded": {
+    "ncfg": 85,
+    "stat_MeV": 31,
+    "window_MeV": 24,
+    "total_MeV": 39,
+    "source": "pB754_M4_blinded_v1.json"
+   }
   },
   "pB770": {
    "planned": 122,
    "downloaded": 122,
    "quark": 0,
-   "glue": 8,
+   "glue": 12,
    "loops": 75,
    "r0_over_a": null,
    "S_error_blinded": null
@@ -45,7 +51,7 @@
   "cA825": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 50,
+   "quark": 51,
    "glue": 93,
    "loops": 0,
    "r0_over_a": null,
@@ -98,12 +104,16 @@
   }
  },
  "forecast": {
-  "total_error_on_S_MeV": 30,
+  "total_error_on_S_MeV": [
+   33,
+   41
+  ],
+  "with_present_samples_MeV": 51,
   "target_MeV": 35,
-  "status": "Amendment 1 (2026-12-22); to be redone with pB754: window errors do not fall like 1/sqrt(N), so 30 MeV may be optimistic"
+  "status": "Amendment 3 (2026-12-24): first pB754 error is 39 MeV, not 25; more configurations planned.  33 if all errors fall like 1/sqrt(N), 41 if window errors do not fall"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7135,
+  "recorded_since_2026-12-03": 7136,
   "unrecorded_before_estimate": [
    2000,
    2500
