@@ -1,0 +1,18 @@
+{
+ "as_of": "2026-12-24 01:10 UTC",
+ "source": "docs/logbook.md and docs/HANDOFF.md on claude/osg-execution; null = no count posted yet",
+ "ensembles": [
+  {"tag": "pB754", "label": "410 MeV, a = 0.098 fm", "planned": 99, "downloaded": 99, "quark": 66, "glue": 0},
+  {"tag": "pB770", "label": "300 MeV, same spacing", "planned": 122, "downloaded": 122, "quark": null, "glue": null},
+  {"tag": "cC560", "label": "finer spacing, 1st", "planned": 120, "downloaded": 120, "quark": null, "glue": null},
+  {"tag": "cC540", "label": "finer spacing, 2nd", "planned": 120, "downloaded": null, "quark": null, "glue": null},
+  {"tag": "cA825", "label": "coarser spacing, 1st", "planned": 200, "downloaded": 200, "quark": null, "glue": null},
+  {"tag": "cA800", "label": "coarser spacing, 2nd", "planned": 200, "downloaded": 200, "quark": null, "glue": null}
+ ],
+ "sigma_S_MeV": [
+  {"label": "Our 700 MeV ensemble", "value": 48, "kind": "measured", "note": "273 configurations, before the thermalisation cut"},
+  {"label": "Our 570 MeV ensemble", "value": 40, "kind": "measured", "note": "154 configurations, before the thermalisation cut"},
+  {"label": "Physical point, forecast", "value": 30, "kind": "forecast", "note": "Amendment 1; to be redone"}
+ ],
+ "sigma_target_MeV": 35
+}
