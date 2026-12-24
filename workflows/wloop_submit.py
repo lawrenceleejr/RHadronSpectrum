@@ -3,7 +3,8 @@
     ~/rhadron_venv/bin/python workflows/wloop_submit.py <run name> dB700 dB570 dC54 dC56   -> wloop/<run name>.sub
 
 Settings per lattice spacing are fixed in advance: beta = 1.90 as in results/r0.json (APE 10/25/50, r <= 8, t <= 12);
-beta = 2.05 scaled to the same physical size, a = 0.090 -> 0.070 fm (APE steps x 1.65, r <= 11, t <= 15)."""
+beta = 2.05 scaled to the same physical size, a = 0.090 -> 0.070 fm (APE steps x 1.65, r <= 11, t <= 15); beta = 1.83
+likewise, a = 0.12 fm (APE steps x 0.56, r <= 6, t <= 9)."""
 import glob
 import os
 import re
@@ -15,7 +16,8 @@ R = manifest.DATA
 W = os.path.join(R, "wloop")
 IMG = "osdf:///ospool/uc-shared/project/futurecolliders/llee/rhadron/images/rhadron-gen-v2.sif"
 SET = {"dB": ("--levels 10 25 50 --rmax 8 --tmax 12", 10), "pB": ("--levels 10 25 50 --rmax 8 --tmax 12", 5),
-       "dC": ("--levels 16 41 82 --rmax 11 --tmax 15", 5)}
+       "dC": ("--levels 16 41 82 --rmax 11 --tmax 15", 5), "cC": ("--levels 16 41 82 --rmax 11 --tmax 15", 6),
+       "cA": ("--levels 6 14 28 --rmax 6 --tmax 9", 25)}
 HEAD = f"""universe = vanilla
 container_image = {IMG}
 executable = wrapper.sh

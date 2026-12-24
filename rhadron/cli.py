@@ -200,7 +200,7 @@ def cmd_glue(a):
         cfg_id = int(at["cfg"])
         hyp1 = cfg_id % int(ens["gluelump"].get("hyp1_every", 4)) == 0
         corr, lab = gluelump_measure(xp.asarray(U), ens["gluelump"], xp, hyp1)
-        meta = {"ensemble": ens["tag"], "stream": int(at["stream"]), "cfg": cfg_id, "sweeps": int(at["sweeps"]),
+        meta = {"ensemble": ens["tag"], "stream": int(at["stream"]), "cfg": cfg_id, "sweeps": int(at.get("sweeps", at.get("traj", -1))),
                 "plaq": float(at["plaq"]), "ens_hash": io.config_hash(ens), "git_sha": io.git_sha(),
                 "gauge_git_sha": str(at.get("git_sha", "")), "labels": json.dumps(lab),
                 "glue_params": ens["gluelump"], "remeasured": 1}
