@@ -1368,3 +1368,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Blinded errors: pB770 (76) 26 ⊕ 41 = 48 MeV (58 with 63 configurations); cC560 (60) 29 ⊕ 40 = 50, R-glueball alone 31.
 - Forecast: planned samples 26-37 MeV (target 35), present 42; without β = 1.83 59-87.
 - Submitted: cA825 extension quark 44651484 (priority 40).
+
+## 2026-12-25 05:05 UTC — check-in: pool still busy, no failures
+- 42 jobs since 01:00 UTC, all exit 0; 10 GPUs running.  quark/glue/loops: pB770 78/122/122, cC560 78/60/120, cC540 72/48/120, pB727
+  61/16/90, cA825 200/200/400, cA800 200/240/400.  GPU-hours recorded since 2026-12-03: 7,937.
+- pB770 quark raised to priority 60 (first in our queue): 44 configurations missing, then its 92 GB can be cleared for pB727/pB700.
+- No blinded fit is due (cC540 48, pB727 16 configurations with both quark and R-glueball at most).  No 32³ solve on a Quadro RTX 6000 yet.

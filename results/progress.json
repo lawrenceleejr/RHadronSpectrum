@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T01:02Z",
+ "as_of": "2026-12-25T05:00Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -24,7 +24,7 @@
   "pB770": {
    "planned": 250,
    "downloaded": 122,
-   "quark": 76,
+   "quark": 78,
    "glue": 122,
    "loops": 122,
    "r0_over_a": {
@@ -63,7 +63,7 @@
    "planned": 240,
    "downloaded": 120,
    "quark": 72,
-   "glue": 6,
+   "glue": 48,
    "loops": 120,
    "r0_over_a": {
     "value": 6.97,
@@ -95,7 +95,7 @@
    "planned": 400,
    "downloaded": 400,
    "quark": 200,
-   "glue": 220,
+   "glue": 240,
    "loops": 400,
    "r0_over_a": {
     "value": 3.64,
@@ -113,7 +113,7 @@
   "pB727": {
    "planned": 200,
    "downloaded": 90,
-   "quark": 60,
+   "quark": 61,
    "glue": 16,
    "loops": 90,
    "r0_over_a": {
@@ -165,7 +165,7 @@
   "status": "2026-12-25 01:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Measured errors of pB754, pB770, cC560, cA825, cA800; pB700 and pB727 assumed like pB754, cC540 like cC560.  The window errors come mostly from noisy late-time windows, so they should fall with N.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7905,
+  "recorded_since_2026-12-03": 7937,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 01:10 UTC (next check-in ~05:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 05:05 UTC (next check-in ~09:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -56,7 +56,8 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
    On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
-   Only 6 GPUs ran at 01:00 UTC (45 before): pool contention, checked; nothing to fix on our side.
+   Pool contention since about 21:00 UTC on Dec 24: 6-10 GPUs instead of 45; nothing to fix on our side.  pB770 quark is first in our
+   queue (priority 60) because clearing pB770 frees the disk for the next downloads.
    Next downloads when pB770 or cC* are measured, mirrored and cleared: pB727 to 200, pB700 200, other extensions.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
