@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 05:05 UTC (next check-in ~09:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 09:10 UTC (next check-in ~13:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -56,8 +56,9 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
    On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
-   Pool contention since about 21:00 UTC on Dec 24: 6-10 GPUs instead of 45; nothing to fix on our side.  pB770 quark is first in our
-   queue (priority 60) because clearing pB770 frees the disk for the next downloads.
+   GPUs: 34 running at 09:00 UTC (6-10 during the night).  pB770 quark is first in our queue (priority 60) because clearing pB770
+   frees the disk for the next downloads.  WATCH cC540: window error 115 MeV at 60 configurations, from late R-glueball windows [7-8,9-10]
+   115-230 MeV below the early ones (workflows/window_spread.py).  Rule frozen; look again at 120.
    Next downloads when pB770 or cC* are measured, mirrored and cleared: pB727 to 200, pB700 200, other extensions.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
@@ -65,7 +66,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    cA800 extension (400 on disk, no cut, dchi2 2.2) is submitted after 44627357 / 44627364 finish; likewise cA825 (still to fetch).
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
-   32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use 20,509 MiB in 157 pB770 solves, 21,204 in pB754); no Quadro RTX 6000 (22,684) run seen yet: check.
+   32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use 20,509 MiB in 157 pB770 solves, 21,204 in pB754); works on Quadro RTX 6000 (17 of 17 exit 0).
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
    (precision_plan Amendment 2, workflows/therm_cut.py): dB700, dB570 traj > 900 (--min-cfg=41 in m4/r0); dC54, dC56 not
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).

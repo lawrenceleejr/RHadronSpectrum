@@ -1374,3 +1374,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   61/16/90, cA825 200/200/400, cA800 200/240/400.  GPU-hours recorded since 2026-12-03: 7,937.
 - pB770 quark raised to priority 60 (first in our queue): 44 configurations missing, then its 92 GB can be cleared for pB727/pB700.
 - No blinded fit is due (cC540 48, pB727 16 configurations with both quark and R-glueball at most).  No 32³ solve on a Quadro RTX 6000 yet.
+
+## 2026-12-25 09:10 UTC — check-in: GPUs back (34); first blinded cC540 error is large
+- 115 jobs since 05:00 UTC, all exit 0.  32³ solves work on Quadro RTX 6000: 17 of 17 exit 0.  quark/glue/loops: pB770 92/122/122, cC560
+  83/66/120, cC540 80/60/120, pB727 80/16/90, cA825 200/200/400, cA800 202/240/400.  GPU-hours since 2026-12-03: 7,998.
+- Blinded errors (stat ⊕ window, MeV): pB770 (92) 50 ⊕ 20 = 54 (1⁻ with best window [5,10]; 0⁻ 23 ⊕ 32), cC560 (66) 22 ⊕ 63 = 66, cC540 (60)
+  29 ⊕ 115 = 118.
+- cC540: R-glueball windows [3-5, 5-8] agree within 50 MeV (+54 to +7 relative to the average), [7,9], [7,10], [8,10] lie at -115 to -228 with
+  small chi2; 30 bins only.  The meson also has late windows at about -100.  Reads as a late-time fluctuation that the AIC average cannot reject.
+  No rule was changed (that would be tuning); compare at 120 and 240 configurations.  Tool: workflows/window_spread.py.
+- Forecast: planned samples 30-37 MeV (target 35), present 45; without β = 1.83 74-122.

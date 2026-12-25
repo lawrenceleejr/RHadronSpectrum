@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T05:00Z",
+ "as_of": "2026-12-25T09:01Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -24,7 +24,7 @@
   "pB770": {
    "planned": 250,
    "downloaded": 122,
-   "quark": 78,
+   "quark": 93,
    "glue": 122,
    "loops": 122,
    "r0_over_a": {
@@ -33,18 +33,18 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 76,
-    "stat_MeV": 26,
-    "window_MeV": 41,
-    "total_MeV": 48,
-    "source": "pB770_M4_blinded_v2.json"
+    "ncfg": 92,
+    "stat_MeV": 50,
+    "window_MeV": 20,
+    "total_MeV": 54,
+    "source": "pB770_M4_blinded_v3.json"
    }
   },
   "cC560": {
    "planned": 240,
    "downloaded": 120,
-   "quark": 78,
-   "glue": 60,
+   "quark": 83,
+   "glue": 66,
    "loops": 120,
    "r0_over_a": {
     "value": 7.14,
@@ -52,25 +52,31 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 60,
-    "stat_MeV": 29,
-    "window_MeV": 40,
-    "total_MeV": 50,
-    "source": "cC560_M4_blinded_v1.json"
+    "ncfg": 66,
+    "stat_MeV": 22,
+    "window_MeV": 63,
+    "total_MeV": 66,
+    "source": "cC560_M4_blinded_v2.json"
    }
   },
   "cC540": {
    "planned": 240,
    "downloaded": 120,
-   "quark": 72,
-   "glue": 48,
+   "quark": 80,
+   "glue": 60,
    "loops": 120,
    "r0_over_a": {
     "value": 6.97,
     "stat": 0.07,
     "syst": 0.05
    },
-   "S_error_blinded": null
+   "S_error_blinded": {
+    "ncfg": 60,
+    "stat_MeV": 29,
+    "window_MeV": 115,
+    "total_MeV": 118,
+    "source": "cC540_M4_blinded_v1.json"
+   }
   },
   "cA825": {
    "planned": 400,
@@ -94,7 +100,7 @@
   "cA800": {
    "planned": 400,
    "downloaded": 400,
-   "quark": 200,
+   "quark": 202,
    "glue": 240,
    "loops": 400,
    "r0_over_a": {
@@ -113,7 +119,7 @@
   "pB727": {
    "planned": 200,
    "downloaded": 90,
-   "quark": 61,
+   "quark": 80,
    "glue": 16,
    "loops": 90,
    "r0_over_a": {
@@ -153,19 +159,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   26,
+   30,
    37
   ],
-  "with_present_samples_MeV": 42,
+  "with_present_samples_MeV": 45,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   59,
-   87
+   74,
+   122
   ],
-  "status": "2026-12-25 01:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Measured errors of pB754, pB770, cC560, cA825, cA800; pB700 and pB727 assumed like pB754, cC540 like cC560.  The window errors come mostly from noisy late-time windows, so they should fall with N.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
+  "status": "2026-12-25 09:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Measured errors of six ensembles; pB700 and pB727 assumed like pB754.  cC540 (118 MeV, 60 configurations) is dominated by a few late fit windows of the R-glueball and should improve with N.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7937,
+  "recorded_since_2026-12-03": 7999,
   "unrecorded_before_estimate": [
    2000,
    2500
