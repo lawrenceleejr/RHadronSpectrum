@@ -19,7 +19,7 @@ PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "c
         "pB754s": None, "pB781": None}
 FORECAST = {"total_error_on_S_MeV": [33, 43], "with_present_samples_MeV": 56, "target_MeV": 35,
             "without_the_coarse_ensembles_MeV": [142, 193],
-            "status": "2026-12-25 17:30 UTC, workflows/forecast.py, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: "
+            "status": "2026-12-25 17:05 UTC, workflows/forecast.py, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: "
             "window errors do not fall.  CORRECTION: earlier 'present' values (45) wrongly counted pB727 and pB700 as measured; the "
             "right value at 13:15 UTC was also 56.  pB700 (not measured) is assumed like pB754 in the planned numbers.  With pB754 at 400 "
             "and pB770 at 500: 28-42.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"}

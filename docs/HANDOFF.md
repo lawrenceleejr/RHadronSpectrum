@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 17:30 UTC (next check-in ~21:30 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 17:05 UTC (next check-in ~21:05 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.

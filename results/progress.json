@@ -174,7 +174,7 @@
    142,
    193
   ],
-  "status": "2026-12-25 17:30 UTC, workflows/forecast.py, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  CORRECTION: earlier 'present' values (45) wrongly counted pB727 and pB700 as measured; the right value at 13:15 UTC was also 56.  pB700 (not measured) is assumed like pB754 in the planned numbers.  With pB754 at 400 and pB770 at 500: 28-42.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
+  "status": "2026-12-25 17:05 UTC, workflows/forecast.py, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  CORRECTION: earlier 'present' values (45) wrongly counted pB727 and pB700 as measured; the right value at 13:15 UTC was also 56.  pB700 (not measured) is assumed like pB754 in the planned numbers.  With pB754 at 400 and pB770 at 500: 28-42.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
   "recorded_since_2026-12-03": 8333,

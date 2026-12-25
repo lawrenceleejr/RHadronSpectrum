@@ -167,7 +167,7 @@ correlated over ≈ 3.5 configurations); splittings keep bin 2 (bin 8 gives the 
 The downloaded ensembles are thermalised by their authors; the same plaquette fit is run on them before use and a cut is applied
 only if it resolves a relaxation (Δchi² >= 9 for its 2 parameters; fixed 2026-12-24 before any of their masses except m_pi of
 pB754 was measured).
-Application to pB727 (2026-12-25 17:30 UTC, blinded; the only case so far where the literal rule fails).  With 90 configurations the fit
+Application to pB727 (2026-12-25 17:05 UTC, blinded; the only case so far where the literal rule fails).  With 90 configurations the fit
 gave Δchi² 5.4 → no cut.  With 200 (one stream, trajectories 1310-5290) it gives 28.5 (12-18 with blocks of 100-500 trajectories), above
 the threshold.  But tau runs to its upper bound (2000): the data show an upward drift over the whole stream, not a decay to a
 plateau, so P_inf and the bias are not determined and no cut <= 3000 satisfies "bias <= 1 sigma".  DECISION: no cut; pB727 uses all its
@@ -192,7 +192,7 @@ Addition (2026-12-24 11:15 UTC, still blinded): measured spacings are 0.135 (β 
 planned samples but 51-60 MeV without β = 1.83, so the result leans on an a² law that holds up to 0.135 fm.  The combined fit therefore
 also REPORTS the result without β = 1.83 (combined.full → "without_coarse").  It never enters the average or the error; a shift
 above 2σ of the difference is quoted as evidence for higher-order cutoff effects, next to the main result.
-Correction and new order (2026-12-25 17:30 UTC, still blinded; workflows/forecast.py, errors only): the "present samples" figures quoted at
+Correction and new order (2026-12-25 17:05 UTC, still blinded; workflows/forecast.py, errors only): the "present samples" figures quoted at
 check-ins up to 13:15 UTC (45 MeV on 12-25) assumed that pB727 and pB700 were already measured as well as pB754.  With only what is measured it was 56
 MeV, and is 56 MeV now.  pB700 was put last because DOUBLING it gains little; HAVING it gains most: 56 → 48 with 100 configurations
 (pB754 to 200: 50, pB727 to 200: 50, pB770 to 250: 54).  New order: pB700 (90, then 200), pB754, pB770, cC*.  Planned sizes unchanged.

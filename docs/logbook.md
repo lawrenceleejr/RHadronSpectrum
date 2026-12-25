@@ -1398,7 +1398,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Forecast: planned samples 31-40 MeV (target 35), present 45; without β = 1.83 105-169.  Leverage: pB754 to 400 → 27-39, pB770 to 500 →
   28-39, both plus cC* 480 → 25-38; pB700 changes almost nothing → download order pB727, pB754, pB770, cC*, pB700.
 
-## 2026-12-25 17:30 UTC — check-in: forecast corrected, pB700 moved to first place, pB727 drift decided
+## 2026-12-25 17:05 UTC — check-in: forecast corrected, pB700 moved to first place, pB727 drift decided
 - 1,040 jobs since 13:00 UTC, all exit 0.  quark/glue/loops: cC560 120/120/120 (complete), cC540 120/116/120, pB727 90/68/90 (200 on disk), cA825
   349/200/400, cA800 356/280/400.  GPU-hours recorded since 2026-12-03: 8,329.
 - Blinded errors (stat ⊕ window, MeV): cC560 (120) 44 ⊕ 146 = 152 (117 with 100), cC540 (116) 58 ⊕ 147 = 158 (118 with 60), pB727 (68, first) 20 ⊕ 64 = 67.
