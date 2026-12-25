@@ -17,11 +17,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "cA800": 400, "pB727": 200, "pB700": 200,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [30, 37], "with_present_samples_MeV": 45, "target_MeV": 35,
-            "without_the_coarse_ensembles_MeV": [74, 122],
-            "status": "2026-12-25 09:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
-            "not fall.  Measured errors of six ensembles; pB700 and pB727 assumed like pB754.  cC540 (118 MeV, 60 configurations) is "
-            "dominated by a few late fit windows of the R-glueball and should improve with N.  Relies on the a = 0.135 fm ensembles "
+FORECAST = {"total_error_on_S_MeV": [31, 40], "with_present_samples_MeV": 45, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [105, 169],
+            "status": "2026-12-25 13:15 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do "
+            "not fall.  pB700 and pB727 assumed like pB754.  Both fine ensembles (cC540, cC560: about 117 MeV) are dominated by "
+            "late-time noise.  With pB754 at 400 and pB770 at 500 configurations: 25-38.  Relies on the a = 0.135 fm ensembles "
             "following a linear a^2 law"}
 
 

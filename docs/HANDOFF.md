@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 09:10 UTC (next check-in ~13:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 13:15 UTC (next check-in ~17:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -37,9 +37,8 @@ Last update: 2026-12-25 09:10 UTC (next check-in ~13:00 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, (loops done, r0/a 5.18) | second central ensemble |
 | cC560 (120) glue | 44627354 | a² dependence |
-| pB727 (90): glue; quark (loops done, r0/a 5.04) | 44644084; 44644085 | third central ensemble |
+| pB727 (90): glue (quark, loops done, r0/a 5.04) | 44644084 | third central ensemble |
 | cA825 extension (200): glue; quark (loops done) | 44647415; 44651484 | then M4 on 400 |
 | cA800 extension (200): glue; quark (loops done) | 44644086; 44644087 | then M4 on 400 |
 | cC560 quark | 44627358 | |
@@ -56,10 +55,12 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
    On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
-   GPUs: 34 running at 09:00 UTC (6-10 during the night).  pB770 quark is first in our queue (priority 60) because clearing pB770
-   frees the disk for the next downloads.  WATCH cC540: window error 115 MeV at 60 configurations, from late R-glueball windows [7-8,9-10]
-   115-230 MeV below the early ones (workflows/window_spread.py).  Rule frozen; look again at 120.
-   Next downloads when pB770 or cC* are measured, mirrored and cleared: pB727 to 200, pB700 200, other extensions.
+   pB770 DONE at 122/122 (46 MeV blinded), configurations cleared 13:03 UTC.  Use workflows/clear_measured.py <tag> [--delete] for this
+   (it refuses unless everything is measured, mirrored and unused).  DOWNLOADING pB727 to 200 (/tmp/fetch_pB727x.log); submit its
+   glue/quark/loops when 44644084 has ended.  Next, in this order (leverage on the final error): when cC540/cC560 are cleared, pB754
+   to 200, pB770 to 250, cC* to 240, then pB700 (hardly changes the forecast).
+   cC540, cC560: blinded errors about 117 MeV, from late-time noise (no outliers, no autocorrelation: workflows/correlator_check.py,
+   window_spread.py).  Rules frozen; the remedy is more configurations.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  Do NOT regenerate a DAG directory while its DAG is in the queue: the

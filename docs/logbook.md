@@ -1384,3 +1384,16 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   small chi2; 30 bins only.  The meson also has late windows at about -100.  Reads as a late-time fluctuation that the AIC average cannot reject.
   No rule was changed (that would be tuning); compare at 120 and 240 configurations.  Tool: workflows/window_spread.py.
 - Forecast: planned samples 30-37 MeV (target 35), present 45; without β = 1.83 74-122.
+
+## 2026-12-25 13:15 UTC — check-in: pB770 complete and cleared; fine-lattice errors explained
+- 279 jobs since 09:00 UTC, all exit 0.  quark/glue/loops: pB770 122/122/122, cC560 106/100/120, cC540 105/60/120, pB727 90/44/90, cA825
+  200/200/400, cA800 205/240/400.  GPU-hours since 2026-12-03: 8,194.
+- pB770 blinded M4 with all 122: 28 ⊕ 37 = 46 MeV.  Streams (68 vs 54) agree in equal windows: 1⁻ +3(42), +27(59), -6(87); 0⁻ +28(41), +84(60), +66(83).
+- pB770 configurations deleted (122, 91.5 GiB, own downloads) with the new workflows/clear_measured.py: all outputs readable, mirrored with
+  equal size, no job or DAG using them.  List: ~/rhadron_persist/deleted_pB770.log.
+- cC560 with 100 configurations: 33 ⊕ 112 = 117 MeV (66 with 66 configurations).  This contradicts my expectation that the window error only falls.
+  Cause: effective energy at t = 8-9 is +191(115), +207(161) MeV above t = 3-6 (1.7, 1.3 sigma), so windows starting at 8 sit 200 MeV above
+  those starting at 4.  Test (workflows/correlator_check.py): no outlier (max |z| 4.1), autocorrelation ≤ 0.17, same wobble for ss and ud.
+  Ordinary noise.  The R-glueball there is fine (12 MeV).  Rules unchanged.
+- Forecast: planned samples 31-40 MeV (target 35), present 45; without β = 1.83 105-169.  Leverage: pB754 to 400 → 27-39, pB770 to 500 →
+  28-39, both plus cC* 480 → 25-38; pB700 changes almost nothing → download order pB727, pB754, pB770, cC*, pB700.
