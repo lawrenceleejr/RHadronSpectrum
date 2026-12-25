@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25T09:01Z",
+ "as_of": "2026-12-25T13:01Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -24,7 +24,7 @@
   "pB770": {
    "planned": 250,
    "downloaded": 122,
-   "quark": 93,
+   "quark": 122,
    "glue": 122,
    "loops": 122,
    "r0_over_a": {
@@ -33,18 +33,18 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 92,
-    "stat_MeV": 50,
-    "window_MeV": 20,
-    "total_MeV": 54,
-    "source": "pB770_M4_blinded_v3.json"
+    "ncfg": 122,
+    "stat_MeV": 28,
+    "window_MeV": 37,
+    "total_MeV": 46,
+    "source": "pB770_M4_blinded_v4.json"
    }
   },
   "cC560": {
    "planned": 240,
    "downloaded": 120,
-   "quark": 83,
-   "glue": 66,
+   "quark": 106,
+   "glue": 100,
    "loops": 120,
    "r0_over_a": {
     "value": 7.14,
@@ -52,17 +52,17 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 66,
-    "stat_MeV": 22,
-    "window_MeV": 63,
-    "total_MeV": 66,
-    "source": "cC560_M4_blinded_v2.json"
+    "ncfg": 100,
+    "stat_MeV": 33,
+    "window_MeV": 112,
+    "total_MeV": 117,
+    "source": "cC560_M4_blinded_v3.json"
    }
   },
   "cC540": {
    "planned": 240,
    "downloaded": 120,
-   "quark": 80,
+   "quark": 105,
    "glue": 60,
    "loops": 120,
    "r0_over_a": {
@@ -100,7 +100,7 @@
   "cA800": {
    "planned": 400,
    "downloaded": 400,
-   "quark": 202,
+   "quark": 205,
    "glue": 240,
    "loops": 400,
    "r0_over_a": {
@@ -119,8 +119,8 @@
   "pB727": {
    "planned": 200,
    "downloaded": 90,
-   "quark": 80,
-   "glue": 16,
+   "quark": 90,
+   "glue": 44,
    "loops": 90,
    "r0_over_a": {
     "value": 5.04,
@@ -171,7 +171,7 @@
   "status": "2026-12-25 09:10 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  Measured errors of six ensembles; pB700 and pB727 assumed like pB754.  cC540 (118 MeV, 60 configurations) is dominated by a few late fit windows of the R-glueball and should improve with N.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 7999,
+  "recorded_since_2026-12-03": 8195,
   "unrecorded_before_estimate": [
    2000,
    2500
