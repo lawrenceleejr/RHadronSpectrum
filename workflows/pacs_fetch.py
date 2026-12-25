@@ -162,15 +162,17 @@ def main():
     p.add_argument("n", type=int)
     p.add_argument("--streams", type=int, default=2)
     p.add_argument("--dry", action="store_true", help="count only")
+    p.add_argument("--min-traj", type=int, default=0, help="thermalisation cut: only trajectories > this; n counts these only")
     p.add_argument("--coll", default="pacs", choices=sorted(SPECS))
     a = p.parse_args()
     global SPEC
     SPEC = SPECS[a.coll]
-    L = sorted(lfns(a.kud, a.ks), key=parse)
+    L = [x for x in sorted(lfns(a.kud, a.ks), key=parse) if parse(x)[1] > a.min_traj]
     step = max(1, len(L) // a.n)
     pick = L[::step][:a.n]
     old = {os.path.basename(f)[:-len(x)] for x in ("_glue.h5", ".h5") for f in
            glob.glob(os.path.join(DATA, a.tag, "s*", "out", f"{a.tag}_s?_c????{x}"))}
+    old &= {cfg_name(a.tag, x) for x in L}
     if old:  # extension: keep every known configuration, spread the new ones evenly over the remaining trajectories
         pick = extend(L, [n for n in L if cfg_name(a.tag, n) in old], a.n)
     print(f"{len(L)} public; {len(old)} known; {len(pick)} selected, {sum(cfg_name(a.tag, x) not in old for x in pick)} new")

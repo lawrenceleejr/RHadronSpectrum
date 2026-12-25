@@ -10,9 +10,9 @@ import numpy as np
 HBARC, R0 = 197.327, 0.5
 # tag: (r0/a, a m_pi, n measured, planned n, stat, window) errors in MeV; n = configurations in the splitting; None: not measured
 INPUT = {
-    "pB754": (5.13, 0.1890, 99, 200, 24, 28), "pB770": (5.18, 0.1359, 122, 250, 28, 37), "pB727": (5.04, 0.2622, 68, 200, 20, 64),
-    "pB700": (4.90, 0.3218, 0, 200, None, None), "cC540": (6.97, 0.2636, 116, 240, 58, 147), "cC560": (7.14, 0.2296, 120, 240, 44, 146),
-    "cA825": (3.74, 0.3987, 199, 400, 15, 25), "cA800": (3.64, 0.4559, 180, 400, 18, 17)}
+    "pB754": (5.13, 0.1890, 99, 200, 24, 28), "pB770": (5.18, 0.1359, 122, 250, 28, 37), "pB727": (5.04, 0.2622, 90, 200, 20, 56),
+    "pB700": (4.90, 0.3218, 0, 200, None, None), "cC540": (6.97, 0.2636, 120, 240, 55, 132), "cC560": (7.14, 0.2296, 120, 240, 44, 146),
+    "cA825": (3.74, 0.3987, 199, 400, 15, 25), "cA800": (3.64, 0.4559, 400, 400, 17, 51)}
 
 
 def sigma(err, skip=()):
@@ -48,6 +48,7 @@ if __name__ == "__main__":
     report(INPUT, "planned", {})
     report(INPUT, "pB754 400, pB770 500", {"pB754": 400, "pB770": 500})
     report(INPUT, "+ cC 480", {"pB754": 400, "pB770": 500, "cC540": 480, "cC560": 480})
-    old = {**INPUT, "pB727": (5.04, 0.2622, 0, 200, None, None), "cC540": (6.97, 0.2636, 60, 240, 29, 115), "cC560": (7.14, 0.2296, 100, 240, 33, 112)}
-    report(old, "check, 13:15 UTC inputs: present")
-    report(old, "check, 13:15 UTC inputs: planned", {})
+    # Same, with every n multiplied, and with the fixed-window statistical error alone (workflows/error_scaling.py: 1/sqrt(N) holds there)
+    only = {k: (v[0], v[1], v[2], v[3], v[4], 0.0 if v[4] is not None else None) for k, v in INPUT.items()}
+    report(only, "statistical part only, present")
+    report(only, "statistical part only, planned", {})

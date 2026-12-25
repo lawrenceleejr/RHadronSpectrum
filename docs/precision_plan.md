@@ -175,6 +175,9 @@ configurations.  Reasons, none of which uses a mass splitting: (a) the rule cann
 corresponds to ± 0.2 % in r0/a (slope from pB727, pB754, pB770), below its 1 % error; (c) first vs second half of the 90 measured: a m_pi
 0.26268(65) vs 0.26164(66), r0/a at t = 6 5.03(5) vs 5.06(5).  This is a judgement, not the literal rule, and is to be stated
 in the paper.  Fixed check, REPORTED and never used to choose: the pB727 splitting from the first and second half of its trajectories.
+Application to pB700 (2026-12-25 21:25 UTC, before any measurement; 90 configurations, one stream, trajectories 2510-6400): Δchi² 17.2 with the
+registered 50-trajectory blocks (8-11 with 100-300), tau ≈ 300: a relaxation is resolved.  CUT: trajectory > 2800 (bias 0.77 sigma), 81 of 90
+kept (--min-cfg=281).  Planned 200 counts configurations after the cut.
 
 # Amendment 3: more configurations per ensemble (2026-12-24, BEFORE any dynamical unblinding; based on ERRORS only)
 Trigger: first blinded M4 on a central ensemble.  pB754, 85 configurations: error on S 31 (stat) ⊕ 24 (window) = 39 MeV (1⁻; 0⁻ 28 ⊕ 16);
@@ -196,3 +199,10 @@ Correction and new order (2026-12-25 17:05 UTC, still blinded; workflows/forecas
 check-ins up to 13:15 UTC (45 MeV on 12-25) assumed that pB727 and pB700 were already measured as well as pB754.  With only what is measured it was 56
 MeV, and is 56 MeV now.  pB700 was put last because DOUBLING it gains little; HAVING it gains most: 56 → 48 with 100 configurations
 (pB754 to 200: 50, pB727 to 200: 50, pB770 to 250: 54).  New order: pB700 (90, then 200), pB754, pB770, cC*.  Planned sizes unchanged.
+Scaling of the errors (2026-12-25 21:25 UTC, blinded, errors only; workflows/error_scaling.py on thinned subsets of cA800, cA825, pB770): in FIXED
+windows the statistical error falls roughly like 1/sqrt(N) (cA800 31 → 13 MeV from 50 to 400 configurations).  In the frozen procedure the
+statistical part falls more slowly (26 → 15-17) and the window part does not fall (0⁻ 23 → 51, 1⁻ 25 → 19).  Cause: the AIC weight of a window does not
+depend on the size of its error, and more data let later, noisier windows in.  The "low" forecasts (all errors ~ 1/sqrt(N)) are
+therefore not supported; the "high" ones (window constant) are the realistic ones: 49 MeV with the planned samples, 47 with pB754 400 and
+pB770 500.  The target of 35 MeV is NOT expected to be reached with the frozen procedure by adding configurations.  The procedure stays
+frozen; changing it while blinded would be a new amendment and is left to the user.
