@@ -1359,12 +1359,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Submitted: cA825 extension glue 44647415, loops 44647416.  Quota 874 of 1,024 GB, no download possible until pB770 or cC* is cleared.
 
 ## 2026-12-25 01:10 UTC — check-in: pool busy; first blinded cC560 error
-- 249 jobs since 21:00 UTC exit 0; the only other one is the hung solve removed on purpose (exit 143).  Its fresh retry and contraction
+- 248 jobs since 21:00 UTC exit 0; the only other one is the hung solve removed on purpose (exit 143).  Its fresh retry and contraction
   succeeded: cA825 200/200.  quark/glue/loops: pB770 76/122/122, cC560 78/60/120, cC540 72/6/120, pB727 60/16/90, cA800 200/220/400,
   cA825 200/200/400.  GPU-hours recorded since 2026-12-03: 7,905.
 - Only 6 GPUs run for us (45 at 17:00 UTC).  Checked: other groups hold the GPUs; the free ones (2080 Ti at DESY, A40 at PDX) do not accept jobs
   (START false).  Not a requirement problem.
-- 32³ solves now accept >= 22,600 MiB (pB770, pB727): highest sampled use in about 490 solves is 20.5 GB.
+- 32³ solves now accept >= 22,600 MiB (pB770, pB727): highest sampled use 20,509 MiB in 157 pB770 solves, 21,204 in pB754.
 - Blinded errors: pB770 (76) 26 ⊕ 41 = 48 MeV (58 with 63 configurations); cC560 (60) 29 ⊕ 40 = 50, R-glueball alone 31.
 - Forecast: planned samples 26-37 MeV (target 35), present 42; without β = 1.83 59-87.
 - Submitted: cA825 extension quark 44651484 (priority 40).

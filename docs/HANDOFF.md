@@ -64,7 +64,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    cA800 extension (400 on disk, no cut, dchi2 2.2) is submitted after 44627357 / 44627364 finish; likewise cA825 (still to fetch).
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
-   32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use in 490 solves 20.5 GB); no Quadro RTX 6000 (22,684) run seen yet: check.
+   32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use 20,509 MiB in 157 pB770 solves, 21,204 in pB754); no Quadro RTX 6000 (22,684) run seen yet: check.
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
    (precision_plan Amendment 2, workflows/therm_cut.py): dB700, dB570 traj > 900 (--min-cfg=41 in m4/r0); dC54, dC56 not
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).
