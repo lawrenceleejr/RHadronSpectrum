@@ -1411,3 +1411,16 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB727 with 200 configurations: plaquette drift above the registered threshold but no relaxation time; no cut, reasons in
   precision_plan.md Amendment 2.
 - cC560 configurations deleted (120, 52.8 GiB, own downloads) after workflows/clear_measured.py found 0 problems; list ~/rhadron_persist/deleted_cC560.log.
+
+## 2026-12-25 21:25 UTC — check-in: pB700 submitted; window error does not fall with statistics
+- 405 jobs since 17:00 UTC, all exit 0.  quark/glue/loops: cC540 120/120/120, cA800 400/400/400 (both complete), cA825 400/380/400, pB727 90/90/90.
+  GPU-hours recorded since 2026-12-03: 8,448.
+- Blinded errors (stat ⊕ window, MeV; worse of 0⁻ and 1⁻): cC540 (120) 55 ⊕ 132 = 143; pB727 (90) 20 ⊕ 56 = 59; cA800 (400) 17 ⊕ 51 = 54 (0⁻; 25 with
+  180; 1⁻ 15 ⊕ 19); dB700 (168, cut 900) 22 ⊕ 47 = 52.  cA800 0⁻: a late window [8,11] lies 113 MeV above the average with weight 0.05.
+- Scaling test (workflows/error_scaling.py): fixed windows ~ 1/sqrt(N); the window part of the frozen procedure does not fall.  Consequence for the
+  forecast in precision_plan.md: present 58, planned 49 (39 if everything fell like 1/sqrt(N)), target 35 not expected.  Statistical part
+  alone: 28 now, 20 planned.  Nothing changed in the procedure; decision left to the user (HANDOFF, NEEDS USER).
+- pB700: 90 downloaded, plaquette relaxation resolved (Δchi² 17.2, tau ≈ 300) → cut 2800, 81 kept.  Submitted: glue 44677258, quark 44677259, loops
+  44677260 (priority 60).  Download to 140 after the cut running (pacs_fetch.py --min-traj 2800).
+- pB727 (110 new, no cut): glue 44677020, quark 44677024, loops 44677026 (priority 50-56).
+- cC540 configurations deleted (120, own downloads) after 0 problems; list ~/rhadron_persist/deleted_cC540.log.
