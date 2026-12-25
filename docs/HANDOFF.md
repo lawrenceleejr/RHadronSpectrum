@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-24 21:20 UTC (next check-in ~01:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 01:10 UTC (next check-in ~05:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -39,10 +39,10 @@ Last update: 2026-12-24 21:20 UTC (next check-in ~01:00 UTC).  Branch `claude/os
 |---|---|---|
 | pB770 quark, glue (122), loops run_20261223_pB770 | 44622072, 44627353, (loops done, r0/a 5.18) | second central ensemble |
 | cC560 (120) glue | 44627354 | a² dependence |
-| pB727 (90): glue; quark; loops run_20261224_pB727 | 44644084; 44644085; 44644088 | third central ensemble |
-| cA825 extension (200): glue; loops run_20261224_cA825x (quark not yet) | 44647415; 44647416 | |
-| cA800 extension (200): glue; quark; loops run_20261224_cA800x | 44644086; 44644087; 44644089 | then M4 on 400 |
-| cC560 quark; cA825 quark (last job; cA800 done) | 44627358; 44627359 | |
+| pB727 (90): glue; quark (loops done, r0/a 5.04) | 44644084; 44644085 | third central ensemble |
+| cA825 extension (200): glue; quark (loops done) | 44647415; 44651484 | then M4 on 400 |
+| cA800 extension (200): glue; quark (loops done) | 44644086; 44644087 | then M4 on 400 |
+| cC560 quark | 44627358 | |
 | cC540 (120, no cut): glue; quark | 44628692; 44628693 | a² dependence, compare with dC54 |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
@@ -54,9 +54,9 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 ## Next actions (plan = precision_plan.md "Amendment 1")
 -1. pB754 DONE at 99/99 (M4 v3: 24 + 28 = 37 MeV blinded).  Its 99 configurations were deleted 13:05 UTC (list with LFNs:
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
-   On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (glue, loops only).  cA825 extension QUARK: generate and submit
-   like cA800 (manifest.py quark, --mem 8GB, priority 40) once the old quark DAG 44627359 (1 configuration left) has ended.
+   On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
+   Only 6 GPUs ran at 01:00 UTC (45 before): pool contention, checked; nothing to fix on our side.
    Next downloads when pB770 or cC* are measured, mirrored and cleared: pB727 to 200, pB700 200, other extensions.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
@@ -64,7 +64,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    cA800 extension (400 on disk, no cut, dchi2 2.2) is submitted after 44627357 / 44627364 finish; likewise cA825 (still to fetch).
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
-   TRIAL (floor 22,600 MiB for 32^3 solves): 44622076 and 44622080 exit 0 but on 24/32 GB cards; RTX 6000 (22,684) still unproven.
+   32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use in 490 solves 20.5 GB); no Quadro RTX 6000 (22,684) run seen yet: check.
 0. THERMALISATION (found 2026-12-23): our own HMC streams still relax after trajectory 500 (tau ≈ 185-225).  FROZEN cut
    (precision_plan Amendment 2, workflows/therm_cut.py): dB700, dB570 traj > 900 (--min-cfg=41 in m4/r0); dC54, dC56 not
    yet determined (≥ 800 likely for dC54).  Earlier dB M4/r0 numbers are superseded (results/*_v5_cut900.json, r0_v2.json).
