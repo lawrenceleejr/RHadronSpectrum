@@ -1,10 +1,10 @@
 {
- "as_of": "2026-12-25T13:04Z",
+ "as_of": "2026-12-25T17:05Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 200,
-   "downloaded": 0,
+   "downloaded": 4,
    "quark": 99,
    "glue": 99,
    "loops": 99,
@@ -42,9 +42,9 @@
   },
   "cC560": {
    "planned": 240,
-   "downloaded": 120,
-   "quark": 106,
-   "glue": 100,
+   "downloaded": 0,
+   "quark": 120,
+   "glue": 120,
    "loops": 120,
    "r0_over_a": {
     "value": 7.14,
@@ -52,18 +52,18 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 100,
-    "stat_MeV": 33,
-    "window_MeV": 112,
-    "total_MeV": 117,
-    "source": "cC560_M4_blinded_v3.json"
+    "ncfg": 120,
+    "stat_MeV": 44,
+    "window_MeV": 146,
+    "total_MeV": 152,
+    "source": "cC560_M4_blinded_v4.json"
    }
   },
   "cC540": {
    "planned": 240,
    "downloaded": 120,
-   "quark": 105,
-   "glue": 60,
+   "quark": 120,
+   "glue": 116,
    "loops": 120,
    "r0_over_a": {
     "value": 6.97,
@@ -71,17 +71,17 @@
     "syst": 0.05
    },
    "S_error_blinded": {
-    "ncfg": 60,
-    "stat_MeV": 29,
-    "window_MeV": 115,
-    "total_MeV": 118,
-    "source": "cC540_M4_blinded_v1.json"
+    "ncfg": 116,
+    "stat_MeV": 58,
+    "window_MeV": 147,
+    "total_MeV": 158,
+    "source": "cC540_M4_blinded_v2.json"
    }
   },
   "cA825": {
    "planned": 400,
    "downloaded": 400,
-   "quark": 200,
+   "quark": 355,
    "glue": 200,
    "loops": 400,
    "r0_over_a": {
@@ -100,8 +100,8 @@
   "cA800": {
    "planned": 400,
    "downloaded": 400,
-   "quark": 205,
-   "glue": 240,
+   "quark": 358,
+   "glue": 280,
    "loops": 400,
    "r0_over_a": {
     "value": 3.64,
@@ -118,16 +118,22 @@
   },
   "pB727": {
    "planned": 200,
-   "downloaded": 92,
+   "downloaded": 200,
    "quark": 90,
-   "glue": 44,
+   "glue": 72,
    "loops": 90,
    "r0_over_a": {
     "value": 5.04,
     "stat": 0.04,
     "syst": 0.04
    },
-   "S_error_blinded": null
+   "S_error_blinded": {
+    "ncfg": 68,
+    "stat_MeV": 20,
+    "window_MeV": 64,
+    "total_MeV": 67,
+    "source": "pB727_M4_blinded_v1.json"
+   }
   },
   "pB700": {
    "planned": 200,
@@ -159,19 +165,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   31,
-   40
+   33,
+   43
   ],
-  "with_present_samples_MeV": 45,
+  "with_present_samples_MeV": 56,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   105,
-   169
+   142,
+   193
   ],
-  "status": "2026-12-25 13:15 UTC, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  pB700 and pB727 assumed like pB754.  Both fine ensembles (cC540, cC560: about 117 MeV) are dominated by late-time noise.  With pB754 at 400 and pB770 at 500 configurations: 25-38.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
+  "status": "2026-12-25 17:30 UTC, workflows/forecast.py, planned samples of Amendment 3; low: all errors fall like 1/sqrt(N), high: window errors do not fall.  CORRECTION: earlier 'present' values (45) wrongly counted pB727 and pB700 as measured; the right value at 13:15 UTC was also 56.  pB700 (not measured) is assumed like pB754 in the planned numbers.  With pB754 at 400 and pB770 at 500: 28-42.  Relies on the a = 0.135 fm ensembles following a linear a^2 law"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 8198,
+  "recorded_since_2026-12-03": 8333,
   "unrecorded_before_estimate": [
    2000,
    2500

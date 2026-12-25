@@ -15,7 +15,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 13:15 UTC (next check-in ~17:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-25 17:30 UTC (next check-in ~21:30 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -37,11 +37,9 @@ Last update: 2026-12-25 13:15 UTC (next check-in ~17:00 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| cC560 (120) glue | 44627354 | a² dependence |
-| pB727 (90): glue (quark, loops done, r0/a 5.04) | 44644084 | third central ensemble |
+| pB727 (first 90): glue (quark, loops done, r0/a 5.04) | 44644084 | submit glue/quark/loops for all 200 on disk |
 | cA825 extension (200): glue; quark (loops done) | 44647415; 44651484 | then M4 on 400 |
 | cA800 extension (200): glue; quark (loops done) | 44644086; 44644087 | then M4 on 400 |
-| cC560 quark | 44627358 | |
 | cC540 (120, no cut): glue; quark | 44628692; 44628693 | a² dependence, compare with dC54 |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | dB700/quark_dag, dB570/quark_dag (post-cut only) | 44584090, 44617525 | blinded M4 with --min-cfg=41 |
@@ -56,15 +54,17 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
    pB770 DONE at 122/122 (46 MeV blinded), configurations cleared 13:03 UTC.  Use workflows/clear_measured.py <tag> [--delete] for this
-   (it refuses unless everything is measured, mirrored and unused).  DOWNLOADING pB727 to 200 (/tmp/fetch_pB727x.log); submit its
-   glue/quark/loops when 44644084 has ended.  Next, in this order (leverage on the final error): when cC540/cC560 are cleared, pB754
-   to 200, pB770 to 250, cC* to 240, then pB700 (hardly changes the forecast).
-   cC540, cC560: blinded errors about 117 MeV, from late-time noise (no outliers, no autocorrelation: workflows/correlator_check.py,
+   (it refuses unless everything is measured, mirrored and unused).  DOWNLOADING pB700, first
+   90 (/tmp/fetch_pB700.log; rerun the same command if it stopped): then submit its glue/quark/loops and r0/a.  pB727: 200 on disk, NO CUT
+   (precision_plan Amendment 2); submit the 110 new ones when 44644084 has ended; report first/second-half splitting.
+   cC560 DONE 120/120 (152 MeV blinded), cleared.  cC540: M4, clear_measured, when 44628692 has ended.
+   ORDER (workflows/forecast.py, errors only): pB700 90 then 200, pB754 to 200 (4 new already on disk), pB770 to 250, cC* to 240.
+   Forecast: present 56 MeV (the earlier "45" was wrong), planned 33-43, target 35.  Update INPUT in forecast.py after each blinded M4.
+   cC540/cC560: blinded errors about 155 MeV, from late-time noise (no outliers, no autocorrelation: correlator_check.py,
    window_spread.py).  Rules frozen; the remedy is more configurations.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
-   pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  Do NOT regenerate a DAG directory while its DAG is in the queue: the
-   cA800 extension (400 on disk, no cut, dchi2 2.2) is submitted after 44627357 / 44627364 finish; likewise cA825 (still to fetch).
+   pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  Do NOT regenerate a DAG directory while its DAG is in the queue.
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
    32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use 20,509 MiB in 157 pB770 solves, 21,204 in pB754); works on Quadro RTX 6000 (17 of 17 exit 0).
@@ -76,7 +76,6 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    may be used.  Run the plaquette test on each (pB754 stream 1 has an unexplained upward trend, 3.5 sigma).
 2. Downloads in batches ≤ 100 GB (guard: stop below 150 GB free; quota via zfs, NOT df; never run fetch_queue.sh as is).
    Complete: pB770 122, cA825 200, cA800 200, cC560 120, cC540 120 (all measured or submitted).  168 GB free on 2026-12-24.
-   After pB754 is measured and its configs deleted: pB727, pB700.
    qA60/qA62 configs, if ever needed again: copy back from OSDF.  Heartbeat shows qA60=0/600 qA62=0/512: expected.
 3. Measurements per downloaded ensemble (yamls DONE for all 9 further tags): glue --batch 4 for 32³
    (converted h5 0.8 GB; 5 GB input limit), 8 for 28³, 20 for 16³

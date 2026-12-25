@@ -1397,3 +1397,17 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Ordinary noise.  The R-glueball there is fine (12 MeV).  Rules unchanged.
 - Forecast: planned samples 31-40 MeV (target 35), present 45; without β = 1.83 105-169.  Leverage: pB754 to 400 → 27-39, pB770 to 500 →
   28-39, both plus cC* 480 → 25-38; pB700 changes almost nothing → download order pB727, pB754, pB770, cC*, pB700.
+
+## 2026-12-25 17:30 UTC — check-in: forecast corrected, pB700 moved to first place, pB727 drift decided
+- 1,040 jobs since 13:00 UTC, all exit 0.  quark/glue/loops: cC560 120/120/120 (complete), cC540 120/116/120, pB727 90/68/90 (200 on disk), cA825
+  349/200/400, cA800 356/280/400.  GPU-hours recorded since 2026-12-03: 8,329.
+- Blinded errors (stat ⊕ window, MeV): cC560 (120) 44 ⊕ 146 = 152 (117 with 100), cC540 (116) 58 ⊕ 147 = 158 (118 with 60), pB727 (68, first) 20 ⊕ 64 = 67.
+  The fine-lattice errors grew again with more data: the AIC average splits its weight between early windows and windows from
+  t = 8 that differ by 200-250 MeV (cC560).  Rules frozen; more configurations are the only remedy that is not tuning.
+- CORRECTION: the "present" forecast at earlier check-ins (45) counted pB727 and pB700 as measured.  Right value then and now: 56.  Planned 33-43 (was 31-40),
+  target 35.  The forecast script had not been saved; now workflows/forecast.py (reproduces 31-40 from the 13:15 inputs).
+- Consequence: pB700 is the most useful next ensemble (56 → 48 with 100 configurations), not the least.  pB754 extension download stopped after 4
+  configurations (kept); pB700 (90) downloading.
+- pB727 with 200 configurations: plaquette drift above the registered threshold but no relaxation time; no cut, reasons in
+  precision_plan.md Amendment 2.
+- cC560 configurations deleted (120, 52.8 GiB, own downloads) after workflows/clear_measured.py found 0 problems; list ~/rhadron_persist/deleted_cC560.log.
