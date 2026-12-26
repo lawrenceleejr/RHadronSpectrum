@@ -1478,3 +1478,11 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   44613031, 44598862, 44603820 are on hold (code 1): running segments finish, no new ones start.  Release when 44685087 has ended.
 - Forecast (measured scaling, now built into workflows/forecast.py): present 51, planned 46, pB754 400 + pB770 500: 42, all public: 39.
 - Downloads paused (152 GB free, guard 150) until pB727 or pB700 can be cleared.
+
+## 2026-12-26 19:20 UTC — check-in: all R-glueball jobs of pB700 and pB727 done
+- 167 jobs since 15:12 UTC, all exit 0.  quark/glue/loops: pB700 174/183/183 of 183, pB727 103/200/200 of 200.
+- Pausing our own HMC worked: 26 pB700 R-glueball nodes finished in < 4 h.  The five HMC DAGs are released again.  With no R-glueball job waiting,
+  pB727 solves may use every suitable GPU again (queued jobs and solve.sub edited, priority 60).
+- Blinded error pB700 (174): 19 ⊕ 19 = 27 MeV (24 with 81): no gain from 81 → 174 configurations.
+- Forecast: present 51, planned 46, pB754 400 + pB770 500: 43, all public: 40.
+- Next: clear pB700 when its last 9 quark configurations are done, then pB700 to 200 and pB754 to 200.
