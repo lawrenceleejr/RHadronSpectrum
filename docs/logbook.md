@@ -1453,3 +1453,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Submitted: pB700 extension (102 configurations after the cut): quark 44681539 (priority 55, not on capability 7.0/8.0/9.0), loops
   44681540.  Its R-glueball jobs follow when 44677258 has ended.
 - No new blinded fit; forecast unchanged (present 56, planned 48).
+
+## 2026-12-26 12:20 UTC — check-in: first blinded pB700 error; all 8 ensembles measured at least once
+- 141 jobs since 08:08 UTC, all exit 0.  quark/glue/loops: pB700 105/64/121 of 183, pB727 101/122/200 of 200.
+- Blinded errors (stat ⊕ window, MeV): pB700 (64, cut 2800) 21 ⊕ 26 = 33 (0⁻ 21 ⊕ 19); windows consistent, no late-time problem.  pB727
+  (101) 48 ⊕ 46 = 66 (1⁻; 0⁻ 24 ⊕ 37 = 44); it was 59 with 90.
+- Forecast: present 52 (56), planned 47 (40 if everything fell like 1/sqrt(N)), target 35.  I had expected 48 with pB700 at 100: the larger
+  pB727 error and only 64 configurations make the difference.
+- Still to submit: R-glueball jobs of the 102 (+ remaining) pB700 configurations when 44677258 (4 jobs left) has ended; pB727's 10 waiting jobs
+  use the GPUs meanwhile.  Download paused: 154 GB free, guard 150.

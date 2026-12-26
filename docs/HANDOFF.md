@@ -1,9 +1,9 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-- DECISION (2026-12-25): with the frozen fit procedure the forecast is 48 MeV on S (target 35) and more configurations hardly help: the AIC
+- DECISION (2026-12-25): with the frozen fit procedure the forecast is 47 MeV on S (target 35) and more configurations hardly help: the AIC
   average gives late, noisy windows the same weight as precise ones, so the window error does not fall (precision_plan.md, last
-  paragraph).  Options: (A) keep it and accept ≈ 48 MeV; (B) while still blinded, register ONE amendment whose weights include the size of each window's
+  paragraph).  Options: (A) keep it and accept ≈ 47 MeV; (B) while still blinded, register ONE amendment whose weights include the size of each window's
   error, tested on synthetic data and on errors only.  Agent recommends B; until the user answers, A holds and production continues.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
@@ -19,7 +19,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-26 08:15 UTC (next check-in ~12:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-26 12:20 UTC (next check-in ~15:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -41,7 +41,7 @@ Last update: 2026-12-26 08:15 UTC (next check-in ~12:15 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB700 first 81 (cut 2800, --min-cfg=281; quark, loops, r0/a done): glue | 44677258 | first blinded M4; then submit glue of the 102 new |
+| pB700 first 81 (cut 2800, --min-cfg=281; quark, loops, r0/a done): glue | 44677258 (4 jobs left at 12:15) | first M4 done (64: 33 MeV); then submit glue of the 102 new |
 | pB700 extension (102): quark; loops | 44681539; 44681540 | M4 on 183, then fetch to 200 |
 | pB727 (110 new → 200, no cut): glue; quark; loops | 44677020; 44677024; 44677026 | M4, halves check, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
@@ -60,7 +60,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    new ones when 44677258/9 have ended, then to 200.  pB727: 200 on disk, NO CUT (Amendment 2); report first/second-half splitting.
    cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB700 to 200, pB754 to 200 (4 new already on disk), pB770 to 250, cC* to 240.
-   Forecast: present 56 MeV, planned 48, target 35 not expected with the frozen procedure (see NEEDS USER).  Update INPUT in forecast.py
+   Forecast: present 52 MeV, planned 47, target 35 not expected with the frozen procedure (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.

@@ -8,10 +8,10 @@ Generalised least squares error of D in  dE = D + c1 (x - x_phys) + c2 (a/r0)^2,
 import numpy as np
 
 HBARC, R0 = 197.327, 0.5
-# tag: (r0/a, a m_pi, n measured, planned n, stat, window) errors in MeV; n = configurations in the splitting; None: not measured
+# tag: (r0/a, a m_pi, n measured, planned n, stat, window) errors in MeV; n = configurations in the splitting; None = not measured
 INPUT = {
-    "pB754": (5.13, 0.1890, 99, 200, 24, 28), "pB770": (5.18, 0.1359, 122, 250, 28, 37), "pB727": (5.02, 0.2622, 90, 200, 20, 56),
-    "pB700": (4.85, 0.3218, 0, 200, None, None), "cC540": (6.97, 0.2636, 120, 240, 55, 132), "cC560": (7.14, 0.2296, 120, 240, 44, 146),
+    "pB754": (5.13, 0.1890, 99, 200, 24, 28), "pB770": (5.18, 0.1359, 122, 250, 28, 37), "pB727": (5.02, 0.2622, 101, 200, 48, 46),
+    "pB700": (4.85, 0.3218, 64, 200, 21, 26), "cC540": (6.97, 0.2636, 120, 240, 55, 132), "cC560": (7.14, 0.2296, 120, 240, 44, 146),
     "cA825": (3.74, 0.3987, 400, 400, 14, 19), "cA800": (3.64, 0.4559, 400, 400, 17, 51)}
 
 

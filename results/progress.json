@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26T08:08Z",
+ "as_of": "2026-12-26T12:11Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -119,8 +119,8 @@
   "pB727": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 90,
-   "glue": 110,
+   "quark": 101,
+   "glue": 122,
    "loops": 200,
    "r0_over_a": {
     "value": 5.02,
@@ -128,25 +128,31 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 90,
-    "stat_MeV": 20,
-    "window_MeV": 55,
-    "total_MeV": 59,
-    "source": "pB727_M4_blinded_v2.json"
+    "ncfg": 101,
+    "stat_MeV": 48,
+    "window_MeV": 46,
+    "total_MeV": 67,
+    "source": "pB727_M4_blinded_v3.json"
    }
   },
   "pB700": {
    "planned": 200,
    "downloaded": 192,
-   "quark": 81,
-   "glue": 0,
-   "loops": 81,
+   "quark": 106,
+   "glue": 68,
+   "loops": 121,
    "r0_over_a": {
     "value": 4.85,
     "stat": 0.03,
     "syst": 0.02
    },
-   "S_error_blinded": null
+   "S_error_blinded": {
+    "ncfg": 64,
+    "stat_MeV": 21,
+    "window_MeV": 26,
+    "total_MeV": 34,
+    "source": "pB700_M4_blinded_v1.json"
+   }
   },
   "pB754s": {
    "planned": null,
@@ -170,18 +176,18 @@
  "forecast": {
   "total_error_on_S_MeV": [
    40,
-   48
+   47
   ],
-  "with_present_samples_MeV": 56,
+  "with_present_samples_MeV": 52,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   132,
-   177
+   125,
+   173
   ],
-  "status": "2026-12-26 05:45 UTC, workflows/forecast.py, planned samples of Amendment 3.  48 (window errors constant) is the realistic value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 27 now, 20 planned.  pB700 (not measured) is assumed like pB754 in the planned numbers.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-26 12:20 UTC, workflows/forecast.py, planned samples of Amendment 3.  47 (window errors constant) is the realistic value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 29 now, 22 planned.  All 8 ensembles now have a first measurement.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 8659,
+  "recorded_since_2026-12-03": 8804,
   "unrecorded_before_estimate": [
    2000,
    2500
