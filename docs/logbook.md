@@ -1434,3 +1434,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - User decision on the averaging rule is open; procedure frozen.
 - cA800 and cA825 configurations deleted (400 + 400, 37.6 GiB, own downloads) after 0 problems; lists in ~/rhadron_persist/deleted_*.log.
 - pB700 download: 133 after the cut, stopped at the disk guard, continuing to 190.
+
+## 2026-12-26 05:45 UTC — check-in: our quark jobs were blocking our R-glueball jobs
+- 148 jobs since 01:22 UTC, all exit 0.  quark/glue/loops: pB700 44/0/81 of 81, pB727 90/90/200 of 200.
+- No R-glueball job started for 8 h.  At least 6 of the ~30 GPUs that can run them (V100/A100/H100, >= 23 GB) were held by our own quark and HMC
+  jobs (glue priority 56-60, quark 50-60).  Changed: glue priority 70, memory request 16 → 12 GB (highest recorded 9.8 GB), pB727 solves
+  no longer accept capability 7.0/8.0/9.0 (they run on Quadro RTX 6000, A5000, ...).  Queued jobs edited, solve.sub/glue.sub too.
+  Ten minutes later none had started yet.
+- r0/a: pB700 4.85(3)(2) (81 after cut 2800), pB727 5.02(3)(3) (200; was 5.04(4)(4) with 90).
+- pB700 plaquette test repeated with 192 configurations: Δchi² 17.1, needed cut 2600; the registered 2800 stays.
+- pB700 download: 183 after the cut (disk guard).  Forecast: present 56, planned 48 (40 if everything fell like 1/sqrt(N)).

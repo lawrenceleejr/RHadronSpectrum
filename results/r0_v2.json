@@ -111,16 +111,29 @@
    "a_fm": 0.0717
   },
   "pB727": {
-   "r0_a": 5.04,
-   "stat": 0.04,
-   "plateau_syst": 0.04,
+   "r0_a": 5.02,
+   "stat": 0.03,
+   "plateau_syst": 0.03,
    "t_plateau": [
     5,
     8
    ],
-   "n_cfg": 90,
+   "n_cfg": 200,
    "bin": 5,
-   "a_fm": 0.0992
+   "a_fm": 0.0996
+  },
+  "pB700": {
+   "r0_a": 4.85,
+   "stat": 0.03,
+   "plateau_syst": 0.02,
+   "t_plateau": [
+    5,
+    8
+   ],
+   "n_cfg": 81,
+   "bin": 5,
+   "min_traj": 2810,
+   "a_fm": 0.1031
   }
  }
 }

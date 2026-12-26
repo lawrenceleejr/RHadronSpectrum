@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26T01:26Z",
+ "as_of": "2026-12-26T05:37Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -121,27 +121,31 @@
    "downloaded": 200,
    "quark": 90,
    "glue": 90,
-   "loops": 110,
+   "loops": 200,
    "r0_over_a": {
-    "value": 5.04,
-    "stat": 0.04,
-    "syst": 0.04
+    "value": 5.02,
+    "stat": 0.03,
+    "syst": 0.03
    },
    "S_error_blinded": {
     "ncfg": 90,
     "stat_MeV": 20,
-    "window_MeV": 56,
+    "window_MeV": 55,
     "total_MeV": 59,
     "source": "pB727_M4_blinded_v2.json"
    }
   },
   "pB700": {
    "planned": 200,
-   "downloaded": 142,
-   "quark": 8,
+   "downloaded": 192,
+   "quark": 45,
    "glue": 0,
-   "loops": 66,
-   "r0_over_a": null,
+   "loops": 81,
+   "r0_over_a": {
+    "value": 4.85,
+    "stat": 0.03,
+    "syst": 0.02
+   },
    "S_error_blinded": null
   },
   "pB754s": {
@@ -171,13 +175,13 @@
   "with_present_samples_MeV": 56,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   138,
-   186
+   132,
+   177
   ],
-  "status": "2026-12-26 01:35 UTC, workflows/forecast.py, planned samples of Amendment 3.  48 (window errors constant) is the realistic value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 27 now, 20 planned.  pB700 (not measured) is assumed like pB754 in the planned numbers.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-26 05:45 UTC, workflows/forecast.py, planned samples of Amendment 3.  48 (window errors constant) is the realistic value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 27 now, 20 planned.  pB700 (not measured) is assumed like pB754 in the planned numbers.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 8481,
+  "recorded_since_2026-12-03": 8611,
   "unrecorded_before_estimate": [
    2000,
    2500
