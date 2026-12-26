@@ -1486,3 +1486,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Blinded error pB700 (174): 19 ⊕ 19 = 27 MeV (24 with 81): no gain from 81 → 174 configurations.
 - Forecast: present 51, planned 46, pB754 400 + pB770 500: 43, all public: 40.
 - Next: clear pB700 when its last 9 quark configurations are done, then pB700 to 200 and pB754 to 200.
+
+## 2026-12-26 20:40 UTC — check-in: pB700 complete at 183 and cleared; downloads running
+- 32 jobs since 19:17 UTC, all exit 0.  quark/glue/loops: pB700 183/183/183, pB727 104/200/200 of 200.
+- Blinded error pB700 (183): 18 ⊕ 19 = 26 MeV.  Forecast unchanged: present 51, planned 46.
+- pB700 configurations deleted (183, 137.3 GiB, own downloads) after 0 problems (clear_measured.py --min-cfg=281, new option: configurations before
+  the cut are not checked and stay; 9 are left).  List: ~/rhadron_persist/deleted_pB700.log.
+- Downloading in sequence (/tmp/fetch_next.sh, log /tmp/fetch_next.log): pB700 to 200 (17 new), pB754 to 200 (97 new + 4 on disk).

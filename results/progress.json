@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26T19:19Z",
+ "as_of": "2026-12-26T20:37Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -119,7 +119,7 @@
   "pB727": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 103,
+   "quark": 104,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -137,8 +137,8 @@
   },
   "pB700": {
    "planned": 200,
-   "downloaded": 192,
-   "quark": 174,
+   "downloaded": 9,
+   "quark": 183,
    "glue": 183,
    "loops": 183,
    "r0_over_a": {
@@ -147,11 +147,11 @@
     "syst": 0.01
    },
    "S_error_blinded": {
-    "ncfg": 174,
-    "stat_MeV": 19,
+    "ncfg": 183,
+    "stat_MeV": 18,
     "window_MeV": 19,
     "total_MeV": 27,
-    "source": "pB700_M4_blinded_v3.json"
+    "source": "pB700_M4_blinded_v4.json"
    }
   },
   "pB754s": {
@@ -181,13 +181,13 @@
   "with_present_samples_MeV": 51,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   154,
-   156
+   153,
+   155
   ],
-  "status": "2026-12-26 19:20 UTC.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 43: with pB754 at 400 and pB770 at 500; 40: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-26 20:40 UTC.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 43: with pB754 at 400 and pB770 at 500; 39: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 9004,
+  "recorded_since_2026-12-03": 9024,
   "unrecorded_before_estimate": [
    2000,
    2500
