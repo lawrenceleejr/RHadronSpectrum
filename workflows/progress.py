@@ -17,11 +17,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "cA800": 400, "pB727": 200, "pB700": 200,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [39, 49], "with_present_samples_MeV": 58, "target_MeV": 35,
+FORECAST = {"total_error_on_S_MeV": [40, 48], "with_present_samples_MeV": 56, "target_MeV": 35,
             "without_the_coarse_ensembles_MeV": [138, 186],
-            "status": "2026-12-25 21:25 UTC, workflows/forecast.py, planned samples of Amendment 3.  49 (window errors constant) is the realistic "
+            "status": "2026-12-26 01:35 UTC, workflows/forecast.py, planned samples of Amendment 3.  48 (window errors constant) is the realistic "
             "value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all "
-            "errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 28 now, 20 "
+            "errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 27 now, 20 "
             "planned.  pB700 (not measured) is assumed like pB754 in the planned numbers.  Relies on a linear a^2 law up to a = 0.135 fm"}
 
 

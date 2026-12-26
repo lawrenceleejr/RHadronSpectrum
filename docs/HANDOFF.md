@@ -1,9 +1,9 @@
 # HANDOFF — current state (update at the end of every working turn and check-in)
 
 ## NEEDS USER
-- DECISION (2026-12-25): with the frozen fit procedure the forecast is 49 MeV on S (target 35) and more configurations hardly help: the AIC
+- DECISION (2026-12-25): with the frozen fit procedure the forecast is 48 MeV on S (target 35) and more configurations hardly help: the AIC
   average gives late, noisy windows the same weight as precise ones, so the window error does not fall (precision_plan.md, last
-  paragraph).  Options: (A) keep it and accept ≈ 49 MeV; (B) while still blinded, register ONE amendment whose weights include the size of each window's
+  paragraph).  Options: (A) keep it and accept ≈ 48 MeV; (B) while still blinded, register ONE amendment whose weights include the size of each window's
   error, tested on synthetic data and on errors only.  Agent recommends B; until the user answers, A holds and production continues.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
@@ -19,7 +19,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-25 21:25 UTC (next check-in ~01:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-26 01:35 UTC (next check-in ~05:35 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -43,9 +43,7 @@ Last update: 2026-12-25 21:25 UTC (next check-in ~01:20 UTC).  Branch `claude/os
 |---|---|---|
 | pB700 (81 after cut 2800, --min-cfg=281): glue; quark; loops | 44677258; 44677259; 44677260 | r0/a, first blinded M4; then the extension on disk |
 | pB727 (110 new → 200, no cut): glue; quark; loops | 44677020; 44677024; 44677026 | M4, r0/a, halves check, clear |
-| cA825 extension: last glue node (quark, loops done) | 44647415 | M4 on 400 |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
-| dB570/quark_dag (post-cut only; dB700 done, M4 v6) | 44617525 | blinded M4 with --min-cfg=41 |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
 Retired: dB410 HMC (superseded by pB754), dB700 HMC (184 post-cut cfgs).  Removed: dC54 quark/glue (no post-cut configuration yet).
@@ -54,15 +52,14 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
 ## Next actions (plan = precision_plan.md "Amendment 1")
 -1. pB754 DONE at 99/99 (M4 v3: 24 + 28 = 37 MeV blinded).  Its 99 configurations were deleted 13:05 UTC (list with LFNs:
    ~/rhadron_persist/deleted_pB754.log); outputs kept on /scratch and mirrored.
-   On disk and submitted: pB727 90, cA800 to 400, cA825 to 400 (quark 44651484 since 01:05 UTC).
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
    pB770 DONE at 122/122 (46 MeV blinded), configurations cleared 13:03 UTC.  Use workflows/clear_measured.py <tag> [--delete] for this
    (it refuses unless everything is measured, mirrored and unused).  pB700: CUT traj > 2800 (ALWAYS --min-cfg=281;
-   wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  DOWNLOADING to 140 (/tmp/fetch_pB700x.log), then submit the
+   wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  DOWNLOADING to 190 (/tmp/fetch_pB700y.log), then submit the
    new ones when 44677258/9 have ended, then to 200.  pB727: 200 on disk, NO CUT (Amendment 2); report first/second-half splitting.
-   cC560, cC540 DONE 120/120, cleared; cA800 DONE 400/400 (M4 v3; its configs can be cleared with clear_measured.py cA800).
+   cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB700 to 200, pB754 to 200 (4 new already on disk), pB770 to 250, cC* to 240.
-   Forecast: present 58 MeV, planned 49, target 35 not expected with the frozen procedure (see NEEDS USER).  Update INPUT in forecast.py
+   Forecast: present 56 MeV, planned 48, target 35 not expected with the frozen procedure (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.

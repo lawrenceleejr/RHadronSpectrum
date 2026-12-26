@@ -1424,3 +1424,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   44677260 (priority 60).  Download to 140 after the cut running (pacs_fetch.py --min-traj 2800).
 - pB727 (110 new, no cut): glue 44677020, quark 44677024, loops 44677026 (priority 50-56).
 - cC540 configurations deleted (120, own downloads) after 0 problems; list ~/rhadron_persist/deleted_cC540.log.
+
+## 2026-12-26 01:35 UTC — check-in: slow pool; cA825 complete
+- 51 jobs since 21:20 UTC, all exit 0.  R-glueball jobs of pB700/pB727: none started (27 suitable slots, all in use by others; requirements are fine).
+  quark/glue/loops: pB700 7/0/66 of 81, pB727 90/90/110 of 200, cA825 400/400/400.  GPU-hours recorded since 2026-12-03: 8,481.
+- Blinded errors (stat ⊕ window, MeV): cA825 (400) 14 ⊕ 19 = 24 (29 with 199); dB570 (39 after cut 900) 0⁻ 46 ⊕ 237, 1⁻ 32 ⊕ 53
+  (finite-volume check only, too few configurations).
+- Forecast: present 56 (58), planned 48 with constant window errors, 40 if everything fell like 1/sqrt(N); target 35.
+- User decision on the averaging rule is open; procedure frozen.
+- cA800 and cA825 configurations deleted (400 + 400, 37.6 GiB, own downloads) after 0 problems; lists in ~/rhadron_persist/deleted_*.log.
+- pB700 download: 133 after the cut, stopped at the disk guard, continuing to 190.
