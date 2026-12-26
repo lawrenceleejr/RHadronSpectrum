@@ -1,6 +1,8 @@
 """Clear the gauge configurations of a DOWNLOADED ensemble (pB*, cC*, cA*) once every one of them is measured.
 
-    ~/rhadron_venv/bin/python workflows/clear_measured.py <tag> [--delete]      (default: checks only)
+    ~/rhadron_venv/bin/python workflows/clear_measured.py <tag> [--min-cfg=N] [--delete]      (default: checks only)
+
+--min-cfg: thermalisation cut; configurations below it are unmeasured on purpose, are not checked and STAY on disk.
 
 Refuses unless, for EVERY configuration on disk: the `lfn` attribute shows a JLDG source (re-downloadable), the quark, R-glueball
 and Wilson-loop files are readable and not empty, each has a copy of equal size in ~/rhadron_persist/correlators, and no queued job reads
@@ -26,7 +28,7 @@ def readable(p):
     return n[0] > 0
 
 
-def main(tag, delete):
+def main(tag, delete, lo=0):
     if not re.fullmatch(r"(pB|cC|cA)\w+", tag):
         sys.exit("only downloaded ensembles")
     T = f"{R}/{tag}"
@@ -39,7 +41,7 @@ def main(tag, delete):
     for d in (f"{B}/{tag}", f"{B}/wloop"):
         for f in glob.glob(f"{d}/**/{tag}_*.h5", recursive=True):
             mirror.setdefault(os.path.basename(f), set()).add(os.path.getsize(f))
-    fs = [f for f in sorted(glob.glob(f"{T}/s?/out/{tag}_s?_c????.h5"))]
+    fs = [f for f in sorted(glob.glob(f"{T}/s?/out/{tag}_s?_c????.h5")) if int(f[-7:-3]) >= lo]
     bad, rows = [], []
     for f in fs:
         n = os.path.basename(f)[:-3]
@@ -73,4 +75,4 @@ def main(tag, delete):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], "--delete" in sys.argv[2:])
+    main(sys.argv[1], "--delete" in sys.argv[2:], next((int(a[10:]) for a in sys.argv[2:] if a.startswith("--min-cfg=")), 0))
