@@ -1493,3 +1493,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB700 configurations deleted (183, 137.3 GiB, own downloads) after 0 problems (clear_measured.py --min-cfg=281, new option: configurations before
   the cut are not checked and stay; 9 are left).  List: ~/rhadron_persist/deleted_pB700.log.
 - Downloading in sequence (/tmp/fetch_next.sh, log /tmp/fetch_next.log): pB700 to 200 (17 new), pB754 to 200 (97 new + 4 on disk).
+
+## 2026-12-26 22:20 UTC — check-in: pB700 and pB754 extensions submitted
+- 27 jobs since 20:35 UTC, all exit 0.  quark/glue/loops: pB727 111/200/200 of 200.
+- Downloads done: pB700 199 after the cut (16 new), pB754 200 (101 new).  Submitted (R-glueball priority 75, quark 55, loops 50): pB700 glue 44691487,
+  quark 44691488; pB754 glue 44691489, quark 44691490; loops of both 44691491.  The five dB570/dC54 HMC DAGs are on hold again until the R-glueball
+  jobs have ended; waiting quark solves (also pB727) stay off capability 7.0/8.0/9.0.
+- pB754 plaquette: upward drift in stream 1 without a relaxation time, as in pB727 → no cut (precision_plan.md Amendment 2).  pB770: Δchi² 8.4 < 9,
+  no cut.  Three of four PACS-CS ensembles show the plaquette rising slowly in one stream; stream and half comparisons will be reported.
+- pB770 extension downloading to 188 (66 new; 250 when pB727 is cleared).  No new blinded fit; forecast unchanged (present 51, planned 46).
