@@ -206,3 +206,24 @@ depend on the size of its error, and more data let later, noisier windows in.  T
 therefore not supported; the "high" ones (window constant) are the realistic ones: 49 MeV with the planned samples, 47 with pB754 400 and
 pB770 500.  The target of 35 MeV is NOT expected to be reached with the frozen procedure by adding configurations.  The procedure stays
 frozen; changing it while blinded would be a new amendment and is left to the user.
+
+# Amendment 4: weights of the fit-window average (2026-12-26, BEFORE any dynamical unblinding; approved by the user on 2026-12-26)
+Written and pushed BEFORE the synthetic test was run and before any candidate was applied to real data.
+Trigger: blinded ERRORS only (Amendment 3, "Scaling of the errors"): with the frozen weights w ~ exp(-(chi² + 2k - 2n)/2) the window error does not fall
+with more configurations, because the weight ignores the size sigma_i of each window's jackknife error.
+Known at this point, to be disclosed: errors, and differences between windows of the same channel, of all ensembles.  Not known: any
+unblinded dynamical splitting or ordering.
+What may change: ONLY the window weights.  Unchanged: S/N cuts (4; R-glueball 10), plateau onset, windows (>= 3 points), correlated one-state fits,
+binning, stat = jackknife with fixed weights, window error = weighted spread, error = stat ⊕ window, the combined fit.
+Scope: dynamical ensembles only (all channels, both static actions).  The unblinded quenched results are not touched.
+Candidates (no others will be tried):
+  W0 frozen: exp(-AIC/2);  W1: exp(-AIC/2) / sigma_i;  W2: exp(-AIC/2) / sigma_i²;  W3: p-value(chi², dof) / sigma_i².
+Synthetic test (workflows/window_weights.py): splitting meson - R-glueball with a known answer for each of the 8 ensembles.  Correlator =
+ground state × [1 + r1 exp(-D1 t) + r2 exp(-D2 t)], drawn independently for the two channels: r1, r2 uniform in [0, 0.3], D1 uniform in 350-900 MeV,
+D2 = D1 + 600 MeV.  Noise: relative fluctuations of the real binned correlators around their mean, resampled with common bins for both
+channels, so the central values of the data do not enter.  300 experiments per ensemble at the present n; same with 4n for the scaling.
+Stress test: r1 uniform in [0.3, 0.6].
+A candidate PASSES if (a) the truth lies within the total error in >= 68 % of all experiments and >= 60 % in every ensemble; (b) |mean
+bias| <= 0.3 × mean total error in every ensemble; (c) >= 60 % coverage over all experiments in the stress test.
+SELECTION: among W1-W3 that pass, the smallest rms total error, averaged over ensembles (each relative to W0); it must be >= 10 % below W0, otherwise,
+or if none passes, W0 stays.  The choice is final; results with W0 are always reported next to it, also after unblinding.
