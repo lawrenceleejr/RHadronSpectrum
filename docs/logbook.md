@@ -1444,3 +1444,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - r0/a: pB700 4.85(3)(2) (81 after cut 2800), pB727 5.02(3)(3) (200; was 5.04(4)(4) with 90).
 - pB700 plaquette test repeated with 192 configurations: Δchi² 17.1, needed cut 2600; the registered 2800 stays.
 - pB700 download: 183 after the cut (disk guard).  Forecast: present 56, planned 48 (40 if everything fell like 1/sqrt(N)).
+
+## 2026-12-26 08:15 UTC — check-in: R-glueball jobs run again
+- The 05:35 UTC change worked: 5 of 28 pB727 R-glueball nodes done (20 configurations), 4 running; they started about an hour or less after it.
+- 101 jobs since 05:27 UTC, all exit 0.  quark/glue/loops: pB700 81/0/81 of 81 (quark DAG 44677259 done), pB727 90/110/200 of 200.
+  GPU-hours recorded since 2026-12-03: 8,659.
+- pB700 R-glueball jobs raised to priority 75 (before pB727, 70): pB700 is the ensemble that lowers the final error most.
+- Submitted: pB700 extension (102 configurations after the cut): quark 44681539 (priority 55, not on capability 7.0/8.0/9.0), loops
+  44681540.  Its R-glueball jobs follow when 44677258 has ended.
+- No new blinded fit; forecast unchanged (present 56, planned 48).
