@@ -1462,3 +1462,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   pB727 error and only 64 configurations make the difference.
 - Still to submit: R-glueball jobs of the 102 (+ remaining) pB700 configurations when 44677258 (4 jobs left) has ended; pB727's 10 waiting jobs
   use the GPUs meanwhile.  Download paused: 154 GB free, guard 150.
+
+## 2026-12-26 12:35 UTC — Amendment 4 (window weights): approved, registered, tested, REJECTED
+- User approved one change to the averaging weights.  Candidates and criteria pushed first (f405b75), then the synthetic test
+  (workflows/window_weights.py; its fast fit agrees with the production fit to 1e-6).  None of W1-W3 passes: coverage 0.49-0.58 instead of 0.68.
+  They were never applied to real data.  The original weights stay; no further candidate will be tried.
+- The recommendation to change the weights was therefore wrong: the window error is needed to cover the truth (W0: 0.69).
+- Forecast with the scaling measured in the test (N^-0.19): present 52, planned 46, pB754 400 + pB770 500: 43, all public configurations: 39.  Target 35.

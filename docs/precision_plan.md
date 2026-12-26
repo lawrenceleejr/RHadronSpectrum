@@ -227,3 +227,15 @@ A candidate PASSES if (a) the truth lies within the total error in >= 68 % of al
 bias| <= 0.3 × mean total error in every ensemble; (c) >= 60 % coverage over all experiments in the stress test.
 SELECTION: among W1-W3 that pass, the smallest rms total error, averaged over ensembles (each relative to W0); it must be >= 10 % below W0, otherwise,
 or if none passes, W0 stays.  The choice is final; results with W0 are always reported next to it, also after unblinding.
+RESULT (2026-12-26 12:35 UTC; results/window_weights_test.json, 8 × 300 experiments per setting): NO CANDIDATE PASSES → W0 STAYS, final.
+  rule | coverage all / worst ensemble (>= .68 / .60) | worst |bias|/error (<= .30) | stress coverage (>= .60) | rms error relative to W0
+  W1   | .575 / .480 | 0.81 | .570 | 0.74
+  W2   | .489 / .383 | 1.15 | .494 | 0.61
+  W3   | .563 / .437 | 0.98 | .552 | 0.70
+  W0   | .687 / .600 | 0.45 | .657 | 1.00   (reference; it would itself fail (b), on cA825 and cA800, and (c))
+The new weights reduce the QUOTED error but hardly the real deviation from the truth (e.g. pB754 44 → 42 MeV rms), so they would only make
+the result overconfident.  The window error of W0 is needed; the Amendment 3 reading "the weights are at fault" was wrong.  In the test W0's
+error falls like N^-0.19 and its real deviation like N^-0.24 (factor 0.76 and 0.72 for 4 N): slowly, but it falls.
+Finding to carry into the final error budget: on the coarse ensembles the test shows a bias of about -13 MeV (0.4-0.45 of the error) from
+excited states of the assumed size.  It depends on the assumed contamination, so no correction is applied; it is to be discussed with the result.
+Observed errors of cC540/cC560 (143, 152) are far above the typical 60 of the test: unusual noise, or something the model lacks.

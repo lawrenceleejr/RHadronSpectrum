@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26T12:11Z",
+ "as_of": "2026-12-26T12:32Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -119,7 +119,7 @@
   "pB727": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 101,
+   "quark": 103,
    "glue": 122,
    "loops": 200,
    "r0_over_a": {
@@ -138,9 +138,9 @@
   "pB700": {
    "planned": 200,
    "downloaded": 192,
-   "quark": 106,
-   "glue": 68,
-   "loops": 121,
+   "quark": 110,
+   "glue": 73,
+   "loops": 141,
    "r0_over_a": {
     "value": 4.85,
     "stat": 0.03,
@@ -175,8 +175,8 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   40,
-   47
+   43,
+   46
   ],
   "with_present_samples_MeV": 52,
   "target_MeV": 35,
@@ -184,10 +184,10 @@
    125,
    173
   ],
-  "status": "2026-12-26 12:20 UTC, workflows/forecast.py, planned samples of Amendment 3.  47 (window errors constant) is the realistic value: a scaling test shows that the window error of the frozen procedure does not fall with more configurations, so the low value (all errors ~ 1/sqrt(N)) is not supported and the 35 MeV target is not expected to be reached this way.  Statistical part alone: 29 now, 22 planned.  All 8 ensembles now have a first measurement.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-26 12:35 UTC.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 43: with pB754 at 400 and pB770 at 500; 39: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 8804,
+  "recorded_since_2026-12-03": 8816,
   "unrecorded_before_estimate": [
    2000,
    2500
