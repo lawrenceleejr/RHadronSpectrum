@@ -175,6 +175,10 @@ configurations.  Reasons, none of which uses a mass splitting: (a) the rule cann
 corresponds to ± 0.2 % in r0/a (slope from pB727, pB754, pB770), below its 1 % error; (c) first vs second half of the 90 measured: a m_pi
 0.26268(65) vs 0.26164(66), r0/a at t = 6 5.03(5) vs 5.06(5).  This is a judgement, not the literal rule, and is to be stated
 in the paper.  Fixed check, REPORTED and never used to choose: the pB727 splitting from the first and second half of its trajectories.
+Application to pB754 (2026-12-26 22:15 UTC, before the 101 new configurations were measured; workflows/plaq_drift.py, all 322 plaquettes ever
+downloaded): Δchi² 28.8 (11-22 with blocks of 100-400), all of it from stream 1 (22.7; stream 0: 3.4).  As for pB727 tau runs to its bound
+(2000): an upward drift over the whole stream, no plateau, no cut can be defined.  Same DECISION as for pB727, by precedent: no cut.  Size:
+± 1.2e-4 in stream 1, about ± 0.4 % in r0/a.  Fixed check, REPORTED and never used to choose: stream 0 vs stream 1, and first vs second half.
 Application to pB700 (2026-12-25 21:25 UTC, before any measurement; 90 configurations, one stream, trajectories 2510-6400): Δchi² 17.2 with the
 registered 50-trajectory blocks (8-11 with 100-300), tau ≈ 300: a relaxation is resolved.  CUT: trajectory > 2800 (bias 0.77 sigma), 81 of 90
 kept (--min-cfg=281).  Planned 200 counts configurations after the cut.
