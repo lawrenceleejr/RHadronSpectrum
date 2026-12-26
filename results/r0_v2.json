@@ -123,17 +123,17 @@
    "a_fm": 0.0996
   },
   "pB700": {
-   "r0_a": 4.85,
+   "r0_a": 4.84,
    "stat": 0.03,
-   "plateau_syst": 0.02,
+   "plateau_syst": 0.01,
    "t_plateau": [
     5,
     8
    ],
-   "n_cfg": 81,
+   "n_cfg": 183,
    "bin": 5,
    "min_traj": 2810,
-   "a_fm": 0.1031
+   "a_fm": 0.1033
   }
  }
 }

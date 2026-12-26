@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-26 12:35 UTC (next check-in ~15:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-26 15:15 UTC (next check-in ~19:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,11 +40,11 @@ Last update: 2026-12-26 12:35 UTC (next check-in ~15:15 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB700 first 81 (cut 2800, --min-cfg=281; quark, loops, r0/a done): glue | 44677258 (4 jobs left at 12:15) | first M4 done (64: 33 MeV); then submit glue of the 102 new |
-| pB700 extension (102): quark; loops | 44681539; 44681540 | M4 on 183, then fetch to 200 |
-| pB727 (110 new → 200, no cut): glue; quark; loops | 44677020; 44677024; 44677026 | M4, halves check, clear |
+| pB700 extension (102 → 183; loops, r0/a 4.84 done; M4 v2 with 81: 24 MeV): glue; quark | 44685087; 44681539 | M4 on 183, clear, fetch to 200 (--min-traj 2800) |
+| pB727 (110 new → 200, no cut; loops done): glue; quark | 44677020; 44677024 | M4, halves check, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
+| ^ the five dB570/dC54 HMC DAGs are ON HOLD (code 1, 2026-12-26 15:15) to free strong GPUs | same | condor_release when 44685087 has ended |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
 Retired: dB410 HMC (superseded by pB754), dB700 HMC (184 post-cut cfgs).  Removed: dC54 quark/glue (no post-cut configuration yet).
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
@@ -55,11 +55,11 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    Hung solve explained: a QUDA tune cache returned by an evicted start; wrapper.sh now uses a fresh cache at every start.
    pB770 DONE at 122/122 (46 MeV blinded), configurations cleared 13:03 UTC.  Use workflows/clear_measured.py <tag> [--delete] for this
    (it refuses unless everything is measured, mirrored and unused).  pB700: CUT traj > 2800 (ALWAYS --min-cfg=281;
-   wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  ON DISK 183 post-cut (102 new: quark and loops submitted, glue NOT yet; r0/a 4.85 done), then submit the
+   wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  ON DISK 183 post-cut (102 new: all submitted), then submit the
    new ones when 44677258/9 have ended, then to 200.  pB727: 200 on disk, NO CUT (Amendment 2); report first/second-half splitting.
    cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB700 to 200, pB754 to 200 (4 new already on disk), pB770 to 250, cC* to 240.
-   Forecast: present 52 MeV, planned 46, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
+   Forecast: present 51 MeV, planned 46, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.

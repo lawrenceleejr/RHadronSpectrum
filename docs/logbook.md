@@ -1469,3 +1469,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   They were never applied to real data.  The original weights stay; no further candidate will be tried.
 - The recommendation to change the weights was therefore wrong: the window error is needed to cover the truth (W0: 0.69).
 - Forecast with the scaling measured in the test (N^-0.19): present 52, planned 46, pB754 400 + pB770 500: 43, all public configurations: 39.  Target 35.
+
+## 2026-12-26 15:15 UTC — check-in: pB700 at 81, its extension submitted
+- 110 jobs since 12:10 UTC, all exit 0.  quark/glue/loops: pB700 126/81/183 of 183, pB727 103/170/200 of 200.
+- Blinded error pB700 (81): 19 ⊕ 14 = 24 MeV (33 with 64); smallest together with cA825.  r0/a pB700 4.84(3)(1) with 183 configurations (4.85(3)(2)).
+- Submitted: pB700 R-glueball extension (102) 44685087, priority 75.
+- Seven strong GPUs (3 H100, 3 V100, 1 A100) were held by our own HMC jobs (dB570, dC54: finite-volume check only).  Their DAGs 44584083, 44598861,
+  44613031, 44598862, 44603820 are on hold (code 1): running segments finish, no new ones start.  Release when 44685087 has ended.
+- Forecast (measured scaling, now built into workflows/forecast.py): present 51, planned 46, pB754 400 + pB770 500: 42, all public: 39.
+- Downloads paused (152 GB free, guard 150) until pB727 or pB700 can be cleared.
