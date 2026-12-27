@@ -1521,3 +1521,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   finite-volume check.  Release when fewer than ~50 configurations wait for solves.
 - r0/a with all loops: pB754 5.16(3)(1) (200; was 5.13(4)(2) with 99), pB700 4.84(3)(1) (199, unchanged).
 - No new blinded fit (pB727 grew by 6 only); forecast unchanged.
+
+## 2026-12-27 10:20 UTC — check-in: pB700 complete (199); pB727 error down
+- 114 jobs since 06:12 UTC, all exit 0.  quark/glue/loops: pB700 199/199/199, pB727 148/200/200 of 200, pB754 99/200/200 of 200, pB770
+  122/174/174 of 174.  22 quark jobs run (3 at 06:12), several on H100/A100/V100.
+- Blinded errors (stat ⊕ window, MeV): pB700 (199) 17 ⊕ 16 = 23 (26 with 183); pB727 (148) 21 ⊕ 39 = 44 (60 with 125).
+- r0/a: pB770 5.18(3)(2) with 174 (was 5.18(4)(3)).
+- pB700 configurations deleted (16, 12.0 GiB, own downloads) after 0 problems; 9 pre-cut ones remain on disk.
+- Forecast: present 49, planned 45, pB754 400 + pB770 500: 42, all public: 38.
+- Waiting for solves: about 205 configurations (pB727 52, pB754 101, pB770 52).  HMC DAGs stay on hold.  Next download (pB770 to 250) when pB727 is cleared.
