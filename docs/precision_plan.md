@@ -175,6 +175,8 @@ configurations.  Reasons, none of which uses a mass splitting: (a) the rule cann
 corresponds to ± 0.2 % in r0/a (slope from pB727, pB754, pB770), below its 1 % error; (c) first vs second half of the 90 measured: a m_pi
 0.26268(65) vs 0.26164(66), r0/a at t = 6 5.03(5) vs 5.06(5).  This is a judgement, not the literal rule, and is to be stated
 in the paper.  Fixed check, REPORTED and never used to choose: the pB727 splitting from the first and second half of its trajectories.
+Result of the pB727 check (2026-12-27, 190 of 200, equal windows, differences only): first minus second half of the splitting between +2(46) and
++47(54) MeV in 16 window pairs, at most 1.1 sigma; R-glueball alone -15(9), -24(15).  The drift has no visible effect.
 Application to pB754 (2026-12-26 22:15 UTC, before the 101 new configurations were measured; workflows/plaq_drift.py, all 322 plaquettes ever
 downloaded): Δchi² 28.8 (11-22 with blocks of 100-400), all of it from stream 1 (22.7; stream 0: 3.4).  As for pB727 tau runs to its bound
 (2000): an upward drift over the whole stream, no plateau, no cut can be defined.  Same DECISION as for pB727, by precedent: no cut.  Size:

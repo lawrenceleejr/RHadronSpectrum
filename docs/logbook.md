@@ -1530,3 +1530,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB700 configurations deleted (16, 12.0 GiB, own downloads) after 0 problems; 9 pre-cut ones remain on disk.
 - Forecast: present 49, planned 45, pB754 400 + pB770 500: 42, all public: 38.
 - Waiting for solves: about 205 configurations (pB727 52, pB754 101, pB770 52).  HMC DAGs stay on hold.  Next download (pB770 to 250) when pB727 is cleared.
+
+## 2026-12-27 14:20 UTC — check-in: pB727 at 190, halves agree
+- 134 jobs since 10:13 UTC, all exit 0.  quark: pB727 190 of 200, pB754 105 of 200 (25 jobs running), pB770 122 of 174.  ~157 configurations wait.
+- pB727 first vs second half (stream_windows.py --halves, new option): all 16 window pairs agree within 1.1 sigma, so the plaquette drift does no
+  visible harm.
+- Next in about an hour: pB727 at 200 → M4 v6, clear (150 GB), fetch pB770 to 250 and cC540/cC560.

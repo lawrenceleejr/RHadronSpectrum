@@ -1,6 +1,7 @@
-"""Compare Markov streams 0 and 1 in EQUAL fit windows (differences only, so nothing is unblinded).
+"""Compare Markov streams 0 and 1 (or, with --halves, the first and second half of every stream) in EQUAL fit windows
+(differences only, so nothing is unblinded).
 
-    PYTHONPATH=<repo> python3 workflows/stream_windows.py <tag> <MeV per lattice unit>   (in the rhadron-gen image)"""
+    PYTHONPATH=<repo> python3 workflows/stream_windows.py <tag> <MeV per lattice unit> [--halves]   (in the rhadron-gen image)"""
 import sys,glob,numpy as np
 from rhadron.analysis import m4
 from rhadron.analysis.m4 import *
@@ -14,7 +15,8 @@ def E(byk,keys,w):
     # diagonal weights: 20-odd bins cannot support a full covariance
     cov=np.diag(np.diag(np.cov(s,rowvar=False)/len(s)))
     p=fit_corr(s.mean(0),cov,t,1)[0]; return p[1],np.array([fit_corr(j,cov,t,1,p0=p)[0][1] for j in jackknife_samples(s)])
-S=[[x for x in K if x[0]==i] for i in(0,1)]; print(tag,'used',len(K),[len(s) for s in S])
+H=lambda i:sum(((lambda v:v[:len(v)//2] if i==0 else v[len(v)//2:])([x for x in K if x[0]==q]) for q in sorted({x[0] for x in K})),[])
+S=[H(0),H(1)] if '--halves' in sys.argv else [[x for x in K if x[0]==i] for i in(0,1)]; print(tag,'used',len(K),[len(s) for s in S])
 err=lambda d:((len(d)-1)/len(d)*((d-d.mean())**2).sum())**.5
 for j in('0m','1m'):
     m=data[f'HYP2/rmeson_x/l1/ud/{j}']
@@ -24,4 +26,4 @@ for j in('0m','1m'):
             for s in S:
                 a,aj=E(m,s,wm); b,bj=E(g,s,wg); r.append((a-b,err(aj-bj),a,err(aj),b,err(bj)))
             q=lambda i,e:(k*(r[0][i]-r[1][i]),k*np.hypot(r[0][e],r[1][e]))
-            print(j,'meson',wm,'glue',wg,'s0-s1 splitting %+.0f(%.0f) | meson %+.0f(%.0f) | R-glueball %+.0f(%.0f) MeV'%(q(0,1)+q(2,3)+q(4,5)))
+            print(j,'meson',wm,'glue',wg,('first-second half' if '--halves' in sys.argv else 's0-s1'),'splitting %+.0f(%.0f) | meson %+.0f(%.0f) | R-glueball %+.0f(%.0f) MeV'%(q(0,1)+q(2,3)+q(4,5)))
