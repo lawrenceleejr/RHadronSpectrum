@@ -1511,3 +1511,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Blinded error pB727 (125): 45 ⊕ 39 = 60 MeV (1⁻; 66 with 101); 0⁻ 25 ⊕ 31 = 40.
 - Forecast: present 51, planned 46, pB754 400 + pB770 500: 43, all public: 39.
 - About 245 configurations still need quark solves, on the weaker GPUs only while ~28 R-glueball nodes wait for the strong ones.
+
+## 2026-12-27 06:20 UTC — check-in: R-glueball jobs finished; strong GPUs opened to quark solves
+- 94 jobs since 02:10 UTC, all exit 0.  quark/glue/loops: pB700 190/199/199 of 199, pB727 131/200/200 of 200, pB754 99/200/200 of 200, pB770
+  122/166/137 of 174 (its last 2 R-glueball jobs are running).
+- All waiting quark solves (132) and the four solve.sub accept capability 7.0/8.0/9.0 again.  ~230 configurations still need solves; no 101-configuration
+  pB754 solve has started yet (priority order: pB700, pB727, pB754, pB770).
+- The five dB570/dC54 HMC DAGs stay on hold although the R-glueball jobs are done: they use the same strong GPUs and serve only the
+  finite-volume check.  Release when fewer than ~50 configurations wait for solves.
+- r0/a with all loops: pB754 5.16(3)(1) (200; was 5.13(4)(2) with 99), pB700 4.84(3)(1) (199, unchanged).
+- No new blinded fit (pB727 grew by 6 only); forecast unchanged.
