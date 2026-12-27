@@ -12,9 +12,9 @@ import numpy as np
 P_SCALE = 0.19  # total error ~ n^-0.19, measured in the synthetic test of Amendment 4 (results/window_weights_test.json)
 
 HBARC, R0 = 197.327, 0.5
-# tag: (r0/a, a m_pi, n measured, planned n, stat, window) errors in MeV; n = configurations in the splitting; None = not measured.  pB*: stat includes the extra term of Amendment 5 (12, 8, 8, 9)
+# tag: (r0/a, a m_pi, n measured, planned n, stat, window) errors in MeV; n = configurations in the splitting; None = not measured.  pB*: stat includes the extra term of Amendment 5 (9, 8, 8, 9)
 INPUT = {
-    "pB754": (5.16, 0.1890, 118, 200, 27, 32), "pB770": (5.18, 0.1359, 122, 250, 29, 37), "pB727": (5.02, 0.2622, 200, 200, 25, 19),
+    "pB754": (5.16, 0.1890, 189, 200, 20, 21), "pB770": (5.18, 0.1359, 122, 250, 29, 37), "pB727": (5.02, 0.2622, 200, 200, 25, 19),
     "pB700": (4.84, 0.3218, 199, 200, 19, 16), "cC540": (6.97, 0.2636, 120, 240, 55, 132), "cC560": (7.14, 0.2296, 120, 240, 44, 146),
     "cA825": (3.74, 0.3987, 400, 400, 14, 19), "cA800": (3.64, 0.4559, 400, 400, 17, 51)}
 

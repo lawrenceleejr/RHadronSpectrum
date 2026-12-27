@@ -1555,3 +1555,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB727 configurations deleted (200, 150.0 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB727.log.
 - Downloading in sequence (/tmp/fetch_next.sh, .log): pB770 to 250 (76 new), cC540 and cC560 to 240 (120 new each); about 170 GB, just inside the guard.
 - Forecast: present 49, planned 46, pB754 400 + pB770 500: 43, all public: 39.
+
+## 2026-12-27 21:05 UTC — check-in: last planned samples submitted; pB754 at 189
+- 158 jobs since 16:55 UTC, all exit 0.  quark: pB754 189 of 200, pB770 122 of 250.
+- Blinded error pB754 (189): 18 ⊕ 21 = 28 MeV, 29 with the Amendment 5 term (42 with 118).  Halves: splittings agree within 1.6 sigma, streams within 1.6; the
+  R-glueball alone still differs between halves (+41(8), +61(14) with bin 2), still unexplained.
+- Downloads: pB770 250, cC540 240, cC560 212 of 240 (disk guard; 28 missing).  Plaquette tests: no cut (precision_plan.md).
+- Submitted: glue pB770 44717350, cC540 44717351, cC560 44717352 (priority 75); quark cC540 44717353, cC560 44717354 (52); loops of all three
+  44717355.  pB770's 76 new configurations get quark jobs when 44694717 has ended.  Waiting solves stay off capability 7.0/8.0/9.0.
+- Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 36.
