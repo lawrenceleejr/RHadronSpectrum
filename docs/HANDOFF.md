@@ -3,7 +3,7 @@
 ## NEEDS USER
 - (closed 2026-12-26) Averaging rule: user approved a change; the pre-registered synthetic test rejected all candidates (Amendment 4), so the
   ORIGINAL weights stay, final.  Do not try further weights.
-- INFORM: forecast 45 MeV with the planned samples, 38 with all public configurations; the 35 MeV target is not reachable by configurations alone.
+- INFORM: forecast 48 MeV with the planned samples, 41 with all public configurations; the 35 MeV target is not reachable by configurations alone.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-27 14:20 UTC (next check-in ~15:35 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-27 15:40 UTC (next check-in ~16:55 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,10 +40,10 @@ Last update: 2026-12-27 14:20 UTC (next check-in ~15:35 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB754 (101 new → 200, no cut; glue, loops, r0/a 5.16 done): quark | 44691490 | M4 v4, stream + halves check, clear |
+| pB754 (101 new → 200, no cut; glue, loops, r0/a 5.16 done): quark | 44691490 | M4 v5 (v4 with 118: 40 MeV), repeat halves check, glue_drift.py (Amendment 5), clear |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
 | pB770 (52 new → 174, no cut; glue, loops, r0/a done): quark | 44694717 | M4 v5, clear, fetch to 250 |
-| pB727 (200, no cut; glue, loops done): quark (190 done; halves check done: agree; M4 v5 with 148: 44 MeV) | 44677024 | M4, halves check, clear |
+| pB727 (200, no cut; glue, loops done): quark (191 done; halves agree; M4 v6 with 191: 47 MeV) | 44677024 | M4, halves check, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
@@ -59,11 +59,13 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  183 measured and cleared (clear_measured.py pB700 --min-cfg=281), ENSEMBLE DONE: 199/199/199, M4 v5 23 MeV, cleared.  pB727: 200 on disk, NO CUT (Amendment 2); report first/second-half splitting.
    cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB770 to 250, cC* to 240 (pB700, pB754 submitted).
-   Forecast: present 49 MeV, planned 45, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
+   Forecast: present 52 MeV, planned 48, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  Do NOT regenerate a DAG directory while its DAG is in the queue.
+   qedit of queued quark jobs: select solves with regexp("^solve",Args); contractions need only 7 GB and priority 80.
+   Amendment 5: pB ensembles get an extra R-glueball error (bin_error.py) in the final splitting; NOT in m4.py output.
    R-GLUEBALL FIRST: glue priority 70 (pB700 75) and --mem 12GB; while glue jobs wait: quark solves exclude Capability 7.0, 8.0, 9.0 and hold the dB570/dC54 HMC DAGs.
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.

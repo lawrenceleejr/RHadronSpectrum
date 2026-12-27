@@ -17,10 +17,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "cA800": 400, "pB727": 200, "pB700": 200,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [42, 45], "with_present_samples_MeV": 49, "target_MeV": 35,
-            "without_the_coarse_ensembles_MeV": [149, 151],
-            "status": "2026-12-27 10:20 UTC.  45: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of "
-            "Amendment 4; 42: with pB754 at 400 and pB770 at 500; 38: every public configuration.  The 35 MeV target is not expected with "
+FORECAST = {"total_error_on_S_MeV": [45, 48], "with_present_samples_MeV": 52, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [152, 154],
+            "status": "2026-12-27 15:40 UTC, including the extra R-glueball error of Amendment 5.  48: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of "
+            "Amendment 4; 45: with pB754 at 400 and pB770 at 500; 41: every public configuration.  The 35 MeV target is not expected with "
             "this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original "
             "weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"}
 

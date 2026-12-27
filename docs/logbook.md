@@ -1536,3 +1536,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB727 first vs second half (stream_windows.py --halves, new option): all 16 window pairs agree within 1.1 sigma, so the plaquette drift does no
   visible harm.
 - Next in about an hour: pB727 at 200 → M4 v6, clear (150 GB), fetch pB770 to 250 and cC540/cC560.
+
+## 2026-12-27 15:40 UTC — check-in: slow R-glueball autocorrelation found (Amendment 5); my qedit mistake fixed
+- 50 jobs since 14:16 UTC, all exit 0.  quark: pB727 191 of 200 (its last 9 configurations have running or waiting contractions), pB754 118 of 200, pB770 122 of 174.
+- MISTAKE: my edits of queued quark jobs (2026-12-26 05:35, 22:10; 2026-12-27 06:15) also changed waiting contractions (same memory request): they then
+  needed 22.6 GB GPUs instead of 7 GB and sat at priority 50, which delayed the last pB727 configurations by hours to a day.  Restored for the 12 affected
+  jobs; contractions now have priority 80 (manifest.py too).  No result is affected.
+- Registered check of pB754 (halves): splittings agree (0.6-1.4 sigma), but the R-glueball alone differs by 44(12) MeV (bin 8).  New tools
+  glue_drift.py, bin_error.py: slow mode in all four PACS-CS ensembles; R-glueball errors there 1.3-1.8 times too small with bin 2, splitting errors 0-20 %.
+  Amendment 5: extra error term, central values untouched.
+- Blinded errors (stat ⊕ window, before the extra term): pB727 (191) 38 ⊕ 28 = 47 (44 with 148); pB754 (118) 24 ⊕ 32 = 40 (37 with 99).
+- Forecast incl. extra term: present 52, planned 48, pB754 400 + pB770 500: 45, all public: 41.

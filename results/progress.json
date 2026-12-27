@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-27T14:17Z",
+ "as_of": "2026-12-27T15:39Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 200,
    "downloaded": 101,
-   "quark": 105,
+   "quark": 118,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -14,11 +14,11 @@
     "syst": 0.01
    },
    "S_error_blinded": {
-    "ncfg": 99,
-    "stat_MeV": 25,
-    "window_MeV": 28,
-    "total_MeV": 37,
-    "source": "pB754_M4_blinded_v3.json"
+    "ncfg": 118,
+    "stat_MeV": 24,
+    "window_MeV": 32,
+    "total_MeV": 40,
+    "source": "pB754_M4_blinded_v4.json"
    }
   },
   "pB770": {
@@ -119,7 +119,7 @@
   "pB727": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 190,
+   "quark": 191,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -128,11 +128,11 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 148,
-    "stat_MeV": 21,
-    "window_MeV": 39,
-    "total_MeV": 45,
-    "source": "pB727_M4_blinded_v5.json"
+    "ncfg": 191,
+    "stat_MeV": 38,
+    "window_MeV": 28,
+    "total_MeV": 47,
+    "source": "pB727_M4_blinded_v6.json"
    }
   },
   "pB700": {
@@ -175,19 +175,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   42,
-   45
+   45,
+   48
   ],
-  "with_present_samples_MeV": 49,
+  "with_present_samples_MeV": 52,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   149,
-   151
+   152,
+   154
   ],
-  "status": "2026-12-27 10:20 UTC.  45: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 42: with pB754 at 400 and pB770 at 500; 38: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-27 15:40 UTC, including the extra R-glueball error of Amendment 5.  48: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 45: with pB754 at 400 and pB770 at 500; 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 9396,
+  "recorded_since_2026-12-03": 9432,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -247,7 +247,7 @@ Finding to carry into the final error budget: on the coarse ensembles the test s
 excited states of the assumed size.  It depends on the assumed contamination, so no correction is applied; it is to be discussed with the result.
 Observed errors of cC540/cC560 (143, 152) are far above the typical 60 of the test: unusual noise, or something the model lacks.
 
-# Amendment 5: slow autocorrelation of the R-glueball on the PACS-CS ensembles (2026-12-27 15:50 UTC, BEFORE any dynamical unblinding)
+# Amendment 5: slow autocorrelation of the R-glueball on the PACS-CS ensembles (2026-12-27 15:40 UTC, BEFORE any dynamical unblinding)
 Trigger: the registered half-versus-half check of pB754.  The R-glueball energy is higher in the first than in the second half of its trajectories
 by 44(12) MeV ([3,6], bin 8; 37(7) with bin 2), in both streams (35(11), 40(9)); pB770 20(12), pB727 -13(12), pB700 5(11).  The
 plaquette drift is too small to explain it (about 6 MeV).  In all four the sixths of the streams scatter by about twice their bin-2 errors: a slow mode
