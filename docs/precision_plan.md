@@ -246,3 +246,15 @@ error falls like N^-0.19 and its real deviation like N^-0.24 (factor 0.76 and 0.
 Finding to carry into the final error budget: on the coarse ensembles the test shows a bias of about -13 MeV (0.4-0.45 of the error) from
 excited states of the assumed size.  It depends on the assumed contamination, so no correction is applied; it is to be discussed with the result.
 Observed errors of cC540/cC560 (143, 152) are far above the typical 60 of the test: unusual noise, or something the model lacks.
+
+# Amendment 5: slow autocorrelation of the R-glueball on the PACS-CS ensembles (2026-12-27 15:50 UTC, BEFORE any dynamical unblinding)
+Trigger: the registered half-versus-half check of pB754.  The R-glueball energy is higher in the first than in the second half of its trajectories
+by 44(12) MeV ([3,6], bin 8; 37(7) with bin 2), in both streams (35(11), 40(9)); pB770 20(12), pB727 -13(12), pB700 5(11).  The
+plaquette drift is too small to explain it (about 6 MeV).  In all four the sixths of the streams scatter by about twice their bin-2 errors: a slow mode
+that bin 2 does not cover.  Known: errors and these differences.  Not known: any unblinded dynamical splitting.
+Size (workflows/bin_error.py, bin 2 → 8): the R-glueball error grows by 1.3-1.8 on pB*, not on cA* and cC*; the statistical error of the splitting grows by
+0-20 % because the meson dominates it.  The splittings of the halves agree (pB754: 0.6-1.4 sigma, pB727: ≤ 1.1).
+RULE: fits, windows, weights and central values stay as they are (bin 2).  For the pB ensembles the statistical error of every splitting to the R-glueball
+gets an extra term in quadrature: sqrt(max(0, e8² - e2²)), where e_b is the R-glueball error with bin b in window [4,7] of bin_error.py.  Present size:
+8-12 MeV per ensemble.  It can only enlarge the error.  The half-versus-half and stream comparisons are reported with the result.
+OPEN: the pB754 difference is 3.7 sigma even with bin 8 (four ensembles were looked at).  Repeat with every later extension.

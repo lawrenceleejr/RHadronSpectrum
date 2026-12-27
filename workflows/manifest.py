@@ -305,7 +305,7 @@ error = {dagdir}/logs/$(NODE).err
                  f"request_disk = {a.disk}\nqueue\n")
     open(os.path.join(dagdir, "contract.sub"), "w").write(
         common + f"container_image = {a.image_gen}\nrequire_gpus = (Capability >= 6.0) && (GlobalMemoryMb >= 7000)\n"
-                 f"request_memory = {a.mem}\nrequest_disk = {a.disk}\nqueue\n")
+                 f"priority = 80\nrequest_memory = {a.mem}\nrequest_disk = {a.disk}\nqueue\n")
     open(os.path.join(dagdir, "dagman.config"), "w").write(
         f"DAGMAN_MAX_JOBS_SUBMITTED = {a.maxjobs}\nDAGMAN_MAX_JOBS_IDLE = {a.maxjobs}\n")
     dag = os.path.join(dagdir, f"{tag}_{'nucleon' if a.nucleon_roles else ('pwave' if a.pwave_role else 'quark')}.dag")
