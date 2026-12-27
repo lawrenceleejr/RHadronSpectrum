@@ -179,6 +179,7 @@ Application to pB754 (2026-12-26 22:15 UTC, before the 101 new configurations we
 downloaded): Δchi² 28.8 (11-22 with blocks of 100-400), all of it from stream 1 (22.7; stream 0: 3.4).  As for pB727 tau runs to its bound
 (2000): an upward drift over the whole stream, no plateau, no cut can be defined.  Same DECISION as for pB727, by precedent: no cut.  Size:
 ± 1.2e-4 in stream 1, about ± 0.4 % in r0/a.  Fixed check, REPORTED and never used to choose: stream 0 vs stream 1, and first vs second half.
+Application to pB770 (2026-12-27 02:15 UTC, 174 configurations, before the 52 new ones were measured): Δchi² 7.1 < 9 → no cut by the rule.
 Application to pB700 (2026-12-25 21:25 UTC, before any measurement; 90 configurations, one stream, trajectories 2510-6400): Δchi² 17.2 with the
 registered 50-trajectory blocks (8-11 with 100-300), tau ≈ 300: a relaxation is resolved.  CUT: trajectory > 2800 (bias 0.77 sigma), 81 of 90
 kept (--min-cfg=281).  Planned 200 counts configurations after the cut.
