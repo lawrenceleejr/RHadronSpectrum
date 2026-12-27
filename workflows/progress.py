@@ -19,7 +19,7 @@ PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "c
         "pB754s": None, "pB781": None}
 FORECAST = {"total_error_on_S_MeV": [43, 46], "with_present_samples_MeV": 51, "target_MeV": 35,
             "without_the_coarse_ensembles_MeV": [153, 155],
-            "status": "2026-12-26 20:40 UTC.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of "
+            "status": "2026-12-27 02:15 UTC.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of "
             "Amendment 4; 43: with pB754 at 400 and pB770 at 500; 39: every public configuration.  The 35 MeV target is not expected with "
             "this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original "
             "weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"}

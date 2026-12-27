@@ -1502,3 +1502,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754 plaquette: upward drift in stream 1 without a relaxation time, as in pB727 → no cut (precision_plan.md Amendment 2).  pB770: Δchi² 8.4 < 9,
   no cut.  Three of four PACS-CS ensembles show the plaquette rising slowly in one stream; stream and half comparisons will be reported.
 - pB770 extension downloading to 188 (66 new; 250 when pB727 is cleared).  No new blinded fit; forecast unchanged (present 51, planned 46).
+
+## 2026-12-27 02:15 UTC — check-in: quark solves are now the bottleneck
+- 65 jobs since 22:08 UTC, all exit 0.  quark/glue/loops: pB700 183/199/183 of 199, pB754 99/136/99 of 200, pB727 125/200/200 of 200, pB770
+  122/122/122 of 174.
+- pB770: 52 new configurations on disk (disk guard), plaquette test 7.1 < 9 → no cut.  Submitted: glue 44694716 (priority 72), quark 44694717 (50),
+  loops 44694718 (62).
+- Blinded error pB727 (125): 45 ⊕ 39 = 60 MeV (1⁻; 66 with 101); 0⁻ 25 ⊕ 31 = 40.
+- Forecast: present 51, planned 46, pB754 400 + pB770 500: 43, all public: 39.
+- About 245 configurations still need quark solves, on the weaker GPUs only while ~28 R-glueball nodes wait for the strong ones.

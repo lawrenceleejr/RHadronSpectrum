@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-26 22:20 UTC (next check-in ~02:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-27 02:15 UTC (next check-in ~06:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,11 +40,11 @@ Last update: 2026-12-26 22:20 UTC (next check-in ~02:15 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB700 (16 new → 199, --min-cfg=281; first 183 cleared): glue; quark; loops | 44691487; 44691488; 44691491 | M4 v5, r0/a, clear |
+| pB700 (16 new → 199, --min-cfg=281; first 183 cleared; glue done): quark; loops | 44691488; 44691491 | M4 v5, r0/a, clear |
 | pB754 (101 new → 200, no cut): glue; quark; loops | 44691489; 44691490; 44691491 | M4 v4, r0/a, stream + halves check, clear |
-| dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD again (code 1) | same | condor_release when 44691487 and 44691489 have ended |
-| pB770 download to 188 (then 250) | /tmp/fetch_pB770x.log | plaquette test (plaq_drift.py), submit |
-| pB727 (200, no cut; glue, loops done): quark (103 done) | 44677024 | M4, halves check, clear |
+| dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD again (code 1) | same | condor_release when glue 44691489 and 44694716 have ended; then also let quark solves use capability 7/8/9 again (qedit + solve.sub) |
+| pB770 (52 new → 174, no cut; then 250): glue; quark; loops | 44694716; 44694717; 44694718 | M4 v5, r0/a, clear, fetch to 250 |
+| pB727 (200, no cut; glue, loops done): quark (125 done) | 44677024 | M4, halves check, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
