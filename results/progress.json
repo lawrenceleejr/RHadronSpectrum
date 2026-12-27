@@ -1,11 +1,11 @@
 {
- "as_of": "2026-12-27T15:39Z",
+ "as_of": "2026-12-27T16:57Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 200,
    "downloaded": 101,
-   "quark": 118,
+   "quark": 142,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -118,8 +118,8 @@
   },
   "pB727": {
    "planned": 200,
-   "downloaded": 200,
-   "quark": 191,
+   "downloaded": 0,
+   "quark": 200,
    "glue": 200,
    "loops": 200,
    "r0_over_a": {
@@ -128,11 +128,11 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 191,
-    "stat_MeV": 38,
-    "window_MeV": 28,
-    "total_MeV": 47,
-    "source": "pB727_M4_blinded_v6.json"
+    "ncfg": 200,
+    "stat_MeV": 24,
+    "window_MeV": 19,
+    "total_MeV": 31,
+    "source": "pB727_M4_blinded_v7.json"
    }
   },
   "pB700": {
@@ -175,19 +175,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   45,
-   48
+   43,
+   46
   ],
-  "with_present_samples_MeV": 52,
+  "with_present_samples_MeV": 49,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
    152,
    154
   ],
-  "status": "2026-12-27 15:40 UTC, including the extra R-glueball error of Amendment 5.  48: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 45: with pB754 at 400 and pB770 at 500; 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-27 17:00 UTC, including the extra R-glueball error of Amendment 5.  46: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 43: with pB754 at 400 and pB770 at 500; 39: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 9432,
+  "recorded_since_2026-12-03": 9468,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -1547,3 +1547,11 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Amendment 5: extra error term, central values untouched.
 - Blinded errors (stat ⊕ window, before the extra term): pB727 (191) 38 ⊕ 28 = 47 (44 with 148); pB754 (118) 24 ⊕ 32 = 40 (37 with 99).
 - Forecast incl. extra term: present 52, planned 48, pB754 400 + pB770 500: 45, all public: 41.
+
+## 2026-12-27 17:00 UTC — check-in: pB727 complete (200) and cleared; downloads restarted
+- 61 jobs since 15:33 UTC, all exit 0.  quark: pB727 200 of 200, pB754 140 of 200, pB770 122 of 174.
+- Blinded error pB727 (200): 24 ⊕ 19 = 31 MeV (47 with 191: the 1⁻ window average changed); with the Amendment 5 term (7.5) also 31.  First vs second half:
+  splittings agree within 0.9 sigma in all 16 window pairs.
+- pB727 configurations deleted (200, 150.0 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB727.log.
+- Downloading in sequence (/tmp/fetch_next.sh, .log): pB770 to 250 (76 new), cC540 and cC560 to 240 (120 new each); about 170 GB, just inside the guard.
+- Forecast: present 49, planned 46, pB754 400 + pB770 500: 43, all public: 39.
