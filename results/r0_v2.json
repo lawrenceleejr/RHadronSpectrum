@@ -52,13 +52,13 @@
   },
   "pB770": {
    "r0_a": 5.18,
-   "stat": 0.04,
-   "plateau_syst": 0.03,
+   "stat": 0.03,
+   "plateau_syst": 0.02,
    "t_plateau": [
     5,
     8
    ],
-   "n_cfg": 122,
+   "n_cfg": 174,
    "bin": 5,
    "a_fm": 0.0965
   },
