@@ -1607,3 +1607,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Forecast incl. Amendment 5: present 45, planned 45, pB754 400 + pB770 500: 42, all public: 39 (before: 44, 43, 40, 37).
 - Amendment 6 registered: pB754 → 400, pB770 → 500, final sizes, about 1,100 GPU-h.  pB754 first batch (70 configurations, to 270) downloading since 13:20.
 - cC* solves got few GPUs because pB770 goes first; HMC DAGs stay on hold (about 150 configurations wait).
+
+## 2026-12-28 17:26 UTC — check-in: pB770 complete (250) and cleared; pB754 extension running
+- 205 jobs since 13:16 UTC, all exit 0.  quark: pB770 250 of 250, cC540 200 of 240, cC560 207 of 240, pB754 200 of 400.
+- Blinded errors (stat ⊕ window, MeV): pB770 v7 (250) 0- 22 ⊕ 24, 1- 22 ⊕ 16, quoted with the Amendment 5 term (7) 33 (57 with 212, 46 with 171);
+  cC540 v5 (200) 27 ⊕ 106 = 109 (129 with 166); cC560 v6 (207) 66 ⊕ 153 = 167 (125 with 164; its averaged window start moved from t = 3 to 8).
+- CAUTION: the quoted error of one ensemble jumps by tens of MeV when 40 configurations are added, because the window average jumps.  At fixed windows
+  the statistical error of pB770 falls smoothly (25, 23, 21 MeV).  The forecast therefore has an uncertainty of several MeV.  Rules stay (Amendment 4).
+- pB770 halves (125/125): splittings agree within 1.4 sigma in all 16 window pairs; R-glueball alone +21(7), +44(13) MeV (bin 2).
+- pB770 configurations deleted (128, 96.0 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB770.log.
+- pB754: 70 new downloaded; plaquette test: drift (chi2 improvement 32) but tau at the bound, no cut can be defined → no cut, as at 200.
+  Submitted: glue 44736423, quark 44736424 (priority 54), loops 44736427.  The remaining 130 (to 400) download since 17:23.
+- Forecast incl. Amendment 5: present 41, planned 41, pB754 400 + pB770 500: 38, all public: 35.

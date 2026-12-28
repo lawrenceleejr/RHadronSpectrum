@@ -270,3 +270,4 @@ Reason: σ(S) 45 MeV with the planned samples (pB770 at 212 has 57 MeV, more tha
 RULE: the sizes 400 and 500 are final numbers; the run is not stopped earlier or later because of a result, except for the GPU ceiling or missing files.
 Fits, windows, weights, cuts and Amendment 5 unchanged; plaquette test (Amendment 2) and half-versus-half check repeated at the final size.  The 35 MeV
 target is still not expected.  Order: pB754 in batches that fit the disk guard, pB770 after its present 250 are cleared.
+Plaquette test of pB754 at 270 (2026-12-28 17:22 UTC): dchi2 11-32, tau at the bound 2000, no cut definable → no cut (precedent pB727); final test at 400.
