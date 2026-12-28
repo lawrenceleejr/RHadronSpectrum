@@ -112,7 +112,7 @@ def glue_dag(a):
     tag = ens["tag"]
     base = os.path.join(DATA, tag)
     dagdir = os.path.join(base, a.dirname)
-    if subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && regexp("{dagdir}/", strcat(Args, " ", Arguments))', "-af", "ClusterId"],
+    if subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && (Iwd == "{dagdir}" || regexp("^{dagdir}/", UserLog))', "-af", "ClusterId"],
                       capture_output=True, text=True, check=True).stdout.strip():
         raise SystemExit(f"a DAG in {dagdir} is still queued; use --dirname")
     # configurations of R-glueball jobs in the queue (another DAG directory) are not submitted twice
