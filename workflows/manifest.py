@@ -183,6 +183,21 @@ queue
     print(dag, f"{n} configurations")
 
 
+def queued_dag_configs(base, dagdir):
+    """Configuration names in the DAG files of every queued DAGMan of this ensemble; refuses if one of them runs in dagdir."""
+    import glob as _glob
+    out = subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && regexp("^{base}/", UserLog)', "-af", "UserLog"],
+                         capture_output=True, text=True, check=True).stdout.split()
+    names = set()
+    for d in {os.path.dirname(x) for x in out}:
+        if d == dagdir:
+            raise SystemExit(f"a DAG in {dagdir} is still queued; use --dirname")
+        if "quark" in os.path.basename(d):
+            for f in _glob.glob(os.path.join(d, "*.dag")):
+                names |= set(re.findall(r"^JOB c_(\S+)", open(f).read(), re.M))
+    return names
+
+
 def quark_dag(a):
     """Quark production DAG: per stored configuration, one resumable `solve` node per kappa role
     (GPU, QUDA image) and a `contract` node (GPU, CuPy) depending on all of them.  Configurations
@@ -192,7 +207,8 @@ def quark_dag(a):
     ens = yaml.safe_load(open(a.ensemble))
     tag = ens["tag"]
     base = os.path.join(DATA, tag)
-    dagdir = os.path.join(base, "quark_dag")
+    dagdir = os.path.join(base, a.dirname)
+    busy = queued_dag_configs(base, dagdir) if not (a.nucleon_roles or a.pwave_role) else set()
     qdir = os.path.join(base, "quark")
     os.makedirs(os.path.join(dagdir, "logs"), exist_ok=True)
     os.makedirs(qdir, exist_ok=True)
@@ -213,7 +229,7 @@ def quark_dag(a):
         shutil.copy(a.ensemble, os.path.join(dagdir, "ens.yaml"))
         shutil.copy(os.path.join(HERE, "wrapper.sh"), dagdir)
     cfgs = sorted(_glob.glob(os.path.join(base, "s*", "out", f"{tag}_s*_c[0-9][0-9][0-9][0-9].h5")))
-    cfgs = [c for c in cfgs if int(c[-7:-3]) >= a.min_cfg]
+    cfgs = [c for c in cfgs if int(c[-7:-3]) >= a.min_cfg and os.path.basename(c)[:-3] not in busy]
     if a.every > 1:
         cfgs = [c for c in cfgs if int(c[-7:-3]) % a.every == 0]
     if a.limit:
@@ -415,6 +431,7 @@ def main():
     gd.add_argument("--maxjobs", type=int, default=10)
     qd = sub.add_parser("quark")
     qd.add_argument("ensemble")
+    qd.add_argument("--dirname", default="quark_dag", help="DAG directory below the ensemble (another one while a DAG is queued)")
     qd.add_argument("--image-quda", required=True)
     qd.add_argument("--image-gen", required=True)
     qd.add_argument("--gpureq", default="(Capability >= 7.0) && (GlobalMemoryMb >= 20000) && (Capability < 10.0)")  # no sm_120 kernels in the CUDA 12.4 image
