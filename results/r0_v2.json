@@ -53,12 +53,12 @@
   "pB770": {
    "r0_a": 5.18,
    "stat": 0.03,
-   "plateau_syst": 0.02,
+   "plateau_syst": 0.03,
    "t_plateau": [
     5,
     8
    ],
-   "n_cfg": 174,
+   "n_cfg": 250,
    "bin": 5,
    "a_fm": 0.0965
   },
@@ -87,28 +87,28 @@
    "a_fm": 0.1374
   },
   "cC560": {
-   "r0_a": 7.14,
-   "stat": 0.09,
-   "plateau_syst": 0.02,
+   "r0_a": 7.09,
+   "stat": 0.06,
+   "plateau_syst": 0.03,
    "t_plateau": [
     7,
     11
    ],
-   "n_cfg": 120,
+   "n_cfg": 212,
    "bin": 5,
-   "a_fm": 0.07
+   "a_fm": 0.0705
   },
   "cC540": {
-   "r0_a": 6.97,
-   "stat": 0.07,
-   "plateau_syst": 0.05,
+   "r0_a": 6.93,
+   "stat": 0.05,
+   "plateau_syst": 0.03,
    "t_plateau": [
     7,
     11
    ],
-   "n_cfg": 120,
+   "n_cfg": 240,
    "bin": 5,
-   "a_fm": 0.0717
+   "a_fm": 0.0722
   },
   "pB727": {
    "r0_a": 5.02,

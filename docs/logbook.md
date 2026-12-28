@@ -1564,3 +1564,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Submitted: glue pB770 44717350, cC540 44717351, cC560 44717352 (priority 75); quark cC540 44717353, cC560 44717354 (52); loops of all three
   44717355.  pB770's 76 new configurations get quark jobs when 44694717 has ended.  Waiting solves stay off capability 7.0/8.0/9.0.
 - Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 36.
+
+## 2026-12-28 01:10 UTC — check-in: pB754 complete (200) and cleared
+- 231 jobs since 20:58 UTC, all exit 0.  quark/glue/loops: pB754 200/200/200, pB770 135/190/250 of 250, cC540 138/138/240 of 240, cC560
+  139/138/212 of 240.
+- Blinded error pB754 (200, M4 v6): 18 ⊕ 21 = 28 MeV, 29 with the Amendment 5 term (9), same as with 189.
+- pB754 first vs second half at 200: splittings differ by at most 1.8 sigma (all 16 window pairs, bin 2; all have the same sign because they share the
+  R-glueball).  R-glueball alone: +44(12) MeV ([3,6], bin 8), unchanged, in both streams, still unexplained.
+- pB754 configurations deleted (101, 75.8 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB754.log.
+- r0/a with all loops: pB770 5.18(3)(3) (250), cC540 6.93(5)(3) (240; was 6.97(7)(5)), cC560 7.09(6)(3) (212; was 7.14(9)(2)).
+- Downloading the last 28 cC560 configurations.  No further downloads until the ~270 configurations waiting for solves are fewer.
+- Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 37 (was 36; new r0/a).
