@@ -1586,3 +1586,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB770 quark had grown by only 3 in 4 h: its solves had lower priority than cC* and excluded the strong GPUs.  Its 40 waiting solves and
   solve.sub now have priority 56 (cC*: 52) and accept capability 7.0-9.0.  cC* solves still exclude them until glue has ended (9 jobs left + 5 new).
 - Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 36.
+
+## 2026-12-28 09:16 UTC — check-in: all planned samples submitted; pB770 at 171
+- 201 jobs since 05:08 UTC, all exit 0.  quark/glue/loops: pB770 171/250/250 of 250 (138 at 05:08), cC540 178/240/240 of 240, cC560 179/240/240 of
+  240.  R-glueballs and loops of all planned samples are complete.
+- Blinded error pB770 (171, M4 v5): 0- 20 ⊕ 40, 1- 25 ⊕ 17; quoted (worse, with the Amendment 5 term 9) 46 MeV (47 with 122).
+- First vs second half: splittings agree in pB770 (≤ 1.2 sigma), cC540 (≤ 0.8), cC560 (≤ 0.4) in the window pairs looked at ([3,8]/[3,7], [4,9]/[4,7]).
+  R-glueball alone: cC540, cC560 agree; pB770 first half higher by 20(11) MeV ([3,6], bin 8), 43(15) ([4,7], bin 2): same sign as pB754, weaker.
+- r0/a cC560 7.07(7)(3) with 240 loops (7.09 with 212).
+- manifest.py quark: --dirname, skips configurations of queued DAGs.  Submitted in quark_dag2: pB770 44731211 (76 configurations, priority 56),
+  cC560 44731212 (28, priority 52).  cC* solves may use capability 7.0-9.0 again (R-glueballs are finished).
+- About 225 configurations wait for or run quark solves; HMC DAGs stay on hold.
+- Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 37.
