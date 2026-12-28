@@ -1629,4 +1629,4 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   configurations), quark 44739217 (quark_dag2, priority 54), loops 44739218.
 - Found before submission: the new glue DAG contained 4 configurations of a node of 44736423 that was not yet in the queue; manifest.py now reads the DAG files.
 - pB770 to 320 (70 new) downloading since 21:31.
-- Forecast incl. Amendment 5: see `forecast.py`; present and planned unchanged within 1 MeV.
+- Forecast incl. Amendment 5: present 41, planned 41, pB754 400 + pB770 500: 38, all public: 35 (unchanged); without the coarse ensembles about 140 (was 153).
