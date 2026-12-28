@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-28 17:26 UTC (next check-in ~21:25 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-28 21:32 UTC (next check-in ~01:30 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,11 +40,11 @@ Last update: 2026-12-28 17:26 UTC (next check-in ~21:25 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB754 200/200/200 (M4 v6 29 MeV); EXTENSION to 400 (Amendment 6): first 70: glue, quark (priority 54), loops; last 130 downloading (/tmp/fetch_pB754_400.log) | 44736423; 44736424; 44736427 | submit the 130 with --dirname glue_dag2 / quark_dag2; when glue has ended let pB754 solves use capability 7.0-9.0; M4 v7, halves, clear |
+| pB754 EXTENSION to 400 (Amendment 6; all downloaded, no cut; M4 v6 at 200: 29 MeV): glue; quark (priority 54); loops | 44736423, 44739216; 44736424, 44739217; 44739218 | when glue has ended let pB754 solves use capability 7.0-9.0 (both DAGs); M4 v7 at ~270, halves, r0/a, clear at 400 |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 250/250/250 (M4 v7 33 MeV), cleared; EXTENSION to 500 (Amendment 6) | - | download when pB754 is cleared or the guard allows |
+| pB770 250/250/250 (M4 v7 33 MeV), cleared; EXTENSION to 500 (Amendment 6): 70 downloading (/tmp/fetch_pB770_320.log) | - | plaq_drift.py, glue, loops, quark; rest when pB754 is cleared |
 | cC540 (glue, loops, r0/a DONE at 240; M4 v5 at 200: 109 MeV): quark | 44717353 | M4 v5, clear |
-| cC560 (glue, loops, r0/a DONE at 240; M4 v6 at 207: 167 MeV): quark; last 28 (quark_dag2) | 44717354; 44731212 | M4 v6, clear |
+| cC560 DONE 240/240/240, M4 v7 124 MeV, halves agree, cleared | - | |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |

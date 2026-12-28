@@ -1619,3 +1619,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754: 70 new downloaded; plaquette test: drift (chi2 improvement 32) but tau at the bound, no cut can be defined → no cut, as at 200.
   Submitted: glue 44736423, quark 44736424 (priority 54), loops 44736427.  The remaining 130 (to 400) download since 17:23.
 - Forecast incl. Amendment 5: present 41, planned 41, pB754 400 + pB770 500: 38, all public: 35.
+
+## 2026-12-28 21:32 UTC — check-in: cC560 complete (240) and cleared; pB754 fully downloaded, all jobs submitted
+- 298 jobs since 17:20 UTC, all exit 0.  quark/glue/loops: pB754 231/226/270 of 400, cC540 223/240/240 of 240, cC560 240/240/240.
+- Blinded error cC560 (240, M4 v7): 0- 47 ⊕ 34, 1- 67 ⊕ 104 = 124 (167 with 207).  At fixed windows the statistical error is 20 MeV.  Halves: splittings agree
+  within 0.6 sigma in all 16 window pairs; R-glueball alone +11(10), +3(15) MeV.
+- cC560 configurations deleted (120, 52.8 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_cC560.log.
+- pB754: 400 of 400 downloaded; plaquette test: no cut (precision_plan.md, incl. the single-stream result).  Submitted: glue 44739216 (glue_dag2, 130
+  configurations), quark 44739217 (quark_dag2, priority 54), loops 44739218.
+- Found before submission: the new glue DAG contained 4 configurations of a node of 44736423 that was not yet in the queue; manifest.py now reads the DAG files.
+- pB770 to 320 (70 new) downloading since 21:31.
+- Forecast incl. Amendment 5: see `forecast.py`; present and planned unchanged within 1 MeV.
