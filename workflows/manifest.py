@@ -113,12 +113,7 @@ def glue_dag(a):
     tag = ens["tag"]
     base = os.path.join(DATA, tag)
     dagdir = os.path.join(base, a.dirname)
-    if subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && (Iwd == "{dagdir}" || regexp("^{dagdir}/", UserLog))', "-af", "ClusterId"],
-                      capture_output=True, text=True, check=True).stdout.strip():
-        raise SystemExit(f"a DAG in {dagdir} is still queued; use --dirname")
-    # configurations of R-glueball jobs in the queue (another DAG directory) are not submitted twice
-    queued = set(subprocess.run(["condor_q", "-const", 'JobUniverse != 7 && regexp("^glue", Args)', "-af", "Args"],
-                                capture_output=True, text=True, check=True).stdout.split())
+    queued = queued_dag_configs(base, dagdir, "glue")  # not submitted twice
     os.makedirs(os.path.join(dagdir, "logs"), exist_ok=True)
     sha = code_tarball(os.path.join(dagdir, "code.tar.gz"))
     shutil.copy(a.ensemble, os.path.join(dagdir, "ens.yaml"))
@@ -139,7 +134,7 @@ def glue_dag(a):
     for cfgp in sorted(_glob.glob(os.path.join(base, "s*", "out", f"{tag}_s*_c[0-9][0-9][0-9][0-9].h5"))):
         if int(cfgp[-7:-3]) < a.min_cfg:
             continue
-        if os.path.basename(cfgp) in queued:
+        if os.path.basename(cfgp)[:-3] in queued:
             continue
         gp = cfgp.replace(".h5", "_glue.h5")
         if not (os.path.exists(gp) and good(gp)):
@@ -184,8 +179,8 @@ queue
     print(dag, f"{n} configurations")
 
 
-def queued_dag_configs(base, dagdir):
-    """Configuration names in the DAG files of every queued DAGMan of this ensemble; refuses if one of them runs in dagdir."""
+def queued_dag_configs(base, dagdir, kind="quark"):
+    """Configuration names in the DAG files of every queued DAGMan of this kind; refuses if one of them runs in dagdir."""
     import glob as _glob
     out = subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && regexp("^{base}/", UserLog)', "-af", "UserLog"],
                          capture_output=True, text=True, check=True).stdout.split()
@@ -193,9 +188,10 @@ def queued_dag_configs(base, dagdir):
     for d in {os.path.dirname(x) for x in out}:
         if d == dagdir:
             raise SystemExit(f"a DAG in {dagdir} is still queued; use --dirname")
-        if "quark" in os.path.basename(d):
+        if kind in os.path.basename(d):
             for f in _glob.glob(os.path.join(d, "*.dag")):
-                names |= set(re.findall(r"^JOB c_(\S+)", open(f).read(), re.M))
+                txt = open(f).read()
+                names |= set(re.findall(r"^JOB c_(\S+)", txt, re.M) if kind == "quark" else re.findall(r"[\s=]([^\s/]+_s\d+_c\d{4})\.h5", txt))
     return names
 
 
