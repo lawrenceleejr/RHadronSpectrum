@@ -261,3 +261,12 @@ RULE: fits, windows, weights and central values stay as they are (bin 2).  For t
 gets an extra term in quadrature: sqrt(max(0, e8² - e2²)), where e_b is the R-glueball error with bin b in window [4,7] of bin_error.py.  Present size:
 8-12 MeV per ensemble.  It can only enlarge the error.  The half-versus-half and stream comparisons are reported with the result.
 OPEN: the pB754 difference is 3.7 sigma even with bin 8 (four ensembles were looked at).  Repeat with every later extension.
+
+# Amendment 6: extensions pB754 → 400 and pB770 → 500 (2026-12-28 13:20 UTC, BEFORE any dynamical unblinding; based on ERRORS only)
+Known: errors, half-versus-half differences.  Not known: any unblinded dynamical splitting.
+Reason: σ(S) 45 MeV with the planned samples (pB770 at 212 has 57 MeV, more than at 171, because its window average moved to later times);
+42 MeV with both extensions; no other pair of ensembles gains as much per GPU-h.  Cost: 450 configurations x 2.4 GPU-h (measured today: solve
+0.86 h x 2, contraction 0.35 h, R-glueball 0.29 h) ≈ 1,100 GPU-h → total ≈ 14,000 of 20,000.
+RULE: the sizes 400 and 500 are final numbers; the run is not stopped earlier or later because of a result, except for the GPU ceiling or missing files.
+Fits, windows, weights, cuts and Amendment 5 unchanged; plaquette test (Amendment 2) and half-versus-half check repeated at the final size.  The 35 MeV
+target is still not expected.  Order: pB754 in batches that fit the disk guard, pB770 after its present 250 are cleared.
