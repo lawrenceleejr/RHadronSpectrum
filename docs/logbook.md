@@ -1598,3 +1598,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   cC560 44731212 (28, priority 52).  cC* solves may use capability 7.0-9.0 again (R-glueballs are finished).
 - About 225 configurations wait for or run quark solves; HMC DAGs stay on hold.
 - Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 37.
+
+## 2026-12-28 13:22 UTC — check-in: pB770 at 212, its error went UP; extensions registered (Amendment 6)
+- 183 jobs since 09:13 UTC, all exit 0.  quark: pB770 212 of 250 (DAG 44694717 finished), cC540 185 of 240, cC560 185 of 240.
+- Blinded error pB770 (212, M4 v6): 0- 34 ⊕ 45, 1- 35 ⊕ 34; with the Amendment 5 term (8.5) 57 MeV (46 with 171).  The averaged window start moved from
+  t = 4 to 5; at fixed windows the statistical error fell (25 → 23 MeV).  No rule changed.
+- pB770 halves: splittings agree within 1.2 sigma in all 16 window pairs; R-glueball alone +20(11) MeV ([3,6], bin 8), as before.
+- Forecast incl. Amendment 5: present 45, planned 45, pB754 400 + pB770 500: 42, all public: 39 (before: 44, 43, 40, 37).
+- Amendment 6 registered: pB754 → 400, pB770 → 500, final sizes, about 1,100 GPU-h.  pB754 first batch (70 configurations, to 270) downloading since 13:20.
+- cC* solves got few GPUs because pB770 goes first; HMC DAGs stay on hold (about 150 configurations wait).

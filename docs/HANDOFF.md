@@ -3,7 +3,7 @@
 ## NEEDS USER
 - (closed 2026-12-26) Averaging rule: user approved a change; the pre-registered synthetic test rejected all candidates (Amendment 4), so the
   ORIGINAL weights stay, final.  Do not try further weights.
-- INFORM: forecast 43 MeV with the planned samples, 37 with all public configurations; the 35 MeV target is not reachable by configurations alone.
+- INFORM: forecast 45 MeV with the planned samples, 42 with the extensions of Amendment 6, 39 with all public configurations; the 35 MeV target is not reachable by configurations alone.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-28 09:16 UTC (next check-in ~13:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-28 13:22 UTC (next check-in ~17:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -40,9 +40,9 @@ Last update: 2026-12-28 09:16 UTC (next check-in ~13:15 UTC).  Branch `claude/os
 ## In flight (DAGMan cluster IDs; directories under /scratch/llee/rhadron/data)
 | DAG | cluster | when done |
 |---|---|---|
-| pB754 DONE 200/200/200, M4 v6 29 MeV incl. Amendment 5, halves checked, cleared | - | extension to 400 only after the solve backlog is gone |
+| pB754 200/200/200 (M4 v6 29 MeV); EXTENSION to 400 (Amendment 6): 70 new downloading, /tmp/fetch_pB754_270.log | - | plaq_drift.py, glue, loops, quark (priority 54); then next batches |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 (glue, loops, r0/a DONE at 250; M4 v5 at 171: 46 MeV): last 3 of 174; last 76 (quark_dag2) | 44694717; 44731211 | M4 v6, bin_error, halves, clear |
+| pB770 (glue, loops, r0/a DONE at 250; M4 v6 at 212: 57 MeV): last quark (quark_dag2) | 44731211 | M4 v7, bin_error, halves, clear; then EXTENSION to 500 (Amendment 6) |
 | cC540 (glue, loops, r0/a DONE at 240; M4 v4 at 166: 129 MeV): quark | 44717353 | M4 v5, clear |
 | cC560 (glue, loops, r0/a DONE at 240; M4 v5 at 164: 125 MeV): quark; last 28 (quark_dag2) | 44717354; 44731212 | M4 v6, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
@@ -60,7 +60,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  183 measured and cleared (clear_measured.py pB700 --min-cfg=281), ENSEMBLE DONE: 199/199/199, M4 v5 23 MeV, cleared.  pB727 DONE 200/200/200, NO CUT (Amendment 2), M4 v7 31 MeV, halves agree, cleared.
    cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB770 to 250, cC* to 240 (pB700, pB754 submitted).
-   r0/a updated Dec 28 (cC540 6.93, cC560 7.07: 2735 and 2790 MeV per lattice unit).  Forecast: present 44 MeV, planned 43, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
+   r0/a updated Dec 28 (cC540 6.93, cC560 7.07: 2735 and 2790 MeV per lattice unit).  Forecast: present 45 MeV, planned 45, extensions 42, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
