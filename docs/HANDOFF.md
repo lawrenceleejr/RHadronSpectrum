@@ -3,7 +3,7 @@
 ## NEEDS USER
 - (closed 2026-12-26) Averaging rule: user approved a change; the pre-registered synthetic test rejected all candidates (Amendment 4), so the
   ORIGINAL weights stay, final.  Do not try further weights.
-- INFORM: forecast 43 MeV with the planned samples, 37 with all public configurations; the 35 MeV target is not reachable by configurations alone.
+- INFORM: forecast 43 MeV with the planned samples, 36 with all public configurations; the 35 MeV target is not reachable by configurations alone.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-28 01:10 UTC (next check-in ~05:10 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-28 05:12 UTC (next check-in ~09:10 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,10 +42,10 @@ Last update: 2026-12-28 01:10 UTC (next check-in ~05:10 UTC).  Branch `claude/os
 |---|---|---|
 | pB754 DONE 200/200/200, M4 v6 29 MeV incl. Amendment 5, halves checked, cleared | - | extension to 400 only after the solve backlog is gone |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 (52 new → 174, no cut; glue, loops, r0/a done): quark | 44694717 | M4 v5; then submit the next 76 |
+| pB770 (52 new → 174, no cut; glue, loops, r0/a done): quark, priority 56, all GPUs 7.0-9.0 since Dec 28 05:10 | 44694717 | M4 v5; then submit the next 76 |
 | pB770 (76 more → 250, no cut): glue; loops; quark NOT yet submitted | 44717350; 44717355 | submit quark when 44694717 has ended |
-| cC540 (120 new → 240, no cut): glue; quark; loops | 44717351; 44717353; 44717355 | M4 v4, r0/a, clear |
-| cC560 (92 new → 212, no cut; last 28 downloading since 01:06 UTC Dec 28, /tmp/fetch_cC560_240.log; then plaq_drift.py, glue + loops now, quark only after 44717354 has ended): glue; quark; loops | 44717352; 44717354; 44717355 | M4 v5, r0/a, clear |
+| cC540 (240, no cut; M4 v4 at 166: 129 MeV): glue; quark | 44717351; 44717353 | M4 v5, clear |
+| cC560 (240 downloaded, no cut; M4 v5 at 164: 125 MeV): glue; glue of last 28 (glue_dag2); quark; loops of last 28 | 44717352; 44726435; 44717354; 44726436 | quark for the last 28 when 44717354 has ended; M4 v6, r0/a, clear |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
 | HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |

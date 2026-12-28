@@ -1575,3 +1575,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - r0/a with all loops: pB770 5.18(3)(3) (250), cC540 6.93(5)(3) (240; was 6.97(7)(5)), cC560 7.09(6)(3) (212; was 7.14(9)(2)).
 - Downloading the last 28 cC560 configurations.  No further downloads until the ~270 configurations waiting for solves are fewer.
 - Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 37 (was 36; new r0/a).
+
+## 2026-12-28 05:12 UTC — check-in: cC560 downloads complete; pB770 solves moved first
+- 212 jobs since 01:03 UTC, all exit 0.  quark/glue/loops: pB770 138/242/250 of 250, cC540 166/206/240 of 240, cC560 164/206/212 of 240.
+- cC560: 240 of 240 downloaded.  Plaquette test: max. chi2 improvement 0.8 (all), 1.9 (s0) < 9 → no cut.  Submitted for the 28 new ones: glue
+  44726435 (directory glue_dag2), loops 44726436.  Quark when 44717354 has ended.
+- manifest.py glue: --dirname, refuses a directory whose DAG is queued, skips configurations of queued glue jobs.
+- Blinded errors (stat ⊕ window, MeV): cC540 v4 (166) 32 ⊕ 125 = 129 (143 with 120); cC560 v5 (164) 25 ⊕ 122 = 125 (152 with 120).  The window spread
+  dominates.  R-glueball errors on cC* do not grow with the bin size (bin 2 to 8), as before.
+- pB770 quark had grown by only 3 in 4 h: its solves had lower priority than cC* and excluded the strong GPUs.  Its 40 waiting solves and
+  solve.sub now have priority 56 (cC*: 52) and accept capability 7.0-9.0.  cC* solves still exclude them until glue has ended (9 jobs left + 5 new).
+- Forecast incl. Amendment 5: present 44, planned 43, pB754 400 + pB770 500: 40, all public: 36.
