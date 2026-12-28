@@ -8,6 +8,7 @@ Code is shipped as code.tar.gz built from a *committed* git SHA (`git archive`).
 """
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
