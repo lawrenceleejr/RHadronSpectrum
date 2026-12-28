@@ -111,7 +111,13 @@ def glue_dag(a):
     ens = yaml.safe_load(open(a.ensemble))
     tag = ens["tag"]
     base = os.path.join(DATA, tag)
-    dagdir = os.path.join(base, "glue_dag")
+    dagdir = os.path.join(base, a.dirname)
+    if subprocess.run(["condor_q", "-const", f'JobUniverse == 7 && regexp("{dagdir}/", strcat(Args, " ", Arguments))', "-af", "ClusterId"],
+                      capture_output=True, text=True, check=True).stdout.strip():
+        raise SystemExit(f"a DAG in {dagdir} is still queued; use --dirname")
+    # configurations of R-glueball jobs in the queue (another DAG directory) are not submitted twice
+    queued = set(subprocess.run(["condor_q", "-const", 'JobUniverse != 7 && regexp("^glue", Args)', "-af", "Args"],
+                                capture_output=True, text=True, check=True).stdout.split())
     os.makedirs(os.path.join(dagdir, "logs"), exist_ok=True)
     sha = code_tarball(os.path.join(dagdir, "code.tar.gz"))
     shutil.copy(a.ensemble, os.path.join(dagdir, "ens.yaml"))
@@ -131,6 +137,8 @@ def glue_dag(a):
     todo = {}
     for cfgp in sorted(_glob.glob(os.path.join(base, "s*", "out", f"{tag}_s*_c[0-9][0-9][0-9][0-9].h5"))):
         if int(cfgp[-7:-3]) < a.min_cfg:
+            continue
+        if os.path.basename(cfgp) in queued:
             continue
         gp = cfgp.replace(".h5", "_glue.h5")
         if not (os.path.exists(gp) and good(gp)):
@@ -399,6 +407,7 @@ def main():
     gd.add_argument("--good-since", required=True, help="first git SHA with the deterministic basis")
     gd.add_argument("--batch", type=int, default=20)
     gd.add_argument("--min-cfg", type=int, default=0, help="thermalisation cut (workflows/therm_cut.py): c = (traj - 500) / 10")
+    gd.add_argument("--dirname", default="glue_dag", help="DAG directory below the ensemble (another one while a DAG is queued)")
     gd.add_argument("--image", required=True)
     gd.add_argument("--gpureq", default="(Capability == 7.0 || Capability == 8.0 || Capability == 9.0) && (GlobalMemoryMb >= 7000)")
     gd.add_argument("--mem", default="8GB")
