@@ -281,3 +281,13 @@ Half-versus-half check of pB754 (2026-12-29 09:44 UTC; 353 configurations, 400 f
 negative in all 16 window pairs, largest -84(35) MeV (1⁻, [4,9]/[4,7]; 2.4 sigma; was 1.8 at 200, 1.5 at 268).  R-glueball alone +33(9) MeV ([3,6], bin 8).
 Tested causes (workflows/glue_drift.py): measurement batch, late minus early -3(6) MeV → excluded; plaquette, high minus low -9(6) MeV per 15.5e-5, and the halves
 differ by -6.1e-5 → about 4 MeV, too small.  Unexplained.  No rule, window or cut is changed; to be reported with the result, and repeated at 400.
+
+# Amendment 7: pB754, halves of the run disagree; what will be reported (2026-12-29 14:02 UTC, BEFORE any dynamical unblinding)
+Final half-versus-half check of pB754 (400, 199/201; differences only): splittings first minus second half negative in all 16 (correlated) window pairs, -41 to
+-93 MeV, largest -93(33) (0⁻, [4,9]/[4,7]; 2.8 sigma; 1.8 at 200, 1.5 at 268, 2.4 at 353).  R-glueball alone +33(9) ([3,6], bin 8), R-meson alone -8 to -48,
+≤ 1.6 sigma.  Streams 0 and 1 agree on the splitting (≤ 0.8 sigma).  Causes excluded: see above (batches, plaquette).  Unexplained; one of eight ensembles was
+expected to show 2.8 sigma by chance with about 4 % probability, so a fluctuation is possible but not likely.
+Known: this difference and all errors.  Not known: any unblinded dynamical splitting, or in which direction pB754 pulls the combined result.
+RULE: pB754 stays in the central fit with all 400 configurations, its error and window rule unchanged.  Next to the result the combined fit ALSO REPORTS the value
+without pB754 (combined.full → "without_unstable"), its shift and error.  It never enters the average or the error, and never decides which number is
+quoted as central.  A shift beyond 1 sigma of the quoted error is stated in the abstract of the result, not only in a table.
