@@ -1650,7 +1650,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - R-glueball jobs wait up to 3.4 h for a GPU with strong double precision and >= 23 GB (2 run, 14 wait; 30-50 min per job); solves of pB754: 26 running.
 - No new blinded fit (pB754 grew by 38; next at 400).  Forecast unchanged: 41 / 40 / 39 / 35.  About 225 configurations wait for solves; HMC DAGs on hold.
 
-## 2026-12-29 09:50 UTC — check-in: pB754 at 353; its halves disagree a little more; two causes excluded
+## 2026-12-29 09:44 UTC — check-in: pB754 at 353; its halves disagree a little more; two causes excluded
 - 161 jobs since 05:39 UTC, all exit 0.  quark/glue/loops: pB754 353/400/400 of 400, pB770 250/300/365 of 500.
 - Blinded error pB754 (353, M4 v8): 0- 17 ⊕ 26, 1- 18 ⊕ 27, quoted with the Amendment 5 term (8) 33 MeV (30 with 268).  At fixed windows the statistical error
   falls (21 → 18 MeV); the window part did not.
