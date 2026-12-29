@@ -1,29 +1,29 @@
 {
- "as_of": "2026-12-28T21:29Z",
+ "as_of": "2026-12-29T01:38Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 232,
-   "glue": 226,
-   "loops": 270,
+   "quark": 269,
+   "glue": 327,
+   "loops": 400,
    "r0_over_a": {
     "value": 5.16,
-    "stat": 0.03,
-    "syst": 0.01
+    "stat": 0.02,
+    "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 200,
-    "stat_MeV": 18,
-    "window_MeV": 21,
-    "total_MeV": 28,
-    "source": "pB754_M4_blinded_v6.json"
+    "ncfg": 268,
+    "stat_MeV": 17,
+    "window_MeV": 24,
+    "total_MeV": 29,
+    "source": "pB754_M4_blinded_v7.json"
    }
   },
   "pB770": {
    "planned": 250,
-   "downloaded": 0,
+   "downloaded": 72,
    "quark": 250,
    "glue": 250,
    "loops": 250,
@@ -61,8 +61,8 @@
   },
   "cC540": {
    "planned": 240,
-   "downloaded": 120,
-   "quark": 223,
+   "downloaded": 0,
+   "quark": 240,
    "glue": 240,
    "loops": 240,
    "r0_over_a": {
@@ -71,11 +71,11 @@
     "syst": 0.03
    },
    "S_error_blinded": {
-    "ncfg": 200,
+    "ncfg": 240,
     "stat_MeV": 27,
-    "window_MeV": 106,
-    "total_MeV": 109,
-    "source": "cC540_M4_blinded_v5.json"
+    "window_MeV": 98,
+    "total_MeV": 101,
+    "source": "cC540_M4_blinded_v6.json"
    }
   },
   "cA825": {
@@ -175,8 +175,8 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   38,
-   41
+   39,
+   40
   ],
   "with_present_samples_MeV": 41,
   "target_MeV": 35,
@@ -184,10 +184,10 @@
    138,
    140
   ],
-  "status": "2026-12-28 21:32 UTC, including the extra R-glueball error of Amendment 5.  41: planned samples of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 38: with pB754 at 400 and pB770 at 500; 35: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-29 01:38 UTC, including the extra R-glueball error of Amendment 5.  40: planned samples (pB754 now 400) of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 39: with pB754 at 400 and pB770 at 500; 35: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 10336,
+  "recorded_since_2026-12-03": 10504,
   "unrecorded_before_estimate": [
    2000,
    2500

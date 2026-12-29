@@ -40,13 +40,13 @@
   },
   "pB754": {
    "r0_a": 5.16,
-   "stat": 0.03,
-   "plateau_syst": 0.01,
+   "stat": 0.02,
+   "plateau_syst": 0.02,
    "t_plateau": [
     5,
     8
    ],
-   "n_cfg": 200,
+   "n_cfg": 400,
    "bin": 5,
    "a_fm": 0.0969
   },

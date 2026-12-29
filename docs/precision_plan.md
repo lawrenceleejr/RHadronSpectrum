@@ -274,3 +274,5 @@ Plaquette test of pB754 at 270 (2026-12-28 17:22 UTC): dchi2 11-32, tau at the b
 Final plaquette test of pB754 at 400 (2026-12-28 21:30 UTC, before the last 130 were measured): registered fit (all streams, 50-trajectory blocks) dchi2 32.4,
 tau at the bound 2000 → no cut (precedent pB727).  Stated for completeness: stream 1 ALONE in 50-trajectory blocks gives tau 461 and a cut at 3300, but not in
 200-trajectory blocks (tau at the bound); per-stream fits are not the registered rule, so no cut follows.  The half-versus-half comparison covers this.
+Plaquette test of pB770 at 320 (2026-12-29 01:33 UTC, before the 70 new ones were measured): registered fit dchi2 19.1, tau at the bound 2000 → no cut
+definable → no cut (precedent pB727); final test at 500.

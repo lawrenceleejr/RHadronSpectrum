@@ -1630,3 +1630,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Found before submission: the new glue DAG contained 4 configurations of a node of 44736423 that was not yet in the queue; manifest.py now reads the DAG files.
 - pB770 to 320 (70 new) downloading since 21:31.
 - Forecast incl. Amendment 5: present 41, planned 41, pB754 400 + pB770 500: 38, all public: 35 (unchanged); without the coarse ensembles about 140 (was 153).
+
+## 2026-12-29 01:38 UTC — check-in: cC540 complete (240) and cleared; pB754 at 268; pB770 extension submitted
+- 204 jobs since 21:26 UTC, all exit 0.  quark/glue/loops: pB754 268/323/400 of 400, pB770 250/250/250 of 500, cC540 240/240/240.
+- Blinded errors (stat ⊕ window, MeV): cC540 v6 (240) 27 ⊕ 98 = 102 (109 with 200); pB754 v7 (268) 0- 17 ⊕ 24, 1- 16 ⊕ 16, quoted with the Amendment 5 term (7)
+  30 (29 with 200).
+- Halves: cC540 splittings agree within 0.7 sigma, R-glueball alone -3(10), -9(14).  pB754 splittings within 1.5 sigma (all with the same sign); R-glueball alone,
+  now with 323 configurations: +38(10) MeV ([3,6], bin 8), both streams (37(9), 30(9)).  The shift is confirmed with new configurations, NOT explained.
+- r0/a pB754 5.16(2)(2) with 400 loops (unchanged).
+- cC540 configurations deleted (120, 52.8 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_cC540.log.
+- pB770: 320 downloaded, plaquette test no cut.  Submitted: glue 44740409, quark 44740410 (priority 53), loops 44740411.  64 more (to 384) downloading since 01:37.
+- About 200 configurations wait for solves; HMC DAGs stay on hold.
+- Forecast incl. Amendment 5: present 41, planned (pB754 400) 40, + pB770 500: 39, all public: 35.
