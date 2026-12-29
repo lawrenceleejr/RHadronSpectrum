@@ -1658,3 +1658,12 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   (-3(6) MeV), plaquette drift (about 4 MeV).  Details in precision_plan.md.  OPEN.
 - pB770 quark has not started (pB754 first); glue 13 of 34 jobs done, waiting for strong GPUs.  About 180 configurations wait for solves; HMC DAGs on hold.
 - Forecast incl. Amendment 5: present 42, pB754 400: 42, + pB770 500: 40, all public: 36.
+
+## 2026-12-29 14:05 UTC — check-in: pB754 complete (400); its halves disagree by up to 2.8 sigma (Amendment 7)
+- 155 jobs from 09:41 to 13:45 UTC, all exit 0.  quark/glue/loops: pB754 400/400/400, pB770 250/340/383 of 500.
+- Blinded error pB754 (400, M4 v9): 0- 16 ⊕ 23, 1- 17 ⊕ 25, quoted with the Amendment 5 term (8) 31 MeV (33 with 353).
+- Halves of pB754: splittings -41 to -93 MeV in all 16 window pairs, largest -93(33) (2.8 sigma).  Unexplained.  Amendment 7: pB754 stays in the central fit
+  unchanged; the combined fit also reports the result without it ("without_unstable" in combined.py; synthetic data without noise: shift 0, error 31 → 39 MeV).
+- pB754 configurations deleted (200, 150.0 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB754.log.
+- pB770: last 117 downloading since 14:00.  22 of its solves run.  About 130 configurations wait for solves; HMC DAGs on hold.
+- Forecast incl. Amendment 5: present 41, + pB770 500: 40, all public: 36.
