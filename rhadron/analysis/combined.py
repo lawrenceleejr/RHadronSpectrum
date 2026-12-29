@@ -111,12 +111,13 @@ def full(points, **kw):
 
 
 def load_points(ensembles, channel, action="HYP2"):
-    """ensembles: [dict(tag, m4 (json path), r0a, r0a_err, ampi, ampi_err, L)]; channel e.g. rmeson_x/l1/ud/1m."""
+    """ensembles: [dict(tag, m4 (json path), r0a, r0a_err, ampi, ampi_err, L[, glue_extra])]; channel e.g. rmeson_x/l1/ud/1m.
+    glue_extra: R-glueball error of Amendment 5 in lattice units, added in quadrature (pB* only)."""
     out = []
     for e in ensembles:
         d = json.load(open(e["m4"]))
         if d["blinded"]:
             raise RuntimeError(f"{e['m4']} is blinded: the per-ensemble offset makes a combined fit meaningless")
         c = d["channels"][f"{action}/{channel}"]
-        out.append({**e, "aE": c["a_dE_vs_gluelump_blinded"], "aE_err": float(np.hypot(c["dE_stat"], c["dE_syst"]))})
+        out.append({**e, "aE": c["a_dE_vs_gluelump_blinded"], "aE_err": float(np.sqrt(c["dE_stat"] ** 2 + c["dE_syst"] ** 2 + e.get("glue_extra", 0.0) ** 2))})
     return out

@@ -62,3 +62,14 @@ def test_without_coarse_is_reported_but_not_used():
     assert len(c["ensembles"]) == 8 and n["ensembles"] == [e[0] for e in ENS if e[0][:2] != "cA"]
     assert n["err_MeV"] > c["err_MeV"]
     assert c["err_total_MeV"] == pytest.approx(np.sqrt(c["err_MeV"] ** 2 + c["err_scale_MeV"] ** 2 + c["err_fv_MeV"] ** 2))
+
+
+def test_reported_without_unstable_and_glue_extra(tmp_path):
+    q = full(make(60.0, 0.08, 2.0), nmc=50)
+    assert "pB754" not in q["without_unstable"]["ensembles"] and len(q["without_unstable"]["ensembles"]) == len(ENS) - 1
+    assert "pB754" in q["ensembles"] and abs(q["without_unstable"]["shift_MeV"]) < 25
+    f = tmp_path / "m4.json"
+    f.write_text(json.dumps({"blinded": False, "channels": {"HYP2/x": {"a_dE_vs_gluelump_blinded": 0.1, "dE_stat": 0.003, "dE_syst": 0.0}}}))
+    e = dict(tag="pB754", m4=str(f))
+    assert abs(load_points([e], "x")[0]["aE_err"] - 0.003) < 1e-12
+    assert abs(load_points([{**e, "glue_extra": 0.004}], "x")[0]["aE_err"] - 0.005) < 1e-12
