@@ -1668,7 +1668,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB770: last 117 downloading since 14:00.  22 of its solves run.  About 130 configurations wait for solves; HMC DAGs on hold.
 - Forecast incl. Amendment 5: present 41, + pB770 500: 40, all public: 36.
 
-## 2026-12-29 18:05 UTC — check-in: pB770 fully downloaded (500) and submitted; unblinding inputs prepared
+## 2026-12-29 18:02 UTC — check-in: pB770 fully downloaded (500) and submitted; unblinding inputs prepared
 - 121 jobs since 13:45 UTC, all exit 0.  quark/glue/loops: pB770 283/383/383 of 500.  All other central ensembles are complete.
 - pB770: last 117 downloaded.  Final plaquette test: registered fit dchi2 25.4, tau at the bound → no cut (precedent pB727).  Submitted: glue 44749117,
   quark 44749118 (quark_dag3, priority 53), loops 44749125.
