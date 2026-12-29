@@ -1678,3 +1678,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - FOUND: two registered systematics had not been started: pB754s (strange mass, 200 configurations) and pB781 (finite-volume variant, 198).  pB754s: first 64
   downloading since 18:01.  pB781: file names now parsed; to be decided by cost (light quark mass, slow solves).
 - No new blinded fit; forecast unchanged (41 / 40 / 36).
+
+## 2026-12-29 22:06 UTC — check-in: pB770 at 315; final-table code ready; pB754s submitted
+- 117 jobs since 17:58 UTC, all exit 0.  quark/glue/loops: pB770 315/399/500 of 500.
+- Blinded error pB770 (315, M4 v8): 0- 21 ⊕ 36, 1- 29 ⊕ 20, quoted with the Amendment 5 term (7) 42 MeV (33 with 250; window average again).  At fixed windows
+  the statistical error is 19-20 MeV (21-22 with 250).
+- pB770 halves: splittings agree within 1.5 sigma in all 16 window pairs, mostly POSITIVE (pB754: all negative); R-glueball alone +24(8) MeV ([3,6], bin 8).
+- pB754s: 64 downloaded, plaquette test no cut (dchi2 0.9).  Submitted: glue 44750795 (priority 74), quark 44750796 (51), loops 44750797.
+- Final table: rhadron/analysis/spectrum.py (static action, strange mass, thresholds, Delta_conv), 3 tests on synthetic files pass; recipes in Amendment 8.
+- Few GPUs: 10 solves run, 20 R-glueball jobs wait.  dC56 HMC (44591633, finite-volume check) held four strong GPUs: put on hold, its 4 running jobs finish.
+  The 38 waiting solves of 44740410 may now use capability 7.0-9.0; the R-glueball jobs keep the higher priority.
+- Forecast incl. Amendment 5: present 44, pB770 500: 43, all public: 39 (before 41, 40, 36; caused by pB770).

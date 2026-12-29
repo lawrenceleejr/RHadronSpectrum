@@ -3,7 +3,7 @@
 ## NEEDS USER
 - (closed 2026-12-26) Averaging rule: user approved a change; the pre-registered synthetic test rejected all candidates (Amendment 4), so the
   ORIGINAL weights stay, final.  Do not try further weights.
-- INFORM: forecast 41 MeV with pB754 at 400, 40 with the extensions of Amendment 6, 36 with all public (uncertain by several MeV) configurations; the 35 MeV target is not reachable by configurations alone.
+- INFORM: forecast 43 MeV with the extensions of Amendment 6, 39 with all public (uncertain by several MeV) configurations; the 35 MeV target is not reachable by configurations alone.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-29 18:02 UTC (next check-in ~22:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-29 22:06 UTC (next check-in ~02:05 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,13 +42,13 @@ Last update: 2026-12-29 18:02 UTC (next check-in ~22:00 UTC).  Branch `claude/os
 |---|---|---|
 | pB754 DONE 400/400/400, M4 v9 31 MeV, cleared; run halves differ by up to 2.8 sigma → Amendment 7 (also report the result without it) | - | |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 (M4 v7 at 250: 33 MeV); EXTENSION to 500 (Amendment 6; all downloaded, no cut): glue; quark (priority 53); loops | 44749117; 44740410, 44743278, 44749118; 44749125 | M4 v8 when grown by ~60; when glue has ended let solves use capability 7.0-9.0; final M4, halves, clear |
-| pB754s (strange-mass systematic, registered 200): first 64 downloading (/tmp/fetch_pB754s_64.log) | - | validate (published a m_pi), plaq_drift, glue, loops, quark (priority below pB770) |
-| UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | write the open scripts |
+| pB770 to 500 (Amendment 6; loops done, no cut; M4 v8 at 315: 42 MeV): glue; quark (priority 53; 44740410 may use all GPUs) | 44749117; 44740410, 44743278, 44749118 | when glue has ended let all solves use capability 7.0-9.0; M4 v9 at ~380, final at 500, halves, r0/a, clear |
+| pB754s (strange-mass systematic, registered 200, no cut at 64): glue; quark (priority 51); loops | 44750795; 44750796; 44750797 | validate a m_pi (published 0.17671(129)); download the other 136 when the guard allows |
+| UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | final table: rhadron/analysis/spectrum.py (Amendment 8); open: combined_inputs.json, isoscalar estimate |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |
 | cC560 DONE 240/240/240, M4 v7 124 MeV, halves agree, cleared | - | |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
-| HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (priority 5) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
+| HMC dB570 s2 / s0+s3 / s1; dC54 s0 / s1-s3; dC56 (ON HOLD since Dec 29 22:05) | 44584083, 44598861, 44613031; 44598862, 44603820; 44591633 | finite-volume check only |
 | HELD on purpose (code 1): dC56 quark, dC56 glue | 44584091, 44584084 | wait for the dC56 cut |
 Retired: dB410 HMC (superseded by pB754), dB700 HMC (184 post-cut cfgs).  Removed: dC54 quark/glue (no post-cut configuration yet).
 Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/quark/out).
@@ -62,7 +62,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    wloop pB700:281; fetch --min-traj 2800, n counts post-cut only; delete nothing pre-cut yet).  183 measured and cleared (clear_measured.py pB700 --min-cfg=281), ENSEMBLE DONE: 199/199/199, M4 v5 23 MeV, cleared.  pB727 DONE 200/200/200, NO CUT (Amendment 2), M4 v7 31 MeV, halves agree, cleared.
    cC560, cC540 DONE 120/120, cleared; cA800 (M4 v3), cA825 (M4 v3) DONE 400/400, cleared.  dB570 M4 v6 (39 cfgs, cut 900) done.
    ORDER (workflows/forecast.py, errors only): pB770 to 250, cC* to 240 (pB700, pB754 submitted).
-   r0/a updated Dec 28 (cC540 6.93, cC560 7.07: 2735 and 2790 MeV per lattice unit).  Forecast: present 41 MeV, extensions 40, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
+   r0/a updated Dec 28 (cC540 6.93, cC560 7.07: 2735 and 2790 MeV per lattice unit).  Forecast: present 44 MeV, extensions 43, target 35 not expected (see NEEDS USER).  Update INPUT in forecast.py
    after each blinded M4.  Tools: window_spread.py, correlator_check.py, error_scaling.py.
    "ncfg" in the M4 json counts QUARK configurations; the number used in the splitting is channels["HYP2/gluelump/T1g-"]["n"].
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.

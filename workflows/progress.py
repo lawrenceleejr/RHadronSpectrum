@@ -17,10 +17,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.expanduser("~/rhadron_persist/gpuh_state.json")
 PLAN = {"pB754": 200, "pB770": 250, "cC560": 240, "cC540": 240, "cA825": 400, "cA800": 400, "pB727": 200, "pB700": 200,
         "pB754s": None, "pB781": None}
-FORECAST = {"total_error_on_S_MeV": [40, 41], "with_present_samples_MeV": 41, "target_MeV": 35,
-            "without_the_coarse_ensembles_MeV": [136, 137],
-            "status": "2026-12-29 18:02 UTC, including the extra R-glueball error of Amendment 5.  41: planned samples (pB754 at 400) of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of "
-            "Amendment 4; 40: with pB770 at 500; 36: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33 MeV).  The 35 MeV target is not expected with "
+FORECAST = {"total_error_on_S_MeV": [43, 44], "with_present_samples_MeV": 44, "target_MeV": 35,
+            "without_the_coarse_ensembles_MeV": [138, 139],
+            "status": "2026-12-29 22:06 UTC, including the extra R-glueball error of Amendment 5.  43: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of "
+            "Amendment 4; 39: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33, 42 MeV).  The 35 MeV target is not expected with "
             "this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original "
             "weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"}
 

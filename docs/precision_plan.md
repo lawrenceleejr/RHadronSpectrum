@@ -293,3 +293,15 @@ without pB754 (combined.full → "without_unstable"), its shift and error.  It n
 quoted as central.  A shift beyond 1 sigma of the quoted error is stated in the abstract of the result, not only in a table.
 
 Final plaquette test of pB770 at 500 (2026-12-29 18:00 UTC, before the last 117 were measured): registered fit dchi2 25.4, tau at the bound → no cut (precedent pB727).
+
+# Amendment 8: strange-mass systematic, static action and thresholds, exact recipes (2026-12-29 22:06 UTC, BEFORE any dynamical unblinding)
+Known: errors only.  Nothing of pB754s has been measured.  Code: rhadron/analysis/spectrum.py (tested on synthetic files; refuses blinded ones).
+- Strange mass: the simulated m_s - m_ud is too heavy by a fraction f = 0.165 (from kappa_s 0.13640 vs 0.13663).  Systematic of every channel = f x |E(us) - E(ud)|
+  of the same J^P (twice that for ss; J^P = 1- for R-baryons): valence slope, also taken as the bound of the sea effect in ud channels.  Direct check: pB754s
+  minus pB754, scaled to the physical kappa_s, is REPORTED with its error; it replaces the systematic only if it is larger AND above 2 sigma.  Reason: its
+  expected error (about 45 MeV) is far larger than the expected effect; using |difference| always would add noise to the budget.
+- Static action: |HYP1 - HYP2| of the combined results, in quadrature.
+- Thresholds: R-glueball + pi (ud), + K (us), + eta (ss), + N (R-baryon), with EXPERIMENTAL light-hadron masses (they are the values at the physical point);
+  Delta_conv = E(R-baryon) + m_pi - E(R-meson) - m_N from jackknife differences.  Categories: the pre-committed wording, with the total error.
+- pB781 (registered finite-volume variant): estimated 5 GPU-h per configuration (light solve about 3.6 times pB770), about 1,000 GPU-h for 198.  Measured after
+  pB770 and pB754s; the first 10 configurations test the cost.
