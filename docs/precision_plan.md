@@ -277,3 +277,7 @@ tau at the bound 2000 → no cut (precedent pB727).  Stated for completeness: st
 Plaquette test of pB770 at 320 (2026-12-29 01:33 UTC, before the 70 new ones were measured): registered fit dchi2 19.1, tau at the bound 2000 → no cut
 definable → no cut (precedent pB727); final test at 500.
 Plaquette test of pB770 at 383 (2026-12-29 05:42 UTC, before the 63 new ones were measured): registered fit dchi2 21.5, tau at the bound → no cut, as before.
+Half-versus-half check of pB754 (2026-12-29 09:50 UTC; 353 configurations, 400 for the R-glueball alone; differences only).  Splittings: first minus second half
+negative in all 16 window pairs, largest -84(35) MeV (1⁻, [4,9]/[4,7]; 2.4 sigma; was 1.8 at 200, 1.5 at 268).  R-glueball alone +33(9) MeV ([3,6], bin 8).
+Tested causes (workflows/glue_drift.py): measurement batch, late minus early -3(6) MeV → excluded; plaquette, high minus low -9(6) MeV per 15.5e-5, and the halves
+differ by -6.1e-5 → about 4 MeV, too small.  Unexplained.  No rule, window or cut is changed; to be reported with the result, and repeated at 400.
