@@ -276,3 +276,4 @@ tau at the bound 2000 → no cut (precedent pB727).  Stated for completeness: st
 200-trajectory blocks (tau at the bound); per-stream fits are not the registered rule, so no cut follows.  The half-versus-half comparison covers this.
 Plaquette test of pB770 at 320 (2026-12-29 01:33 UTC, before the 70 new ones were measured): registered fit dchi2 19.1, tau at the bound 2000 → no cut
 definable → no cut (precedent pB727); final test at 500.
+Plaquette test of pB770 at 383 (2026-12-29 05:42 UTC, before the 63 new ones were measured): registered fit dchi2 21.5, tau at the bound → no cut, as before.

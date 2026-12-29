@@ -1642,3 +1642,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB770: 320 downloaded, plaquette test no cut.  Submitted: glue 44740409, quark 44740410 (priority 53), loops 44740411.  64 more (to 384) downloading since 01:37.
 - About 200 configurations wait for solves; HMC DAGs stay on hold.
 - Forecast incl. Amendment 5: present 41, planned (pB754 400) 40, + pB770 500: 39, all public: 35.
+
+## 2026-12-29 05:43 UTC — check-in: pB754 at 306, pB770 at 383 downloaded
+- 154 jobs since 01:30 UTC, all exit 0.  quark/glue/loops: pB754 306/371/400 of 400, pB770 250/288/320 of 500.
+- pB770: 63 of 64 downloaded (disk guard; 1 left for the last batch).  Plaquette test: no cut.  Submitted: glue 44743277 (glue_dag2), quark 44743278
+  (quark_dag2, priority 53), loops 44743279.
+- R-glueball jobs wait up to 3.4 h for a GPU with strong double precision and >= 23 GB (2 run, 14 wait; 30-50 min per job); solves of pB754: 26 running.
+- No new blinded fit (pB754 grew by 38; next at 400).  Forecast unchanged: 41 / 40 / 39 / 35.  About 225 configurations wait for solves; HMC DAGs on hold.

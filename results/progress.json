@@ -1,12 +1,12 @@
 {
- "as_of": "2026-12-29T01:38Z",
+ "as_of": "2026-12-29T05:40Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 269,
-   "glue": 327,
+   "quark": 306,
+   "glue": 371,
    "loops": 400,
    "r0_over_a": {
     "value": 5.16,
@@ -23,10 +23,10 @@
   },
   "pB770": {
    "planned": 250,
-   "downloaded": 72,
+   "downloaded": 133,
    "quark": 250,
-   "glue": 250,
-   "loops": 250,
+   "glue": 288,
+   "loops": 320,
    "r0_over_a": {
     "value": 5.18,
     "stat": 0.03,
@@ -184,10 +184,10 @@
    138,
    140
   ],
-  "status": "2026-12-29 01:38 UTC, including the extra R-glueball error of Amendment 5.  40: planned samples (pB754 now 400) of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 39: with pB754 at 400 and pB770 at 500; 35: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-29 05:43 UTC, including the extra R-glueball error of Amendment 5.  40: planned samples (pB754 now 400) of Amendment 3 with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 39: with pB754 at 400 and pB770 at 500; 35: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 10504,
+  "recorded_since_2026-12-03": 10625,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-29 01:38 UTC (next check-in ~05:35 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-29 05:43 UTC (next check-in ~09:40 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,7 +42,7 @@ Last update: 2026-12-29 01:38 UTC (next check-in ~05:35 UTC).  Branch `claude/os
 |---|---|---|
 | pB754 EXTENSION to 400 (Amendment 6; loops, r0/a done, no cut; M4 v7 at 268: 30 MeV): glue; quark (priority 54) | 44739216; 44736424, 44739217 | when all pB glue has ended let pB754/pB770 solves use capability 7.0-9.0 (qedit + solve.sub); M4 v8 at 400, halves, clear |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 250/250/250 (M4 v7 33 MeV); EXTENSION to 500 (Amendment 6): 70 submitted: glue; quark (priority 53); loops; next 64 downloading (/tmp/fetch_pB770_384.log) | 44740409; 44740410; 44740411 | submit the 64 with --dirname glue_dag2 / quark_dag2; last 116 when pB754 is cleared |
+| pB770 250/250/250 (M4 v7 33 MeV); EXTENSION to 500 (Amendment 6; 383 downloaded, no cut): glue; quark (priority 53); loops | 44740409, 44743277; 44740410, 44743278; 44743279 | last 117 when pB754 is cleared (pacs_fetch.py pB770 0.13770 0.13640 500) |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |
 | cC560 DONE 240/240/240, M4 v7 124 MeV, halves agree, cleared | - | |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
