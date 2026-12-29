@@ -47,3 +47,28 @@ for s in np.unique(st):
     print("  s%d sixths [3,6] minus all:" % s, " ".join("%+.0f(%.0f)" % (e - A, d) for e, d in (E(np.isin(np.arange(len(K)), x), (3, 6), 2) for x in q)))
 ld = pc[:, 3:7] / pc[:, 3:7].mean(0) - 1
 print("  autocorrelation lag 1-4 of C(4)-C(3) relative:", [round(float(np.mean([(lambda y: (y[:-l] * y[l:]).mean() / (y * y).mean())((ld[:, 1] - ld[:, 0])[st == s] - (ld[:, 1] - ld[:, 0])[st == s].mean()) for s in np.unique(st)])), 2) for l in (1, 2, 3, 4)])
+
+# Possible causes.  (a) Measurement batches: files of the first and second part of the measurement time (their trajectories interleave), inside each half.
+# (b) Plaquette: configurations above and below the median plaquette of their stream and half; times the plaquette difference of the halves.
+import os  # noqa: E402
+
+import h5py  # noqa: E402
+
+P = [f"/scratch/llee/rhadron/data/{tag}/s{s}/out/{tag}_s{s}_c{c:04d}_glue.h5" for s, c in K]
+mt = np.array([os.path.getmtime(p) for p in P])
+pl = np.array([float(h5py.File(p, "r").attrs["plaq"]) for p in P])
+new, high = mt > np.median(mt), np.zeros(len(K), bool)
+for s in np.unique(st):
+    for h in (0, 1):
+        m = (st == s) & (half == h)
+        high[m] = pl[m] > np.median(pl[m])
+for lab, g2 in (("late - early measured", new), ("high - low plaquette", high)):
+    for w in ((3, 6), (4, 7)):
+        r = []
+        for m, name in ((half >= 0, "all"), (half == 0, "first half"), (half == 1, "second half")):
+            (a, ea), (c, ec) = E(g2 & m, w, 2), E(~g2 & m, w, 2)
+            r.append("%s %+.0f(%.0f)" % (name, a - c, np.hypot(ea, ec)))
+        print(" ", lab, w, " | ".join(r))
+print("  plaquette: first - second half %+.1fe-5, high - low %+.1fe-5; measured early/late in halves %s" % (
+    1e5 * (pl[half == 0].mean() - pl[half == 1].mean()), 1e5 * (pl[high].mean() - pl[~high].mean()),
+    [(int((~new & (half == h)).sum()), int((new & (half == h)).sum())) for h in (0, 1)]))
