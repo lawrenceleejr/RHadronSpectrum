@@ -87,7 +87,10 @@ def mdc_plaq(lfn):
 
 def parse(lfn):
     stream, traj = lfn.rsplit("-", 2)[1:]
-    s = int(stream) - 1 if stream.isdigit() else ord(stream) - ord("a")  # CP-PACS series 1.., PACS-CS a, b
+    if stream.isdigit():
+        s = int(stream) - 1  # CP-PACS series 1..
+    else:  # PACS-CS a, b; pB781: gM ... kM -> 0 ... 4
+        s = ord(stream[0]) - ord("g" if len(stream) == 2 else "a")
     return s, int(traj)
 
 

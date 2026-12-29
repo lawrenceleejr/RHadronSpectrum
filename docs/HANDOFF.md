@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-29 14:05 UTC (next check-in ~18:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-29 18:05 UTC (next check-in ~22:00 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,7 +42,9 @@ Last update: 2026-12-29 14:05 UTC (next check-in ~18:00 UTC).  Branch `claude/os
 |---|---|---|
 | pB754 DONE 400/400/400, M4 v9 31 MeV, cleared; run halves differ by up to 2.8 sigma → Amendment 7 (also report the result without it) | - | |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 250/250/250 (M4 v7 33 MeV); EXTENSION to 500 (Amendment 6; no cut at 383): glue; quark (priority 53); last 117 downloading (/tmp/fetch_pB770_500.log) | 44743277; 44740410, 44743278 | plaq_drift.py, glue (glue_dag), loops, quark (free directory or --dirname quark_dag3) for the 117; M4 v8 when grown by ~60 |
+| pB770 (M4 v7 at 250: 33 MeV); EXTENSION to 500 (Amendment 6; all downloaded, no cut): glue; quark (priority 53); loops | 44749117; 44740410, 44743278, 44749118; 44749125 | M4 v8 when grown by ~60; when glue has ended let solves use capability 7.0-9.0; final M4, halves, clear |
+| pB754s (strange-mass systematic, registered 200): first 64 downloading (/tmp/fetch_pB754s_64.log) | - | validate (published a m_pi), plaq_drift, glue, loops, quark (priority below pB770) |
+| UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | write the open scripts |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |
 | cC560 DONE 240/240/240, M4 v7 124 MeV, halves agree, cleared | - | |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |

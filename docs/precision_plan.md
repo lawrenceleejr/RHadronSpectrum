@@ -291,3 +291,5 @@ Known: this difference and all errors.  Not known: any unblinded dynamical split
 RULE: pB754 stays in the central fit with all 400 configurations, its error and window rule unchanged.  Next to the result the combined fit ALSO REPORTS the value
 without pB754 (combined.full → "without_unstable"), its shift and error.  It never enters the average or the error, and never decides which number is
 quoted as central.  A shift beyond 1 sigma of the quoted error is stated in the abstract of the result, not only in a table.
+
+Final plaquette test of pB770 at 500 (2026-12-29 18:00 UTC, before the last 117 were measured): registered fit dchi2 25.4, tau at the bound → no cut (precedent pB727).

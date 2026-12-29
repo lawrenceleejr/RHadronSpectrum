@@ -1667,3 +1667,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754 configurations deleted (200, 150.0 GiB, own downloads) after 0 problems; list ~/rhadron_persist/deleted_pB754.log.
 - pB770: last 117 downloading since 14:00.  22 of its solves run.  About 130 configurations wait for solves; HMC DAGs on hold.
 - Forecast incl. Amendment 5: present 41, + pB770 500: 40, all public: 36.
+
+## 2026-12-29 18:05 UTC — check-in: pB770 fully downloaded (500) and submitted; unblinding inputs prepared
+- 121 jobs since 13:45 UTC, all exit 0.  quark/glue/loops: pB770 283/383/383 of 500.  All other central ensembles are complete.
+- pB770: last 117 downloaded.  Final plaquette test: registered fit dchi2 25.4, tau at the bound → no cut (precedent pB727).  Submitted: glue 44749117,
+  quark 44749118 (quark_dag3, priority 53), loops 44749125.
+- Light hadron masses of all ensembles (light_masses.py, results/light_masses.json): a m_pi pB700 0.3229(4), pB727 0.2622(4), pB754 0.1892(4), pB770 0.1366(6);
+  published 0.32242(65), 0.26191(73), 0.18903(79), 0.13593(140): all agree within the published errors.
+- combined.py: Amendment 5 term (`glue_extra`); 7 tests pass.  docs/unblinding_checklist.md lists what is ready and what is open.
+- FOUND: two registered systematics had not been started: pB754s (strange mass, 200 configurations) and pB781 (finite-volume variant, 198).  pB754s: first 64
+  downloading since 18:01.  pB781: file names now parsed; to be decided by cost (light quark mass, slow solves).
+- No new blinded fit; forecast unchanged (41 / 40 / 36).

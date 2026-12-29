@@ -11,7 +11,7 @@ Rules: docs/precision_plan.md ("Definition of done", Amendments 1-7).  This file
 | Static action HYP1 vs HYP2 | HYP1 channels are in every M4 file; the difference of the combined results enters the budget: script OPEN |
 | Decay thresholds and Δ_conv at the physical point | m_pi, m_N, kaon from m_K² = (m_pi² + m_etas²)/2: chiral extrapolation of a m_N and script OPEN |
 | Strange-mass mistuning | registered ensemble pB754s (kappa_s 0.13660, 200 configurations): NOT measured; first 64 downloading.  Same-sea estimate from the us, ss channels: script OPEN |
-| Finite volume | central ensembles have m_pi L ≥ 4.4.  Registered variant pB781 (m_pi L = 2.3): NOT downloaded (pacs_fetch.py cannot parse its two-letter stream names).  dB700 (168), dB570 (49) vs pB700, pB727 blinded until the unblinding; dC54, dC56: no post-cut sample |
+| Finite volume | central ensembles have m_pi L ≥ 4.4.  Registered variant pB781 (m_pi L = 2.3): NOT downloaded (198 public, five short streams).  dB700 (168), dB570 (49) vs pB700, pB727 blinded until the unblinding; dC54, dC56: no post-cut sample |
 | Channels not computed | isoscalar R-meson and its mixing with the R-glueball: limitation, estimate to be written BEFORE unblinding: OPEN |
 | Known problems to be reported | pB754 halves (Amendment 7), R-glueball drift pB754/pB770, no plaquette cut on pB* although a drift is seen, about -13 MeV bias of the window average on coarse ensembles (synthetic), errors that jump with the window average, sigma_target 35 MeV not reached |
 | Trigger | target not reachable (forecast about 40 MeV): the stopping rule then unblinds at the GPU ceiling or a limit agreed with the USER.  Ask the user before unblinding |
