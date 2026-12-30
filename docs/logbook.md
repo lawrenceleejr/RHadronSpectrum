@@ -1723,3 +1723,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   configuration on any GPU >= 23 GB with capability 7-9 (H100/A100/V100 7-17 min, L40 43 min, A5000 2 h), 10.5 GB host memory, priority 75.
 - Four waiting jobs with priority 85 in this account belong to another project (/scratch/llee/pairnet); not touched.
 - Forecast incl. Amendment 5: present 48, pB770 500: 47, all public: 44 (before 44, 43, 39; caused by pB770).
+
+## 2026-12-30 18:17 UTC — check-in: pB770 quark at 398; R-glueballs still slow, trial on Quadro RTX 6000
+- 60 jobs of this project since 14:13 UTC, all exit 0 (40 solves, 19 contractions, 1 R-glueball).  quark/glue/loops: pB770 398/400/500 of 500, pB754s 0/0/64 of 200.
+- R-glueball 44765375: 1 of 101 done (98 min), 1 runs, although it has the highest priority: the 9 running solves use GPUs with 22.7 GB (Quadro RTX 6000), which the
+  23,000 MiB floor of the R-glueball jobs excludes.  Highest use measured 21,798 MiB (25 jobs) → TRIAL: 12 of the waiting jobs (44765378 … 44765389) accept >= 22,600 MiB.
+  If they end with exit 0, all others and glue.sub follow.
+- Blinded errors and forecast unchanged (48 / 47 / 44); no fit before 500.
