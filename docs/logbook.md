@@ -1712,3 +1712,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - R-glueball jobs have not started for about 12 h.  They do not limit pB770 yet (399 done, quark 361).  Host memory request of the 20 waiting jobs and of both glue.sub lowered
   from 12 GB to 10.5 GB (highest use in the last 25 jobs: 9.8 GB), so that more slots fit.
 - No new blinded fit (next at 375 or more); forecast unchanged (44 / 43 / 39).
+
+## 2026-12-30 14:16 UTC — check-in: pB770 at 375 used, quoted error up to 64 MeV; R-glueball jobs restarted on more GPU types
+- 55 jobs since 10:12 UTC, all exit 0.  quark/glue/loops: pB770 379/399/500 of 500, pB754s 0/0/64 of 200.
+- Blinded error pB770 (375 with both, M4 v9): 0- 39 ⊕ 43, 1- 49 ⊕ 40, quoted with the Amendment 5 term (7) 64 MeV (42 with 315, 33 with 250).  The averaged window
+  start moved from t = 4-5 to 5-6.  At fixed windows ([4,9]/[4,7]) the statistical error is 19 MeV and does not grow.  Rules unchanged (Amendment 4), 500 is the
+  registered final size (Amendment 6): the number at 500 counts, whatever it is.
+- pB770 halves: splittings agree within 1.4 sigma in all 16 window pairs; R-glueball alone +26(6), +57(11) MeV (bin 2).
+- R-glueballs now limit pB770 (375 of 379 used).  DAG 44749117 (26 batches of 4, none started for 16 h, none running) removed and replaced by 44765375: 101 jobs of ONE
+  configuration on any GPU >= 23 GB with capability 7-9 (H100/A100/V100 7-17 min, L40 43 min, A5000 2 h), 10.5 GB host memory, priority 75.
+- Four waiting jobs with priority 85 in this account belong to another project (/scratch/llee/pairnet); not touched.
+- Forecast incl. Amendment 5: present 48, pB770 500: 47, all public: 44 (before 44, 43, 39; caused by pB770).
