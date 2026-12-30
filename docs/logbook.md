@@ -1724,7 +1724,7 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Four waiting jobs with priority 85 in this account belong to another project (/scratch/llee/pairnet); not touched.
 - Forecast incl. Amendment 5: present 48, pB770 500: 47, all public: 44 (before 44, 43, 39; caused by pB770).
 
-## 2026-12-30 18:17 UTC — check-in: pB770 quark at 398; R-glueballs still slow, trial on Quadro RTX 6000
+## 2026-12-30 18:17 UTC — check-in: pB770 quark at 398; R-glueballs still slow, cause found (slot reuse)
 - 60 jobs of this project since 14:13 UTC, all exit 0 (40 solves, 19 contractions, 1 R-glueball).  quark/glue/loops: pB770 398/400/500 of 500, pB754s 0/0/64 of 200.
 - R-glueball 44765375: 1 of 101 done (98 min), 1 runs, although it has the highest priority.  Cause (corrected 18:22; the first version of this entry wrongly named Quadro RTX
   6000 cards; the solves run on A40, A5000 and L40S): our solves hold slots cut to THEIR memory request (8,192 MB).  When one ends the slot is reused by the next
