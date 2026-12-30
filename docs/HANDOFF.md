@@ -68,6 +68,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  manifest.py glue/quark refuse a directory whose DAG is queued: use --dirname.
    qedit of queued quark jobs: select solves with regexp("^solve",Args); contractions need only 7 GB and priority 80.
+   Slots are reused by jobs of the same memory request: solves must request as much memory as the R-glueball jobs (10,500 MB) or the latter never get a slot.
    Amendment 5: pB ensembles get an extra R-glueball error (bin_error.py) in the final splitting; NOT in m4.py output.
    R-GLUEBALL FIRST: glue priority 70 (pB700 75) and --mem 12GB (10500MB since Dec 30; use 9.8 GB); while glue jobs wait: quark solves exclude Capability 7.0, 8.0, 9.0 and hold the dB570/dC54 HMC DAGs.
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=

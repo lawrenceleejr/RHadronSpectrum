@@ -1726,7 +1726,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 
 ## 2026-12-30 18:17 UTC — check-in: pB770 quark at 398; R-glueballs still slow, trial on Quadro RTX 6000
 - 60 jobs of this project since 14:13 UTC, all exit 0 (40 solves, 19 contractions, 1 R-glueball).  quark/glue/loops: pB770 398/400/500 of 500, pB754s 0/0/64 of 200.
-- R-glueball 44765375: 1 of 101 done (98 min), 1 runs, although it has the highest priority: the 9 running solves use GPUs with 22.7 GB (Quadro RTX 6000), which the
-  23,000 MiB floor of the R-glueball jobs excludes.  Highest use measured 21,798 MiB (25 jobs) → TRIAL: 12 of the waiting jobs (44765378 … 44765389) accept >= 22,600 MiB.
-  If they end with exit 0, all others and glue.sub follow.
+- R-glueball 44765375: 1 of 101 done (98 min), 1 runs, although it has the highest priority.  Cause (corrected 18:22; the first version of this entry wrongly named Quadro RTX
+  6000 cards; the solves run on A40, A5000 and L40S): our solves hold slots cut to THEIR memory request (8,192 MB).  When one ends the slot is reused by the next
+  solve; an R-glueball job (10,500 MB, uses 9,766) never fits.  Correction: all waiting pB770 solves and their three solve.sub now also request 10,500 MB, so that slots
+  they get can pass to R-glueball jobs, which come first.  pB754s solves stay at 8,192 MB and can take the small slots.
+- Independent of that, a TRIAL: 12 waiting R-glueball jobs (/tmp/glue_trial_ids) accept GPUs >= 22,600 MiB (highest use measured 21,798 MiB).
 - Blinded errors and forecast unchanged (48 / 47 / 44); no fit before 500.
