@@ -1706,3 +1706,9 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   Memory use (R-glueball 21.5-21.8 GB, solve 20.4 GB) rules out smaller GPUs; R-glueball jobs on GPUs with weak double precision (2 h per configuration) would
   only take slots from the solves.  Nothing changed.  At this rate (13 configurations in 4 h) pB770 needs about two more days.
 - No new blinded fit; forecast unchanged (44 / 43 / 39).
+
+## 2026-12-30 10:12 UTC — check-in: pool still full; pB770 at 361
+- 44 jobs since 06:10 UTC, all exit 0.  quark/glue/loops: pB770 361/399/500 of 500, pB754s 0/0/64 of 200.
+- R-glueball jobs have not started for about 12 h.  They do not limit pB770 yet (399 done, quark 361).  Host memory request of the 20 waiting jobs and of both glue.sub lowered
+  from 12 GB to 10.5 GB (highest use in the last 25 jobs: 9.8 GB), so that more slots fit.
+- No new blinded fit (next at 375 or more); forecast unchanged (44 / 43 / 39).

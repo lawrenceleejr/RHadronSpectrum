@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-30 06:11 UTC (next check-in ~10:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-30 10:12 UTC (next check-in ~14:15 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -69,7 +69,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  manifest.py glue/quark refuse a directory whose DAG is queued: use --dirname.
    qedit of queued quark jobs: select solves with regexp("^solve",Args); contractions need only 7 GB and priority 80.
    Amendment 5: pB ensembles get an extra R-glueball error (bin_error.py) in the final splitting; NOT in m4.py output.
-   R-GLUEBALL FIRST: glue priority 70 (pB700 75) and --mem 12GB; while glue jobs wait: quark solves exclude Capability 7.0, 8.0, 9.0 and hold the dB570/dC54 HMC DAGs.
+   R-GLUEBALL FIRST: glue priority 70 (pB700 75) and --mem 12GB (10500MB since Dec 30; use 9.8 GB); while glue jobs wait: quark solves exclude Capability 7.0, 8.0, 9.0 and hold the dB570/dC54 HMC DAGs.
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
    23000)" (28^3: 15500): strong double precision only; A5000 needs 2 h per configuration, H100/A100/V100 7-17 min.
    32^3 solves accept >= 22,600 MiB since 2026-12-25 (highest use 20,509 MiB in 157 pB770 solves, 21,204 in pB754); works on Quadro RTX 6000 (17 of 17 exit 0).
