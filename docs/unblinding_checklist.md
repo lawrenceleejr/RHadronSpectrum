@@ -14,5 +14,5 @@ Rules: docs/precision_plan.md ("Definition of done", Amendments 1-7).  This file
 | Finite volume | central ensembles have m_pi L ≥ 4.4.  Registered variant pB781 (m_pi L = 2.3): NOT downloaded (198 public, five short streams; about 1,000 GPU-h; after pB770 and pB754s).  dB700 (168), dB570 (49) vs pB700, pB727 blinded until the unblinding; dC54, dC56: no post-cut sample |
 | Channels not computed | isoscalar R-mesons: docs/isoscalar_limitation.md (written 2026-12-30; fixes the wording) |
 | Known problems to be reported | pB754 halves (Amendment 7), R-glueball drift pB754/pB770, no plaquette cut on pB* although a drift is seen, about -13 MeV bias of the window average on coarse ensembles (synthetic), errors that jump with the window average, sigma_target 35 MeV not reached |
-| Input file configs/combined_inputs.json (paths, r0/a, a m_pi, L, glue_extra) | OPEN: write when pB770 is final |
+| Input file configs/combined_inputs.json | written by workflows/combined_inputs.py; 7 of 8 ensembles final, pB770 and the pB754s entry OPEN |
 | Trigger | target not reachable (forecast about 40 MeV): the stopping rule then unblinds at the GPU ceiling or a limit agreed with the USER.  Ask the user before unblinding |

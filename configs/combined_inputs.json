@@ -1,0 +1,98 @@
+{
+ "final": false,
+ "ensembles": [
+  {
+   "tag": "pB700",
+   "m4": "results/pB700_M4_unblinded.json",
+   "blinded": "results/pB700_M4_blinded_v5.json",
+   "options": "--min-cfg=281",
+   "r0a": 4.84,
+   "r0a_err": 0.0316,
+   "ampi": 0.3229,
+   "ampi_err": 0.00036,
+   "L": 32,
+   "glue_extra": 0.004712
+  },
+  {
+   "tag": "pB727",
+   "m4": "results/pB727_M4_unblinded.json",
+   "blinded": "results/pB727_M4_blinded_v7.json",
+   "options": "",
+   "r0a": 5.02,
+   "r0a_err": 0.0424,
+   "ampi": 0.26218,
+   "ampi_err": 0.00036,
+   "L": 32,
+   "glue_extra": 0.003786
+  },
+  {
+   "tag": "pB754",
+   "m4": "results/pB754_M4_unblinded.json",
+   "blinded": "results/pB754_M4_blinded_v9.json",
+   "options": "",
+   "r0a": 5.16,
+   "r0a_err": 0.0283,
+   "ampi": 0.18916,
+   "ampi_err": 0.00037,
+   "L": 32,
+   "glue_extra": 0.003928
+  },
+  {
+   "tag": "pB770",
+   "m4": "results/pB770_M4_unblinded.json",
+   "blinded": null,
+   "options": "",
+   "r0a": 5.19,
+   "r0a_err": 0.0283,
+   "ampi": 0.13664,
+   "ampi_err": 0.00058,
+   "L": 32,
+   "glue_extra": null
+  },
+  {
+   "tag": "cC540",
+   "m4": "results/cC540_M4_unblinded.json",
+   "blinded": "results/cC540_M4_blinded_v6.json",
+   "options": "",
+   "r0a": 6.93,
+   "r0a_err": 0.0583,
+   "ampi": 0.26395,
+   "ampi_err": 0.00056,
+   "L": 28
+  },
+  {
+   "tag": "cC560",
+   "m4": "results/cC560_M4_unblinded.json",
+   "blinded": "results/cC560_M4_blinded_v7.json",
+   "options": "",
+   "r0a": 7.07,
+   "r0a_err": 0.0762,
+   "ampi": 0.22993,
+   "ampi_err": 0.00056,
+   "L": 28
+  },
+  {
+   "tag": "cA825",
+   "m4": "results/cA825_M4_unblinded.json",
+   "blinded": "results/cA825_M4_blinded_v3.json",
+   "options": "",
+   "r0a": 3.74,
+   "r0a_err": 0.0316,
+   "ampi": 0.39952,
+   "ampi_err": 0.00103,
+   "L": 16
+  },
+  {
+   "tag": "cA800",
+   "m4": "results/cA800_M4_unblinded.json",
+   "blinded": "results/cA800_M4_blinded_v3.json",
+   "options": "",
+   "r0a": 3.64,
+   "r0a_err": 0.0361,
+   "ampi": 0.45614,
+   "ampi_err": 0.00117,
+   "L": 16
+  }
+ ],
+ "strange": null
+}

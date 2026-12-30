@@ -1689,3 +1689,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Few GPUs: 10 solves run, 20 R-glueball jobs wait.  dC56 HMC (44591633, finite-volume check) held four strong GPUs: put on hold, its 4 running jobs finish.
   The 38 waiting solves of 44740410 may now use capability 7.0-9.0; the R-glueball jobs keep the higher priority.
 - Forecast incl. Amendment 5: present 44, pB770 500: 43, all public: 39 (before 41, 40, 36; caused by pB770).
+
+## 2026-12-30 02:09 UTC — check-in: slow night (few GPUs); isoscalar limitation and combined-fit inputs written
+- 69 jobs since 22:03 UTC, all exit 0 (117-155 in earlier intervals).  quark/glue/loops: pB770 333/399/500 of 500, pB754s 0/0/64 of 200 (first 64 submitted).
+- Reason: the pool is full; condor_q -better-analyze finds 1-2 slots with a free GPU that fits.  R-glueball jobs really use 21.5-21.8 GB of GPU memory and solves
+  20.4 GB, so the free 16 GB V100s cannot be used.  No R-glueball job started in 4 h (20 wait).
+- All waiting pB770 solves (73 more jobs, three solve.sub) may now use capability 7.0-9.0; the R-glueball jobs keep the higher priority.
+- r0/a: pB770 5.19(2)(2) with 500 loops (5.18 before), pB754s 5.34(4)(3) with 64.
+- docs/isoscalar_limitation.md: S-wave isoscalar R-mesons (0-+, 1--) cannot mix with the 1+- R-glueball by parity; their annihilation shift is unknown; wording fixed.
+- workflows/combined_inputs.py → configs/combined_inputs.json: everything final except pB770.
+- No new blinded fit; forecast unchanged (44 / 43 / 39).
