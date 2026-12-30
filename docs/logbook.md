@@ -1699,3 +1699,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - docs/isoscalar_limitation.md: S-wave isoscalar R-mesons (0-+, 1--) cannot mix with the 1+- R-glueball by parity; their annihilation shift is unknown; wording fixed.
 - workflows/combined_inputs.py → configs/combined_inputs.json: everything final except pB770.
 - No new blinded fit; forecast unchanged (44 / 43 / 39).
+
+## 2026-12-30 06:11 UTC — check-in: GPU pool full, slow progress
+- 39 jobs since 02:07 UTC, all exit 0.  quark/glue/loops: pB770 346/399/500 of 500, pB754s 0/0/64 of 200.
+- Cause checked: not our settings.  All waiting pB770 solves have identical, valid requirements; GPUs with >= 22.6 GB are held by about ten other users, we hold 4-6.
+  Memory use (R-glueball 21.5-21.8 GB, solve 20.4 GB) rules out smaller GPUs; R-glueball jobs on GPUs with weak double precision (2 h per configuration) would
+  only take slots from the solves.  Nothing changed.  At this rate (13 configurations in 4 h) pB770 needs about two more days.
+- No new blinded fit; forecast unchanged (44 / 43 / 39).
