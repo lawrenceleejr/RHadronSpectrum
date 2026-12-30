@@ -1732,3 +1732,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   they get can pass to R-glueball jobs, which come first.  pB754s solves stay at 8,192 MB and can take the small slots.
 - Independent of that, a TRIAL: 12 waiting R-glueball jobs (/tmp/glue_trial_ids) accept GPUs >= 22,600 MiB (highest use measured 21,798 MiB).
 - Blinded errors and forecast unchanged (48 / 47 / 44); no fit before 500.
+
+## 2026-12-30 22:18 UTC — check-in: the 18:20 memory change was a mistake, reverted; pB770 at 405 / 403
+- 46 jobs of this project since 18:17 UTC, all exit 0 (28 solves, 15 contractions, 3 R-glueball).  quark/glue/loops: pB770 405/403/500 of 500, pB754s 8/0/64 of 200.
+- MISTAKE: after the waiting pB770 solves were raised to 10,500 MB (18:20) not one of them started; all 25 later solve starts (19 finished, 6 running) are pB754s, which
+  still asked for 8,192 MB and took the reused slots although they have lower priority.  Cost: about 25 solves went to the variant ensemble instead of pB770 (not lost, pB754s
+  is needed too).  Reverted 22:19: the 64 waiting solves and the three solve.sub are back at 8 GB; at priority 53 they come before pB754s (51).
+  R-glueball jobs went from 1 to 4 running, but not through slots of pB770 solves (none ran); they start when nodes offer fresh slots.
+- Trial (R-glueball on GPUs >= 22,600 MiB): 2 of 12 ended with exit 0, 4 run, but all on PDX-Coeus nodes, not on the smaller cards.  So the trial has NOT tested
+  the smaller GPUs yet; setting not extended, 44750795 not replaced.
+- Idle A40 nodes seen (gpu02, gpu03 at PDX-Coeus) accept only another submitter group (START policy), so they are not available to us.
+- HMC DAGs stay on hold (> 50 configurations wait).  pB754s a m_pi check at 30 configurations.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).
+- Quota 944.4 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 11,463.

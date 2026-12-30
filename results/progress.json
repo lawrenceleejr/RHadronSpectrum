@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-30T18:17Z",
+ "as_of": "2026-12-30T22:20Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
-   "planned": 200,
+   "planned": 400,
    "downloaded": 0,
    "quark": 400,
    "glue": 400,
@@ -22,10 +22,10 @@
    }
   },
   "pB770": {
-   "planned": 250,
+   "planned": 500,
    "downloaded": 250,
-   "quark": 398,
-   "glue": 400,
+   "quark": 405,
+   "glue": 403,
    "loops": 500,
    "r0_over_a": {
     "value": 5.19,
@@ -155,9 +155,9 @@
    }
   },
   "pB754s": {
-   "planned": null,
+   "planned": 200,
    "downloaded": 64,
-   "quark": 0,
+   "quark": 8,
    "glue": 0,
    "loops": 64,
    "r0_over_a": {
@@ -188,10 +188,10 @@
    141,
    141
   ],
-  "status": "2026-12-30 18:17 UTC, including the extra R-glueball error of Amendment 5.  47: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 44: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33, 42, 64 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2026-12-30 22:22 UTC, including the extra R-glueball error of Amendment 5.  47: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 44: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33, 42, 64 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 11424,
+  "recorded_since_2026-12-03": 11463,
   "unrecorded_before_estimate": [
    2000,
    2500

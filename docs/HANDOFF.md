@@ -18,7 +18,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2026-12-30 18:17 UTC (next check-in ~22:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2026-12-30 22:22 UTC (next check-in ~02:20 UTC Dec 31).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -42,7 +42,7 @@ Last update: 2026-12-30 18:17 UTC (next check-in ~22:20 UTC).  Branch `claude/os
 |---|---|---|
 | pB754 DONE 400/400/400, M4 v9 31 MeV, cleared; run halves differ by up to 2.8 sigma → Amendment 7 (also report the result without it) | - | |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 to 500 (Amendment 6; loops done, no cut; M4 v9 at 375: 64 MeV, window average jumps): glue; quark (priority 53; all may use capability 7.0-9.0 since Dec 30 02:10) | 44765375 (1 configuration per job, any GPU >= 23 GB; trial with >= 22,600 MiB: 44765378 … 44765389, list /tmp/glue_trial_ids); 44740410, 44743278, 44749118 | final M4 v10 at 500, halves, r0/a, clear |
+| pB770 to 500 (Amendment 6; loops done, no cut; M4 v9 at 375: 64 MeV, window average jumps): glue; quark (priority 53; all may use capability 7.0-9.0 since Dec 30 02:10) | 44765375 (1 configuration per job, any GPU >= 23 GB; trial with >= 22,600 MiB: 44765378 … 44765389, list /tmp/glue_trial_ids; none has run on a card < 23,000 MiB yet); 44740410, 44743278, 44749118 | final M4 v10 at 500, halves, r0/a, clear |
 | pB754s (strange-mass systematic, registered 200, no cut at 64): glue; quark (priority 51); loops | 44750795; 44750796; 44750797 | validate a m_pi (published 0.17671(129)); download the other 136 when the guard allows |
 | UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | final table: rhadron/analysis/spectrum.py (Amendment 8); inputs: workflows/combined_inputs.py; wording: docs/isoscalar_limitation.md; open: pB770, pB754s, pB781 |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |
@@ -68,7 +68,7 @@ Finished: qA62 recontraction 44523826 (396/396, cross-correlators in data/qA62/q
    Streams: workflows/stream_windows.py (equal windows): agree.  FORECAST depends on the coarse cA ensembles, see logbook 11:10.
    pacs_fetch.py: n = NEW TOTAL (`--dry` shows counts).  manifest.py glue/quark refuse a directory whose DAG is queued: use --dirname.
    qedit of queued quark jobs: select solves with regexp("^solve",Args); contractions need only 7 GB and priority 80.
-   Slots are reused by jobs of the same memory request: solves must request as much memory as the R-glueball jobs (10,500 MB) or the latter never get a slot.
+   Memory of ALL waiting solves must be equal (8 GB): on Dec 30 raising only the pB770 solves to 10,500 MB stopped them (lower-priority pB754s took the slots); reverted.
    Amendment 5: pB ensembles get an extra R-glueball error (bin_error.py) in the final splitting; NOT in m4.py output.
    R-GLUEBALL FIRST: glue priority 70 (pB700 75) and --mem 12GB (10500MB since Dec 30; use 9.8 GB); while glue jobs wait: quark solves exclude Capability 7.0, 8.0, 9.0 and hold the dB570/dC54 HMC DAGs.
    R-glueball jobs on 32^3/28^3: use --gpureq "((Capability == 7.0) || (Capability == 8.0) || (Capability == 9.0)) && (GlobalMemoryMb >=
