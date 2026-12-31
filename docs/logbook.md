@@ -1777,3 +1777,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754s R-glueball DAG 44750795 (batches of 4, strong cards) kept for now: it is next in line for the A100 when the pB770 R-glueballs are done.  Decide at the next check-in.
 - HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.0 of 1099.5 GB; no new holds.
   GPU-hours recorded since Dec 3: 11,602.
+
+## 2026-12-31 14:20 UTC — check-in: pB770 446 / 497; pB754s R-glueballs resubmitted one by one
+- 67 jobs of this project since 10:20 UTC, all exit 0 (21 solves, 10 contractions, 36 R-glueball).  quark/glue/loops: pB770 446/497/500 of 500, pB754s 12/0/64 of 200.
+- R-glueballs of pB770: 3 left, waiting.  26 of the 36 ran on the A100 at CHTC (9 min each); its slot has since gone to other users.
+- pB754s: DAG 44750795 (10 batches waiting, never started) removed.  New DAG 44794011 (pB754s/glue_dag2, code 0c0232d): 64 jobs of one configuration, any GPU >= 23,000 MiB with
+  capability 7-9, 10,500 MB, priority 52 (below the pB770 solves 53, above the pB754s solves 51).
+- The solves still do not accept V100/A100/H100: now these cards serve the pB754s R-glueballs, without cost for pB770 on the other cards.  Solve rate unchanged (21 in 4 h).
+- Quark pB770: 54 configurations left, about 21 h at 10 configurations in 4 h.  a m_pi check of pB754s waits for 30 configurations.
+- HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.1 of 1099.5 GB; no new holds.
+  GPU-hours recorded since Dec 3: 11,652.
