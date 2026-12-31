@@ -1744,3 +1744,14 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Idle A40 nodes seen (gpu02, gpu03 at PDX-Coeus) accept only another submitter group (START policy), so they are not available to us.
 - HMC DAGs stay on hold (> 50 configurations wait).  pB754s a m_pi check at 30 configurations.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).
 - Quota 944.4 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 11,463.
+
+## 2026-12-31 02:20 UTC — check-in: R-glueballs fast again (430), quark now limits pB770 (412)
+- 63 jobs of this project since 22:18 UTC, all exit 0 (25 solves, 11 contractions, 27 R-glueball).  quark/glue/loops: pB770 412/430/500 of 500, pB754s 12/0/64 of 200.
+- The revert of the solve memory works: 19 pB770 solves finished, 3 run; no new pB754s solve started before them (the 6 that ended had started before the revert).
+- R-glueball: single-configuration jobs reuse their slots (H100 at OU 14 min, gpu01/gpu02 41 min, other PDX-Coeus nodes about 2 h).  70 configurations left, about 10 h at this rate.
+  Quark: 88 configurations left (two solves each, 3 only wait for the contraction), about 36 h at the present rate, less when the R-glueball jobs have ended.
+- Trial closed WITHOUT a result: all 12 jobs ended with exit 0, but none ran on a card below 23,000 MiB.  The limit stays at 23,000 MiB.
+- pB754s R-glueballs (44750795, batches of 4, none started): convert to single-configuration jobs on any GPU >= 23,000 MiB when the pB770 R-glueballs are done; earlier they
+  would only compete with pB770.
+- HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 944.8 of 1099.5 GB; no new holds.
+  GPU-hours recorded since Dec 3: 11,514.
