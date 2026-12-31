@@ -1767,3 +1767,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB754s R-glueball DAG 44750795 not replaced yet (44765375 is not near its end).  a m_pi check of pB754s waits for 30 configurations.
 - HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 945.9 of 1099.5 GB; no new holds.
   GPU-hours recorded since Dec 3: 11,555.
+
+## 2026-12-31 10:20 UTC — check-in: pB770 436 / 461, an A100 does the R-glueballs
+- 60 jobs of this project since 06:20 UTC, all exit 0 (21 solves, 13 contractions, 26 R-glueball).  quark/glue/loops: pB770 436/461/500 of 500, pB754s 12/0/64 of 200.
+- 17 of the 26 R-glueball jobs ran one after the other on an A100 at CHTC (9 min each); the other nodes need about 2 h.  The A100 pilot stays for up to 14 h, 39 are left.
+- The reservation of the strong cards (06:23) stays: solves did not starve (21 in 4 h, 24 before).  Whether it brought us the A100 cannot be shown.
+- Quark: 64 configurations, about 125 solves left, about 24 h at this rate.  DAG 44743278 is complete (exit code of its last job 0).
+- Idle A100 at Anvil accept only the IceCube project; not available to us.
+- pB754s R-glueball DAG 44750795 (batches of 4, strong cards) kept for now: it is next in line for the A100 when the pB770 R-glueballs are done.  Decide at the next check-in.
+- HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.0 of 1099.5 GB; no new holds.
+  GPU-hours recorded since Dec 3: 11,602.
