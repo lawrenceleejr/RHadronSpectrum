@@ -1787,3 +1787,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Quark pB770: 54 configurations left, about 21 h at 10 configurations in 4 h.  a m_pi check of pB754s waits for 30 configurations.
 - HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.1 of 1099.5 GB; no new holds.
   GPU-hours recorded since Dec 3: 11,652.
+
+## 2026-12-31 18:20 UTC — check-in: almost no GPUs since ~15:30 UTC (fair share); pB770 449 / 497
+- 8 jobs of this project since 14:20 UTC, all exit 0 (5 solves, 3 contractions; the 10 entries without exit code are the removed batches of 44750795).  None runs now.
+  quark/glue/loops: pB770 449/497/500 of 500, pB754s 12/0/64 of 200.
+- Likely cause: fair share.  About 300 CPU jobs of another project of this account (pairnet) ran since ~12 UTC (116 still run, none wait) and count for the same HTCondor
+  user.  Effective user priority 17,157 (Dec 30 22:18 UTC) → 132,375 (larger is worse); most users who hold these GPUs have 5,000-35,000.  Our last solves ended by
+  16:02 UTC and their slots went to others.  Nothing wrong found in our jobs: valid requirements, no holds; the pool has no free GPU that accepts us.
+- Those jobs are not touched.  The priority recovers with a half-life of about 1 day (PRIORITY_HALFLIFE 86400 s in the configuration here) after they end.
+- Changed: the 39 waiting pB770 solves and quark_dag3/solve.sub accept V100/A100/H100 again (reservation undone for pB770, kept for the pB754s solves).
+- Quark pB770: 51 configurations left; at the earlier rate 20 h, now much slower.  No date can be given until GPUs come back.
+- HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.3 of 1099.5 GB; no new holds.
+  GPU-hours recorded since Dec 3: 11,660.
