@@ -1822,3 +1822,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Quark pB770: 48 configurations left; about 20 h at the normal rate (10 in 4 h), at the rate of the last 4 h about 64 h.
 - No setting changed.  HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.5 of 1099.5 GB; no new holds.
   GPU-hours recorded since Dec 3: 11,669.
+
+## 2027-01-01 10:20 UTC — check-in: pB770 R-glueballs complete (500), quark 457
+- 18 jobs of this project since 06:20 UTC, all exit 0 (11 solves, 5 contractions, 2 R-glueball); 5 run now (4 solves pB770, 1 R-glueball pB754s).
+  quark/glue/loops: pB770 457/500/500 of 500, pB754s 12/0/64 of 200.  R-glueball DAG 44765375 complete.
+- Solves on the H100 at OU take 11 min (40-110 min on RTX 6000 and A5000/A40).  So the statement of Dec 31 06:20 that a solve gains little on the strong cards was wrong;
+  pB770 solves keep access to them.  The first pB754s R-glueball job (44794012) runs.
+- Effective user priority 31,360 (47,650 at 06:20; about 17,000 before the pairnet jobs).  Pairnet: none run, 6 wait; not touched.
+- Quark pB770: 43 configurations left; about 17 h at the normal rate (10 in 4 h), about 34 h at the rate of the last 4 h.
+- No setting changed.  HMC DAGs stay on hold.  No fit before 500 quark configurations; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.5 of 1099.5 GB;
+  no new holds.  GPU-hours recorded since Dec 3: 11,681.
