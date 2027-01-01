@@ -1846,3 +1846,17 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Effective user priority 19,964 (23,611 at 14:20; 17,157 on Dec 30): fair share is back to normal.  No pairnet jobs in the queue.
 - No setting changed.  HMC DAGs stay on hold.  No fit before 500 quark configurations; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.6 of 1099.5 GB;
   no new holds.  GPU-hours recorded since Dec 3: 11,752.
+
+## 2027-01-01 22:30 UTC — pB770 COMPLETE (500/500/500): final blinded error 44 MeV; all eight central ensembles final
+- Jobs of this project since 18:20 UTC: all exit 0 (81 up to 22:00: 52 solves, 21 contractions, 8 R-glueball; then the last 2 contractions of pB770).  DAG 44749118 complete.
+- Final M4 v10 (500, registered rules, run once; results/pB770_M4_blinded_v10.json): 0- 36 ⊕ 24, 1- 20 ⊕ 21 MeV.  With the Amendment 5 term (6.1) 44 MeV (0-) and 30 MeV (1-);
+  64 with 375.  Fixed windows [4,9]/[4,7]: statistical error 15 MeV (19 with 375), stable against the bin size.
+- Halves (249/251): splittings agree within 1.1 sigma in all 16 window pairs.  The R-glueball alone differs: +38(9) MeV in [4,7] with bin 2, +40(15) with bin 8 (2.7 sigma);
+  +16(5) in [3,6].  Measured early/late and high/low plaquette agree, so neither explains it.  It is in the list of known problems; no cut (registered plaquette test).
+- a m_pi 0.1357(5), published 0.13593(140): agrees.  m_pi L = 4.3 (not 4.4 as in the checklist).
+- Forecast with final samples: 44 MeV (without a = 0.135 fm 138); every public configuration 41; statistical part only 27.  Target 35 not reached.  (light_masses.py with a tag only
+  prints; the file was rewritten with the full run, the other ensembles are unchanged.)
+- configs/combined_inputs.json: all eight final, `strange` open.  10 unit tests of the combined fit and the final table pass.
+- Outputs mirrored (500 + 500), then the 250 pB770 configurations cleared (187.5 GiB, list with LFNs in ~/rhadron_persist/deleted_pB770.log).  Quota 745.4 of 1099.5 GB.
+- pB754s: 21 quark, 9 R-glueball of 64; 24 solves run.  Download of the other 136 configurations started (about 110 GB).
+- HMC DAGs stay on hold.  GPU-hours recorded since Dec 3: 11,816.

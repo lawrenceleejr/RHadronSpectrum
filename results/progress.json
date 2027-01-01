@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T18:20Z",
+ "as_of": "2027-01-01T22:28Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -23,8 +23,8 @@
   },
   "pB770": {
    "planned": 500,
-   "downloaded": 250,
-   "quark": 484,
+   "downloaded": 0,
+   "quark": 500,
    "glue": 500,
    "loops": 500,
    "r0_over_a": {
@@ -33,11 +33,11 @@
     "syst": 0.02
    },
    "S_error_blinded": {
-    "ncfg": 375,
-    "stat_MeV": 49,
-    "window_MeV": 40,
-    "total_MeV": 63,
-    "source": "pB770_M4_blinded_v9.json"
+    "ncfg": 500,
+    "stat_MeV": 36,
+    "window_MeV": 24,
+    "total_MeV": 43,
+    "source": "pB770_M4_blinded_v10.json"
    }
   },
   "cC560": {
@@ -157,8 +157,8 @@
   "pB754s": {
    "planned": 200,
    "downloaded": 64,
-   "quark": 12,
-   "glue": 1,
+   "quark": 21,
+   "glue": 12,
    "loops": 64,
    "r0_over_a": {
     "value": 5.34,
@@ -179,19 +179,19 @@
  },
  "forecast": {
   "total_error_on_S_MeV": [
-   47,
-   48
+   44,
+   44
   ],
-  "with_present_samples_MeV": 48,
+  "with_present_samples_MeV": 44,
   "target_MeV": 35,
   "without_the_coarse_ensembles_MeV": [
-   141,
-   141
+   138,
+   138
   ],
-  "status": "2027-01-01 18:24 UTC, including the extra R-glueball error of Amendment 5.  47: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of Amendment 4; 44: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33, 42, 64 MeV).  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2027-01-01 22:32 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 11752,
+  "recorded_since_2026-12-03": 11821,
   "unrecorded_before_estimate": [
    2000,
    2500

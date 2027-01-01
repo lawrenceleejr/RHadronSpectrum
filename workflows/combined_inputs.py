@@ -6,11 +6,11 @@ The UNBLINDED files are named results/<tag>_M4_unblinded.json and do not exist b
 import json
 import os
 
-FINAL = {"pB700": ("v5", "--min-cfg=281"), "pB727": ("v7", ""), "pB754": ("v9", ""), "pB770": (None, ""), "cC540": ("v6", ""), "cC560": ("v7", ""),
+FINAL = {"pB700": ("v5", "--min-cfg=281"), "pB727": ("v7", ""), "pB754": ("v9", ""), "pB770": ("v10", ""), "cC540": ("v6", ""), "cC560": ("v7", ""),
          "cA825": ("v3", ""), "cA800": ("v3", "")}  # None: not final yet
 L = {"p": 32, "cC": 28, "cA": 16}
 # Amendment 5, MeV: sqrt(e8^2 - e2^2) of the R-glueball in window [4,7] at the final sample
-EXTRA = {"pB700": 9.0, "pB727": 7.5, "pB754": 8.0, "pB770": None}
+EXTRA = {"pB700": 9.0, "pB727": 7.5, "pB754": 8.0, "pB770": 6.1}
 r0 = json.load(open("results/r0_v2.json"))["ensembles"]
 lm = json.load(open("results/light_masses.json"))
 out = []

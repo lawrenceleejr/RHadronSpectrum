@@ -1,5 +1,5 @@
 {
- "final": false,
+ "final": true,
  "ensembles": [
   {
    "tag": "pB700",
@@ -40,14 +40,14 @@
   {
    "tag": "pB770",
    "m4": "results/pB770_M4_unblinded.json",
-   "blinded": null,
+   "blinded": "results/pB770_M4_blinded_v10.json",
    "options": "",
    "r0a": 5.19,
    "r0a_err": 0.0283,
-   "ampi": 0.13664,
-   "ampi_err": 0.00058,
+   "ampi": 0.13571,
+   "ampi_err": 0.00051,
    "L": 32,
-   "glue_extra": null
+   "glue_extra": 0.002978
   },
   {
    "tag": "cC540",

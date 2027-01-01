@@ -4,7 +4,7 @@
 - INFORM (Dec 31): ~300 pairnet CPU jobs of the same account lowered our fair share; almost no GPUs since ~15:30 UTC.  Check `condor_userprio -allusers | grep llee` when nothing starts.
 - (closed 2026-12-26) Averaging rule: user approved a change; the pre-registered synthetic test rejected all candidates (Amendment 4), so the
   ORIGINAL weights stay, final.  Do not try further weights.
-- INFORM: forecast 47 MeV with the extensions of Amendment 6, 44 with all public (uncertain by several MeV) configurations; the 35 MeV target is not reachable by configurations alone.
+- INFORM: forecast 44 MeV with the final samples (Jan 1), 41 with all public (uncertain by several MeV) configurations; the 35 MeV target is not reachable by configurations alone.
 - STORAGE: (done 2026-12-23) qA60/qA62 scratch configs deleted with the user's direct OK (263 GiB; OSDF copies kept and verified).
   Still useful: a quota increase to ~3 TB (support@osg-htc.org); without it the public ensembles go through in ~100 GB batches.
 - Please check your other /scratch jobs (tutorial2026 etc.) for failed writes on 2026-12-22 09:40-15:10 CST.
@@ -19,7 +19,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2027-01-01 18:24 UTC (next check-in ~22:00 UTC: final pB770 analysis).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2027-01-01 22:32 UTC (next check-in ~02:20 UTC Jan 2).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -43,9 +43,9 @@ Last update: 2027-01-01 18:24 UTC (next check-in ~22:00 UTC: final pB770 analysi
 |---|---|---|
 | pB754 DONE 400/400/400, M4 v9 31 MeV, cleared; run halves differ by up to 2.8 sigma → Amendment 7 (also report the result without it) | - | |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
-| pB770 to 500 (Amendment 6; loops done, no cut; M4 v9 at 375: 64 MeV, window average jumps): glue; quark (priority 53; any capability 7.0-9.0 again since Dec 31 18:23; pB754s solves not on 7.0/8.0/9.0, reserved for R-glueballs) | 44765375 DONE 500/500 (1 configuration per job, any GPU >= 23 GB; trial with >= 22,600 MiB closed without a test on a smaller card); 44740410 and 44743278 done, 44749118 | final M4 v10 at 500, halves, r0/a, clear |
-| pB754s (strange-mass systematic, registered 200, no cut at 64): glue; quark (priority 51); loops | 44794011 (glue_dag2, 1 configuration per job, priority 52); 44750796; 44750797 | validate a m_pi (published 0.17671(129)); download the other 136 when the guard allows |
-| UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | final table: rhadron/analysis/spectrum.py (Amendment 8); inputs: workflows/combined_inputs.py; wording: docs/isoscalar_limitation.md; open: pB770, pB754s, pB781 |
+| pB770 DONE 500/500/500, M4 v10 44 MeV, splitting halves agree, R-glueball halves +40(15) MeV (bin 8), cleared | - | |
+| pB754s (strange-mass systematic, registered 200, no cut at 64): glue; quark (priority 51); loops | 44794011 (glue_dag2, 1 configuration per job, priority 52); 44750796; 44750797 | validate a m_pi (published 0.17671(129)); other 136 downloading since Jan 1 22:32 (pacs_fetch.py, log pB754s/fetch.log); then loops, glue (--dirname), quark (--dirname) |
+| UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | final table: rhadron/analysis/spectrum.py (Amendment 8); inputs: workflows/combined_inputs.py; wording: docs/isoscalar_limitation.md; open: pB754s, pB781 |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |
 | cC560 DONE 240/240/240, M4 v7 124 MeV, halves agree, cleared | - | |
 | loops of cC560, cC540, cA825, cA800: DONE; r0/a in results/r0_v2.json | - | |
