@@ -19,7 +19,7 @@ PLAN = {"pB754": 400, "pB770": 500, "cC560": 240, "cC540": 240, "cA825": 400, "c
         "pB754s": 200, "pB781": None}
 FORECAST = {"total_error_on_S_MeV": [47, 48], "with_present_samples_MeV": 48, "target_MeV": 35,
             "without_the_coarse_ensembles_MeV": [141, 141],
-            "status": "2026-12-31 22:24 UTC, including the extra R-glueball error of Amendment 5.  47: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of "
+            "status": "2027-01-01 02:24 UTC, including the extra R-glueball error of Amendment 5.  47: planned samples (pB754 at 400, pB770 at 500) with the error scaling N^-0.19 measured in the synthetic test of "
             "Amendment 4; 44: every public configuration.  The forecast moves by several MeV between check-ins because the fit-window averages jump (pB770: 46, 57, 33, 42, 64 MeV).  The 35 MeV target is not expected with "
             "this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original "
             "weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"}

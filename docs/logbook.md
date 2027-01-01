@@ -1808,3 +1808,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   started 4 min before.  No setting changed.
 - HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.4 of 1099.5 GB; no new holds.
   GPU-hours recorded since Dec 3: 11,660.
+
+## 2027-01-01 02:20 UTC — check-in: first job starts again, fair share recovers
+- 0 jobs ended since 22:20 UTC; one pB770 contraction started at 02:19.  quark/glue/loops unchanged: pB770 449/497/500 of 500, pB754s 12/0/64 of 200.
+- Effective user priority 72,948 (108,077 at 22:20, 132,375 at 18:20; larger is worse): it halves in about 7 h, faster than the 24 h assumed before.  About 30,000, the upper range
+  of the users who got these GPUs on Dec 31, would be reached around 11 UTC if it goes on like this.  Pairnet: 3 run, 6 wait; not touched.
+- No setting changed.  HMC DAGs stay on hold.  No fit before 500; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.5 of 1099.5 GB; no new holds.
+  GPU-hours recorded since Dec 3: 11,660.
