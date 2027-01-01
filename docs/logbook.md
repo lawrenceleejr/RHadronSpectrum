@@ -1839,3 +1839,10 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Quark pB770: 36 configurations left, 64 solves without output (including the 11 that run).
 - No setting changed.  HMC DAGs stay on hold.  No fit before 500 quark configurations; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.6 of 1099.5 GB;
   no new holds.  GPU-hours recorded since Dec 3: 11,702.
+
+## 2027-01-01 18:20 UTC — check-in: pB770 quark 484, nearly complete
+- 58 jobs of this project since 14:20 UTC, all exit 0 (38 solves, 20 contractions).  quark/glue/loops: pB770 484/500/500 of 500, pB754s 12/1/64 of 200.
+- 15 jobs run now, all pB770.  26 solves left (14 run, 12 wait), then the last contractions: complete around 21:30 UTC if the GPUs stay.
+- Effective user priority 19,964 (23,611 at 14:20; 17,157 on Dec 30): fair share is back to normal.  No pairnet jobs in the queue.
+- No setting changed.  HMC DAGs stay on hold.  No fit before 500 quark configurations; blinded errors and forecast unchanged (48 / 47 / 44).  Quota 946.6 of 1099.5 GB;
+  no new holds.  GPU-hours recorded since Dec 3: 11,752.
