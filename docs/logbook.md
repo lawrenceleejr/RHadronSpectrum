@@ -1860,3 +1860,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - Outputs mirrored (500 + 500), then the 250 pB770 configurations cleared (187.5 GiB, list with LFNs in ~/rhadron_persist/deleted_pB770.log).  Quota 745.4 of 1099.5 GB.
 - pB754s: 21 quark, 9 R-glueball of 64; 24 solves run.  Download of the other 136 configurations started (about 110 GB).
 - HMC DAGs stay on hold.  GPU-hours recorded since Dec 3: 11,816.
+
+## 2027-01-02 02:20 UTC — check-in: pB754s all 200 downloaded and submitted; pion mass agrees
+- 146 jobs of this project since 22:00 UTC, all exit 0 (73 solves, 42 contractions, 31 R-glueball).  quark/glue/loops: pB754s 59/40/64 of 200; pB770 is complete.
+- pB754s: download complete (200, every plaquette equal to the published one).  Plaquette test at 200: no cut (precision_plan.md, recorded and pushed before the submission).
+  a m_pi = 0.1785(10) with 59 configurations, published 0.17671(129): +1.1 sigma, agrees.
+- Submitted for the 136 new ones: loops 44798232 (28 jobs, priority 62), R-glueball 44798233 (glue_dag3, 1 configuration per job, priority 52), quark 44798234 (quark_dag2,
+  priority 51, all cards of capability 7-9).  Code 9313ef4.  First 64: R-glueball 44794011 (24 left) and quark 44750796 (5 left) still run.
+- pB781 (finite volume): first 10 of 198 downloading, to measure the cost per configuration (estimate 5 GPU-h).  The rest when pB754s is measured and cleared (quota guard).
+- HMC DAGs stay on hold (> 50 configurations wait).  Blinded errors and forecast unchanged (44 MeV).  Quota 855.1 of 1099.5 GB before the pB781 download; no new holds.
+  GPU-hours recorded since Dec 3: 11,937.
