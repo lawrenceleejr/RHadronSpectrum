@@ -37,9 +37,11 @@ def _rng(xp, seed):
 
 
 def gluelump_measure(U, gcfg, xp, with_hyp1):
-    V_levels = [to_numpy(ape_spatial(U, gcfg["ape_alpha"], n)) for n in gcfg["ape_levels"]]  # host memory
+    # host memory; only the spatial links (the R-glueball paths are spatial), 1.15 GB less at 32^3x64 with 4 levels
+    V_levels = [to_numpy(ape_spatial(U, gcfg["ape_alpha"], n)[:3]) for n in gcfg["ape_levels"]]
     if xp is not np:
         xp.get_default_memory_pool().free_all_blocks()
+        xp.get_default_pinned_memory_pool().free_all_blocks()  # transfer buffer as large as U
     acts = {"HYP2": static_links(U, "HYP2")}
     if with_hyp1:
         acts["HYP1"] = static_links(U, "HYP1")
@@ -199,7 +201,8 @@ def cmd_glue(a):
         U, at = io.load_gauge(path)
         cfg_id = int(at["cfg"])
         hyp1 = cfg_id % int(ens["gluelump"].get("hyp1_every", 4)) == 0
-        corr, lab = gluelump_measure(xp.asarray(U), ens["gluelump"], xp, hyp1)
+        U = xp.asarray(U)  # drops the host copy
+        corr, lab = gluelump_measure(U, ens["gluelump"], xp, hyp1)
         meta = {"ensemble": ens["tag"], "stream": int(at["stream"]), "cfg": cfg_id, "sweeps": int(at.get("sweeps", at.get("traj", -1))),
                 "plaq": float(at["plaq"]), "ens_hash": io.config_hash(ens), "git_sha": io.git_sha(),
                 "gauge_git_sha": str(at.get("git_sha", "")), "labels": json.dumps(lab),
