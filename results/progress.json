@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-02T10:42Z",
+ "as_of": "2027-01-02T14:24Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -157,13 +157,13 @@
   "pB754s": {
    "planned": 200,
    "downloaded": 200,
-   "quark": 86,
-   "glue": 47,
-   "loops": 190,
+   "quark": 94,
+   "glue": 71,
+   "loops": 200,
    "r0_over_a": {
-    "value": 5.34,
-    "stat": 0.04,
-    "syst": 0.03
+    "value": 5.32,
+    "stat": 0.03,
+    "syst": 0.02
    },
    "S_error_blinded": null
   },
@@ -172,7 +172,7 @@
    "downloaded": 10,
    "quark": 0,
    "glue": 0,
-   "loops": 0,
+   "loops": 10,
    "r0_over_a": null,
    "S_error_blinded": null
   }
@@ -188,10 +188,10 @@
    138,
    138
   ],
-  "status": "2027-01-02 10:46 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
+  "status": "2027-01-02 14:26 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 12036,
+  "recorded_since_2026-12-03": 12071,
   "unrecorded_before_estimate": [
    2000,
    2500

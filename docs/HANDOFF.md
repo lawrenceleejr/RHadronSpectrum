@@ -19,7 +19,7 @@ Done = docs/precision_plan.md "Definition of done".  Check-ins must ADVANCE the 
 Push this file at least every 24 h (a watchdog reads "Last update").  The parent session cannot be messaged;
 this file is the channel to the user.
 
-Last update: 2027-01-02 10:46 UTC (next check-in ~14:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
+Last update: 2027-01-02 14:26 UTC (next check-in ~18:20 UTC).  Branch `claude/osg-execution`.  Full history: docs/logbook.md.
 
 ## Restart checklist (fresh session, no old context)
 1. Read CLAUDE.md, this file, the last ~5 logbook entries; `git status` → commit leftovers.
@@ -44,7 +44,7 @@ Last update: 2027-01-02 10:46 UTC (next check-in ~14:20 UTC).  Branch `claude/os
 | pB754 DONE 400/400/400, M4 v9 31 MeV, cleared; run halves differ by up to 2.8 sigma → Amendment 7 (also report the result without it) | - | |
 | dB570/dC54 HMC DAGs 44584083 44598861 44613031 44598862 44603820 ON HOLD (code 1) | same | condor_release when < ~50 configurations wait for quark solves |
 | pB770 DONE 500/500/500, M4 v10 44 MeV, splitting halves agree, R-glueball halves +40(15) MeV (bin 8), cleared | - | |
-| pB754s (strange-mass systematic, 200 downloaded, no cut, a m_pi 0.1785(10) agrees): glue; quark; loops | 44794011, 44798233 (glue_dag3); 44798234 (quark_dag2); 44798232 | final M4 v1 at 200, bin_error, halves, r0/a, light_masses, `strange` entry in combined_inputs.py, clear |
+| pB754s (strange-mass systematic, 200 downloaded, no cut, a m_pi 0.1785(10) agrees): glue; quark; loops | 44794011, 44798233 (glue_dag3); 44798234 (quark_dag2); loops done, r0/a 5.32(3)(2) | final M4 v1 at 200, bin_error, halves, light_masses, `strange` entry in combined_inputs.py, clear |
 | pB781 (finite-volume variant): cost test with the first 10 of 198 (priority 50): glue; quark; loops | 44798353; 44798354; 44798352 | GPU-h per configuration, convergence (maxiter 10,000); the other 188 after pB754s is cleared |
 | UNBLINDING PREPARATION: docs/unblinding_checklist.md (what is ready, what is open) | - | final table: rhadron/analysis/spectrum.py (Amendment 8); inputs: workflows/combined_inputs.py; wording: docs/isoscalar_limitation.md; open: pB754s, pB781 |
 | cC540 DONE 240/240/240, M4 v6 102 MeV, halves agree, cleared | - | |

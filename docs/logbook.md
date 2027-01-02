@@ -1892,3 +1892,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   over every slot that a solve (51) leaves.  The reservation of V100/A100/H100 brought no R-glueball in 4 h and is undone.  All waiting solves and R-glueballs: 8 GB.
 - pB781: first light solve converged, 3,455-5,186 iterations (limit 10,000), 2.3 times pB770 in the median (3.6 assumed): cheaper than estimated.  Cost after more jobs.
 - HMC DAGs stay on hold.  Blinded errors and forecast unchanged (44 MeV).  Quota 863.3 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 12,036.
+
+## 2027-01-02 14:20 UTC — check-in: R-glueball fix works (23 in 4 h, none in the 4 h before); pB754s 94 / 70 / 200
+- 56 jobs of this project since 10:20 UTC, all exit 0 (15 solves, 8 contractions, 24 R-glueball incl. the validation, 9 loops).  quark/glue/loops: pB754s 94/70/200 of 200,
+  pB781 0/0/10 of 198.
+- R-glueball jobs with code f04ed7a (22 files) start in the slots of ended solves; peak host memory at most 5.4 GB, no memory holds.  13 of them on an A100 at CHTC, 8 min each.
+  The RTX 6000 cards (22.7 GB) are too small for them, so the solves keep those: both parts run (6 R-glueballs, 5 solves at 14:22).
+- pB754s left: 130 R-glueballs (about 23 h at this rate), 106 quark configurations (about 2 days at 8 in 4 h, faster when the R-glueballs are done).
+- r0/a pB754s with all 200 loops: 5.32(3)(2) (5.34(4)(3) with 64), same settings as before (bin 5, t = 5-8 weighted mean; the same rule gives the stored 5.19 for pB770).
+- pB781 cost test: one light solve so far; the rest waits behind pB754s (priority 50).  Loops of the 10 done.
+- HMC DAGs stay on hold.  Blinded errors and forecast unchanged (44 MeV).  Quota 863.4 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 12,071.
