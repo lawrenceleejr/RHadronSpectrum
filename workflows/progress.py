@@ -19,7 +19,7 @@ PLAN = {"pB754": 400, "pB770": 500, "cC560": 240, "cC540": 240, "cA825": 400, "c
         "pB754s": 200, "pB781": None}
 FORECAST = {"total_error_on_S_MeV": [44, 44], "with_present_samples_MeV": 44, "target_MeV": 35,
             "without_the_coarse_ensembles_MeV": [138, 138],
-            "status": "2027-01-02 06:26 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public "
+            "status": "2027-01-02 10:46 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public "
             "configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real "
             "deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"}
 

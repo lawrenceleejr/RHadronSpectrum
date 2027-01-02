@@ -1880,3 +1880,15 @@ qA60_chiral_rmeson.pdf (charges added to labels).
   loops 44798352, R-glueball 44798353, quark 44798354; code 4ef632b.  The light solves need about 7,500 iterations if the factor 3.6 holds (pB770: at most 2,078); limit 10,000:
   check convergence in the first logs.
 - HMC DAGs stay on hold.  Blinded errors and forecast unchanged (44 MeV).  Quota 863.3 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 11,987.
+
+## 2027-01-02 10:20 UTC — check-in: R-glueball jobs need half the host memory now; pB754s 86 / 47 / 190
+- 56 jobs of this project since 06:20 UTC, all exit 0 (23 solves, 14 contractions, 19 loops), no R-glueball.  quark/glue/loops (10:42): pB754s 86/47/190 of 200, pB781 0/0/0.
+- R-glueball jobs did not start because they requested 10.5 GB host memory and the slots of our solves have 8 GB.  The "9,766 MB" used so far for the request is a rounded-up number
+  of HTCondor; the true peak was 8,737 MB.  Part of it was waste: the host copy of U, the temporal links of the four smeared copies (the paths are spatial) and a transfer
+  buffer, each up to 1,152 MB.  Removed in rhadron/cli.py (code f04ed7a), new test tests/unit/test_glue_memory.py (bit-identical on the CPU).
+- Validation on a real configuration (job 44798421, pB754s_s1_c0047, H100, 13.7 min): all 20 datasets equal to the old measurement within 1.1e-14 (rounding), labels equal; peak
+  host memory 4,425 MB.  (pB754s has no measured configuration with the HYP1 line; that branch is covered by the unit test.)
+- Deployed 10:42: code.tar.gz and request_memory 8 GB in glue_dag2, glue_dag3 (pB754s) and glue_dag (pB781), 66 waiting jobs by qedit.  R-glueballs (52) now take
+  over every slot that a solve (51) leaves.  The reservation of V100/A100/H100 brought no R-glueball in 4 h and is undone.  All waiting solves and R-glueballs: 8 GB.
+- pB781: first light solve converged, 3,455-5,186 iterations (limit 10,000), 2.3 times pB770 in the median (3.6 assumed): cheaper than estimated.  Cost after more jobs.
+- HMC DAGs stay on hold.  Blinded errors and forecast unchanged (44 MeV).  Quota 863.3 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 12,036.
