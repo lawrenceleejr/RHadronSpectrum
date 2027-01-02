@@ -3,8 +3,9 @@ import numpy as np
 
 from rhadron.cli import gluelump_measure
 from rhadron.gauge.field import random_gauge
-from rhadron.gauge.smear import ape_spatial, static_links
+from rhadron.gauge.smear import ape_spatial
 from rhadron.operators.gluelump import measure
+from rhadron.static import static_links
 
 G = {"ape_alpha": 0.5, "ape_levels": [1, 3], "shapes": ["plaq", "rect", "chair", "lplaq"], "tmax": 2}
 
