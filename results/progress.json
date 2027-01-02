@@ -1,5 +1,5 @@
 {
- "as_of": "2027-01-01T22:28Z",
+ "as_of": "2027-01-02T02:21Z",
  "note": "counts from output files; errors only, blinded central values are never written",
  "ensembles": {
   "pB754": {
@@ -156,9 +156,9 @@
   },
   "pB754s": {
    "planned": 200,
-   "downloaded": 64,
-   "quark": 21,
-   "glue": 12,
+   "downloaded": 200,
+   "quark": 59,
+   "glue": 40,
    "loops": 64,
    "r0_over_a": {
     "value": 5.34,
@@ -191,7 +191,7 @@
   "status": "2027-01-01 22:32 UTC, including the extra R-glueball error of Amendment 5.  44: final samples of all eight central ensembles (complete); 41: every public configuration.  The 35 MeV target is not expected with this method.  Amendment 4 (new window weights) was tested and rejected: smaller quoted errors, same real deviation.  The original weights stay.  Relies on a linear a^2 law up to a = 0.135 fm"
  },
  "gpu_hours": {
-  "recorded_since_2026-12-03": 11821,
+  "recorded_since_2026-12-03": 11937,
   "unrecorded_before_estimate": [
    2000,
    2500

@@ -293,6 +293,9 @@ without pB754 (combined.full → "without_unstable"), its shift and error.  It n
 quoted as central.  A shift beyond 1 sigma of the quoted error is stated in the abstract of the result, not only in a table.
 
 Final plaquette test of pB770 at 500 (2026-12-29 18:00 UTC, before the last 117 were measured): registered fit dchi2 25.4, tau at the bound → no cut (precedent pB727).
+Final plaquette test of pB754s at 200 (2027-01-02 02:22 UTC, before the 136 new ones were measured): registered fit dchi2 10.3 (threshold 9), tau at the bound 2000 →
+no cut (precedent pB727).  Stated for completeness: stream 1 ALONE in 50-trajectory blocks gives tau 247 and a cut at 800, not in 200-trajectory blocks; per-stream fits
+are not the registered rule, so no cut follows.
 
 # Amendment 8: strange-mass systematic, static action and thresholds, exact recipes (2026-12-29 22:06 UTC, BEFORE any dynamical unblinding)
 Known: errors only.  Nothing of pB754s has been measured.  Code: rhadron/analysis/spectrum.py (tested on synthetic files; refuses blinded ones).
