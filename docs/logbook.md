@@ -1870,3 +1870,13 @@ qA60_chiral_rmeson.pdf (charges added to labels).
 - pB781 (finite volume): first 10 of 198 downloading, to measure the cost per configuration (estimate 5 GPU-h).  The rest when pB754s is measured and cleared (quota guard).
 - HMC DAGs stay on hold (> 50 configurations wait).  Blinded errors and forecast unchanged (44 MeV).  Quota 855.1 of 1099.5 GB before the pB781 download; no new holds.
   GPU-hours recorded since Dec 3: 11,937.
+
+## 2027-01-02 06:20 UTC — check-in: pB754s 72 / 47 / 79; pB781 cost test submitted
+- 52 jobs of this project since 02:20 UTC, all exit 0 (29 solves, 13 contractions, 7 R-glueball, 3 loops).  quark/glue/loops: pB754s 72/47/79 of 200, pB781 0/0/0 of 198.
+- R-glueballs limit pB754s: 153 left, 7 in 4 h, none run at 06:20 (no free slot with 10.5 GB host memory; the solves reuse the 8 GB slots).  Changed 06:25: the waiting pB754s
+  solves and quark_dag2/solve.sub no longer accept V100/A100/H100, so that these cards go to the R-glueballs.  Both job types are 7-9 times faster there; this only shifts
+  the balance to the slower part.  UNDO when the R-glueballs have caught up.
+- pB781: 10 configurations downloaded (plaquettes equal to the published ones; too few for the plaquette test, which follows with the full sample).  Submitted at priority 50:
+  loops 44798352, R-glueball 44798353, quark 44798354; code 4ef632b.  The light solves need about 7,500 iterations if the factor 3.6 holds (pB770: at most 2,078); limit 10,000:
+  check convergence in the first logs.
+- HMC DAGs stay on hold.  Blinded errors and forecast unchanged (44 MeV).  Quota 863.3 of 1099.5 GB; no new holds.  GPU-hours recorded since Dec 3: 11,987.
